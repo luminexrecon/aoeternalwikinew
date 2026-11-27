@@ -43,7 +43,7 @@ Isi utamanya tiga bagian: **Quest**, **Collection** (beserta Collection effect),
 | `/collection-list` | Tabel koleksi bergaya spreadsheet dengan ikon item, pencarian, dan filter Effects, Classes, NPCs |
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
-| `/banned` | Daftar nick pemain yang di-banned, dengan pencarian |
+| `/banned` | Tabel pemain yang di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
 Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halaman legal tetap menjawab juga di alamat `.html` karena alamat itu terdaftar di Google.
@@ -104,7 +104,9 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 - Filter NPC dihitung dari kolom `method`; kolom `npcs` di `collection_sets` tidak dipakai.
 
 **Banned List**
-- Satu baris satu nick di kolom `nick`; nick yang sama tidak bisa dimasukkan dua kali.
+- Satu baris satu pemain: `nick`, `guild`, `nation`, `case_detail` (kolom Case di web), `status`.
+- `status` dipilih dari daftar: `Permanent` atau `30 Days`; wajib diisi.
+- Nick yang sama tidak bisa dimasukkan dua kali.
 - Urutan di halaman otomatis menurut abjad.
 - Data contoh berawalan `Dummy`. Hapus lewat SQL Editor: `delete from public.banned_users where nick like 'Dummy%';`
 
@@ -132,6 +134,7 @@ supabase/
   schema.sql           tabel utama dan aturan akses
   streamers.sql        tabel panel streamer beserta daftar awalnya
   banned.sql           tabel Banned List beserta 100 nick contoh
+  banned_columns.sql   kolom guild, nation, case, status (dijalankan setelah banned.sql)
 tools/
   serve.py             server pratinjau lokal (hanya menyajikan file web)
   write_config.py      membuat assets/config.js dari .env

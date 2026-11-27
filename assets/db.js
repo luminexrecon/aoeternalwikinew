@@ -137,8 +137,8 @@ const loadStreamers = () =>
 
 /* ---------------- banned list ---------------- */
 async function loadBanned() {
-  const rows = await fetchAll('banned_users?select=nick&order=nick,id')
-  return rows.map((row) => row.nick).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+  const rows = await fetchAll('banned_users?select=nick,guild,nation,case_detail,status&order=nick,id')
+  return rows.sort((a, b) => a.nick.localeCompare(b.nick, 'en', { sensitivity: 'base' }))
 }
 
 /* ---------------- home page search ---------------- */
