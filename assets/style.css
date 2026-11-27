@@ -368,6 +368,11 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 .sheet .note-cell { color: var(--soft); }
 .sheet tbody.target .name { background: var(--collection-tint); }
 
+/* banned list */
+.page-banned h1 { margin: 0; }
+.nick-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.nick-list li { padding: 10px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow-wrap: anywhere; }
+
 /* multi-select dropdown */
 .filter { display: grid; gap: 2px; flex: 0 1 200px; min-width: 0; color: var(--soft); font-size: .8125rem; }
 .multi { position: relative; color: var(--ink); font-size: .9375rem; }

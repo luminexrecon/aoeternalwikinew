@@ -135,6 +135,12 @@ async function loadMobs() {
 const loadStreamers = () =>
   fetchAll('streamers?select=name,description,youtube_url,tiktok_url&order=position,id')
 
+/* ---------------- banned list ---------------- */
+async function loadBanned() {
+  const rows = await fetchAll('banned_users?select=nick&order=nick,id')
+  return rows.map((row) => row.nick).sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+}
+
 /* ---------------- home page search ---------------- */
 const unique = (values) => [...new Set(values.filter(Boolean))]
 

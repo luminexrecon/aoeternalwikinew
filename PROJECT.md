@@ -27,6 +27,7 @@ Isi utamanya tiga bagian: **Quest**, **Collection** (beserta Collection effect),
 | Quest | Selesai, live (template sudah disetujui) |
 | Collection effect dan Collection list | Selesai, live |
 | Mobs info | Selesai, live |
+| Banned List | Selesai, data masih 100 nick contoh |
 | Halaman legal GinsengCounter | Selesai, live |
 | Database Supabase | Terpasang, dipakai semua halaman |
 | Deploy ke VPS | Selesai; wiki lama sudah diganti |
@@ -42,6 +43,7 @@ Isi utamanya tiga bagian: **Quest**, **Collection** (beserta Collection effect),
 | `/collection-list` | Tabel koleksi bergaya spreadsheet dengan ikon item, pencarian, dan filter Effects, Classes, NPCs |
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
+| `/banned` | Daftar nick pemain yang di-banned, dengan pencarian |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
 Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halaman legal tetap menjawab juga di alamat `.html` karena alamat itu terdaftar di Google.
@@ -58,6 +60,7 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 | Item koleksi bergambar | 1.408 dari 1.423 (11 nama item belum bergambar, 4 baris tanpa nama) |
 | Mob | 654, dengan 5.866 drop |
 | Streamer | 10 |
+| Nick banned | 100 (contoh, berawalan `Dummy`) |
 
 ## 4. Aturan tampilan
 
@@ -77,6 +80,7 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 | Collection | `collection_effects`, `collection_sets`, `collection_set_effects`, `collection_items` |
 | Mobs | `mobs`, `mob_drops`, `mob_locations` |
 | Panel streamer | `streamers` |
+| Banned List | `banned_users` |
 
 **Aturan umum**
 
@@ -99,6 +103,11 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 - Label "Event" atau "Aspi event" diisi di kolom `tag`.
 - Filter NPC dihitung dari kolom `method`; kolom `npcs` di `collection_sets` tidak dipakai.
 
+**Banned List**
+- Satu baris satu nick di kolom `nick`; nick yang sama tidak bisa dimasukkan dua kali.
+- Urutan di halaman otomatis menurut abjad.
+- Data contoh berawalan `Dummy`. Hapus lewat SQL Editor: `delete from public.banned_users where nick like 'Dummy%';`
+
 **Panel streamer**
 - Kolom `name`, `description`, `youtube_url`, `tiktok_url`, `position`.
 - Ikon YouTube atau TikTok hanya muncul kalau link-nya diisi.
@@ -106,13 +115,13 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 ## 6. Struktur folder
 
 ```
-index.html, quest.html, collection.html, collection-list.html, mobs.html
+index.html, quest.html, collection.html, collection-list.html, mobs.html, banned.html
 assets/
   style.css            gaya semua halaman
   config.js            URL dan kunci publik Supabase (dibuat write_config.py)
   db.js                membaca dan membentuk data dari Supabase
   common.js            fungsi bersama (pencarian, dropdown filter, status memuat)
-  home.js, quest.js, collection.js, mobs.js, streamers.js
+  home.js, quest.js, collection.js, mobs.js, banned.js, streamers.js
   hero/                gambar karakter halaman utama
   streamers/           logo YouTube dan TikTok
   item-icons/          ikon 40x40 hasil ekstraksi dari client
@@ -122,6 +131,7 @@ deploy/                konfigurasi nginx dan skrip deploy VPS
 supabase/
   schema.sql           tabel utama dan aturan akses
   streamers.sql        tabel panel streamer beserta daftar awalnya
+  banned.sql           tabel Banned List beserta 100 nick contoh
 tools/
   serve.py             server pratinjau lokal (hanya menyajikan file web)
   write_config.py      membuat assets/config.js dari .env

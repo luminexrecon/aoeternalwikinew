@@ -75,13 +75,13 @@ check() { # check <expected status> <address>
   echo "   $code $2"
   [ "$code" = "$1" ] || die "$2 answered $code, expected $1"
 }
-for page in / /quest /collection /collection-list /mobs '/mobs?mob=1' /assets/style.css /assets/config.js \
+for page in / /quest /collection /collection-list /mobs '/mobs?mob=1' /banned /assets/style.css /assets/config.js \
             /legal/homepage /legal/privacy /legal/terms \
             /legal/homepage.html /legal/privacy.html /legal/terms.html; do
   check 200 "$page"
 done
 # Old addresses must redirect to the clean ones.
-for page in /index.html /quest.html '/mobs.html?mob=1' /collection-list.html; do
+for page in /index.html /quest.html '/mobs.html?mob=1' /collection-list.html /banned.html; do
   check 301 "$page"
 done
 SWAPPED=0
