@@ -23,6 +23,7 @@ from PIL import Image
 from client_items import names_by_position
 from extract_icons import CLIENT, DATA, PER_ROW, SIZE, open_tga
 from item_icons import INDEX, ROOT, slug
+from sync_icons import live_items
 
 OUT = ROOT / 'collection icon'
 GM = ROOT / 'asset dari GM' / 'dui'
@@ -79,7 +80,7 @@ def wiki_names():
     """"<sheet>-<cell>.png" -> collection item names that show this icon."""
     index = json.loads(INDEX.read_text(encoding='utf-8'))
     used = {}
-    for row in json.loads((DATA / 'collection_trim.json').read_text(encoding='utf-8')):
+    for row in live_items():
         icon = index.get(slug(row['part']))
         if icon:
             used.setdefault(icon, []).append(row['part'].strip())

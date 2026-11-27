@@ -29,6 +29,13 @@ def fetch_all(api, path):
             return rows
 
 
+def live_items():
+    """Every collection piece as it is in Supabase now (read with the public key)."""
+    env = read_env()
+    api = Api(env['SUPABASE_URL'], env['SUPABASE_PUBLISHABLE_KEY'])
+    return fetch_all(api, 'collection_items?select=id,set_id,part,icon&order=id')
+
+
 def plan(items, icons):
     """icon path -> ids of the items that should change to it."""
     changes = defaultdict(list)

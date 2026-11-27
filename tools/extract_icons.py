@@ -15,6 +15,7 @@ from PIL import Image
 
 from client_items import icon_positions
 from item_icons import EXTRACTED, INDEX, ROOT, slug
+from sync_icons import live_items
 
 CLIENT = Path(sys.argv[1] if len(sys.argv) > 1 else r'F:\Atlantica Eternal INA') / 'DUI' / 'Image'
 DATA = Path(sys.argv[2] if len(sys.argv) > 2 else r'F:\atlantica-eternal-wiki\data\clean')
@@ -84,7 +85,8 @@ def item_cells():
 def main():
     if not CLIENT.is_dir():
         raise SystemExit(f'client image folder not found: {CLIENT}')
-    rows = json.loads((DATA / 'collection_trim.json').read_text(encoding='utf-8'))
+    # Supabase is where pieces are added and renamed.
+    rows = live_items()
     wanted = sorted({slug(r['part']) for r in rows} - {''})
     cells = item_cells()
     out = ROOT / EXTRACTED
@@ -115,7 +117,9 @@ def main():
         icon.save(out / name, optimize=True)
         index[key] = name
 
-    for stale in set(p.name for p in out.glob('*.png')) - set(index.values()):
+    # Keep files a database row still points at, until sync_icons.py has moved it.
+    referenced = {Path(r['icon']).name for r in rows if r['icon'].startswith(EXTRACTED + '/')}
+    for stale in set(p.name for p in out.glob('*.png')) - set(index.values()) - referenced:
         (out / stale).unlink()
     INDEX.write_text(json.dumps(index, indent=0, sort_keys=True), encoding='utf-8')
     print(f'{len(index)} of {len(wanted)} item names have an icon, {len(set(index.values()))} files')

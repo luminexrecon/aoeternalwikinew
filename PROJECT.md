@@ -54,8 +54,8 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 |---|---|
 | Quest yang tampil (rantai quest) | 285: Main 141, General 36, Recruit 28, Repeat 75, Legion 5 |
 | Langkah quest | 2.324 |
-| Set koleksi | 281 (1.422 item) |
-| Item koleksi bergambar | 1.133 dari 1.423 (274 nama item belum bergambar) |
+| Set koleksi | 281 (1.423 item) |
+| Item koleksi bergambar | 1.408 dari 1.423 (11 nama item belum bergambar, 4 baris tanpa nama) |
 | Mob | 654, dengan 5.866 drop |
 | Streamer | 10 |
 
