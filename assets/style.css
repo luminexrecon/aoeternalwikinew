@@ -370,16 +370,36 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 
 /* banned list */
 .page-banned h1 { margin: 0; }
-.banned-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-.banned-table th, .banned-table td { padding: 11px 20px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
-.banned-table thead th { position: sticky; top: 0; background: var(--surface); border-bottom: 1px solid var(--line-strong); color: var(--soft); font-size: .875rem; font-weight: 500; }
-.banned-table thead th:first-child { width: 22%; border-top-left-radius: 12px; }
-.banned-table thead th:nth-child(2), .banned-table thead th:nth-child(3) { width: 18%; }
-.banned-table thead th:last-child { width: 150px; border-top-right-radius: 12px; }
-.banned-table tbody th { font-weight: 500; }
-.banned-table tbody tr + tr > * { border-top: 1px solid var(--line); }
-.banned-table tbody tr:hover > * { background: #36302c; }
-.banned-table .none { color: var(--line-strong); }
+.banned-table { --ban-row: clamp(26px, calc((100vh - 300px) / 25), 34px); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.banned-row { display: grid; grid-template-columns: minmax(0, 22fr) minmax(0, 18fr) minmax(0, 18fr) minmax(0, 28fr) 140px; align-items: center; }
+.banned-row > span { overflow: hidden; padding-inline: 20px; white-space: nowrap; text-overflow: ellipsis; }
+.banned-head { height: 40px; border-bottom: 1px solid var(--line-strong); color: var(--soft); font-size: .875rem; font-weight: 500; }
+.banned-track .banned-row { height: var(--ban-row); border-bottom: 1px solid var(--line); font-size: .9375rem; }
+.banned-track .banned-row:hover { background: #36302c; }
+.banned-nick { font-weight: 500; }
+.banned-row .none { color: var(--line-strong); }
+/* 25 rows in view. The list is in the track twice, so moving up by half loops without a jump. */
+.banned-viewport.scrolls { height: calc(var(--ban-row) * 25); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); }
+.scrolls .banned-track { animation: banned-scroll linear infinite; }
+.scrolls:hover .banned-track { animation-play-state: paused; }
+@keyframes banned-scroll { to { transform: translateY(-50%); } }
+/* Search results do not move: 25 rows in view, the rest reached with the scrollbar. */
+.banned-viewport.still { height: calc(var(--ban-row) * 25); overflow: auto; outline-offset: -2px; }
+/* Leave the headings the same room as a scrollbar takes, so the columns stay in line. */
+.banned-viewport.still, .banned-viewport.scrolls:focus-visible,
+.banned-table:has(.still, .scrolls:focus-visible) .banned-head { scrollbar-gutter: stable; }
+.banned-table:has(.still, .scrolls:focus-visible) .banned-head { overflow: hidden; }
+/* Keyboard users and "reduce motion" get a still list they can scroll. */
+.banned-viewport.scrolls:focus-visible { overflow: auto; outline-offset: -2px; -webkit-mask-image: none; mask-image: none; }
+.scrolls:focus-visible .banned-track { animation: none; }
+.scrolls:focus-visible [aria-hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .banned-viewport.scrolls { overflow: auto; -webkit-mask-image: none; mask-image: none; }
+  .scrolls .banned-track { animation: none; }
+  .scrolls .banned-row[aria-hidden] { display: none; }
+  .banned-viewport.scrolls, .banned-table:has(.scrolls) .banned-head { scrollbar-gutter: stable; }
+  .banned-table:has(.scrolls) .banned-head { overflow: hidden; }
+}
 .ban { display: inline-block; padding: 0 10px; border: 1px solid; border-radius: 999px; font-size: .8125rem; white-space: nowrap; }
 .ban-permanent { background: #48302b; color: #eaa99d; }
 .ban-temporary { background: var(--collection-tint); color: var(--collection); }
@@ -459,8 +479,9 @@ footer strong { color: var(--ink); font-weight: 500; }
   .entry-list a { grid-template-columns: 56px minmax(0, 1fr); padding-inline: 14px; }
   .steps-count { grid-column: 2; }
   .data-table th, .data-table td { padding-inline: 14px; }
-  .banned-table { display: block; overflow-x: auto; }
-  .banned-table th, .banned-table td { padding-inline: 12px; }
+  .banned-table { overflow-x: auto; }
+  .banned-table > * { min-width: 640px; }
+  .banned-row > span { padding-inline: 12px; }
   .steps > li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px; }
   .bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .group .hit { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
