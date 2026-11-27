@@ -18,11 +18,11 @@ function renderEffects() {
   const rows = data.effects.map(([name, ...totals], index) =>
     el('tr', {},
       el('th', { scope: 'row' },
-        el('a', { href: `collection-list.html?effect=${index}`, textContent: name })),
+        el('a', { href: `collection-list?effect=${index}`, textContent: name })),
       ...totals.map((total, i) => value(total, data.classes[i]))))
 
   main.append(
-    head('Collection effect', `Collection list (${format(data.setCount)})`, 'collection-list.html'),
+    head('Collection effect', `Collection list (${format(data.setCount)})`, 'collection-list'),
     el('p', { className: 'lead', textContent: 'Total bonus from all collections. Some sets cannot be registered at the same time. Select an effect to see which collections give it.' }),
     el('table', { className: 'effect-table' },
       el('thead', {}, el('tr', {},
@@ -149,7 +149,7 @@ function renderList() {
   bindSearchKeys(input, update)
 
   main.append(
-    head('Collection list', 'Collection effect', 'collection.html'),
+    head('Collection list', 'Collection effect', 'collection'),
     el('div', { className: 'filters' },
       el('div', { className: 'search' },
         el('label', { className: 'visually-hidden', htmlFor: 'search', textContent: 'Search collections' }), input),

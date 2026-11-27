@@ -5,11 +5,11 @@ function renderOverview() {
     node.textContent = format(data.counts[node.dataset.count])
   })
   $('quest-categories').append(...data.questCategories.map(([name, count]) =>
-    el('li', {}, el('a', { href: `quest.html?category=${encodeURIComponent(name)}` },
+    el('li', {}, el('a', { href: `quest?category=${encodeURIComponent(name)}` },
       el('span', { textContent: name }),
       el('span', { textContent: format(count) })))))
   $('mob-bands').append(...data.mobBands.map(([low, high, count]) =>
-    el('li', {}, el('a', { href: `mobs.html?min=${low}&max=${high}` },
+    el('li', {}, el('a', { href: `mobs?min=${low}&max=${high}` },
       el('strong', { textContent: `Lv. ${low}-${high}` }),
       el('span', { textContent: `${format(count)} mobs` })))))
 }
@@ -32,7 +32,7 @@ const matching = (values, terms) => values.filter((v) => terms.some((t) => v.toL
 const GROUPS = [
   {
     title: 'Quest',
-    href: (q) => `quest.html?chain=${q[6]}`,
+    href: (q) => `quest?chain=${q[6]}`,
     records: () => data.quests,
     name: (q) => q[0],
     text: (q) => `${q[0]} ${q[1]} ${q[2]} ${q[4]}`,
@@ -41,7 +41,7 @@ const GROUPS = [
   },
   {
     title: 'Collection',
-    href: (s) => `collection-list.html?set=${s[3]}`,
+    href: (s) => `collection-list?set=${s[3]}`,
     records: () => data.sets,
     name: (s) => s[0],
     text: (s) => `${s[0]} ${s[2].join(' ')} ${s[1].join(' ')}`,
@@ -52,7 +52,7 @@ const GROUPS = [
   },
   {
     title: 'Mobs',
-    href: (m) => `mobs.html?mob=${m[4]}`,
+    href: (m) => `mobs?mob=${m[4]}`,
     records: () => data.mobs,
     name: (m) => m[0],
     text: (m) => `${m[0]} ${m[3].join(' ')}`,

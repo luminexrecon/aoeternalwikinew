@@ -4,6 +4,7 @@
 Like "python -m http.server", but with room for the many small icon requests, and
 it only serves the website itself - never .env, tools/ or other project files.
 """
+import re
 import sys
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -11,12 +12,26 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_FOLDERS = {'assets', 'legal'}
+# Same rules as deploy/nginx-aoeternalwiki.conf.
+OLD_ADDRESS = re.compile(r'^/(?:index\.html|(quest|collection|collection-list|mobs)(?:\.html|/))(\?.*)?$')
 
 
 class Handler(SimpleHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
 
     def send_head(self):
+        old = OLD_ADDRESS.match(self.path)
+        if old:
+            self.send_response(301)
+            self.send_header('Location', f'/{old[1] or ""}{old[2] or ""}')
+            self.send_header('Content-Length', '0')
+            self.end_headers()
+            return None
+        # "/mobs" is served from mobs.html.
+        path, mark, query = self.path.partition('?')
+        target = Path(self.translate_path(path))
+        if not target.exists() and not target.suffix and target.with_name(f'{target.name}.html').is_file():
+            self.path = f'{path}.html{mark}{query}'
         # Check the resolved file, so short names and "../" cannot get around the rule.
         target = Path(self.translate_path(self.path)).resolve()
         if not is_public(target):

@@ -23,7 +23,12 @@ die() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
 [ -d "$SRC/.git" ] || die "$SRC is not a clone of the new repository"
 
 say "updating the source"
+before=$(git -C "$SRC" rev-parse HEAD)
 git -C "$SRC" pull --ff-only
+# The pull may have changed this script: start the new version.
+if [ "$(git -C "$SRC" rev-parse HEAD)" != "$before" ]; then
+  exec bash "$SRC/deploy/vps-deploy.sh"
+fi
 for f in index.html assets/config.js assets/db.js legal/privacy.html deploy/nginx-aoeternalwiki.conf; do
   [ -f "$SRC/$f" ] || die "missing file: $f"
 done
@@ -65,11 +70,19 @@ systemctl reload nginx
 
 say "checking the new site"
 sleep 2
-for page in / /quest.html /collection.html /collection-list.html /mobs.html \
-            /assets/style.css /assets/config.js /legal/homepage.html /legal/privacy.html /legal/terms.html; do
-  code=$(curl -s -o /dev/null -m 15 -w '%{http_code}' -H "Host: $HOST" "http://127.0.0.1$page")
-  echo "   $code $page"
-  [ "$code" = 200 ] || die "$page answered $code"
+check() { # check <expected status> <address>
+  code=$(curl -s -o /dev/null -m 15 -w '%{http_code}' -H "Host: $HOST" "http://127.0.0.1$2")
+  echo "   $code $2"
+  [ "$code" = "$1" ] || die "$2 answered $code, expected $1"
+}
+for page in / /quest /collection /collection-list /mobs '/mobs?mob=1' /assets/style.css /assets/config.js \
+            /legal/homepage /legal/privacy /legal/terms \
+            /legal/homepage.html /legal/privacy.html /legal/terms.html; do
+  check 200 "$page"
+done
+# Old addresses must redirect to the clean ones.
+for page in /index.html /quest.html '/mobs.html?mob=1' /collection-list.html; do
+  check 301 "$page"
 done
 SWAPPED=0
 

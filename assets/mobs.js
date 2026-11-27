@@ -7,9 +7,9 @@ const bandOf = (mob) => data.bands.find(([low, high]) => mob.level >= low && mob
 // "extra" is a list of [name, value] pairs, so one name can repeat.
 const bandUrl = (band, extra = []) => {
   const query = new URLSearchParams([...(band ? [['min', band[0]], ['max', band[1]]] : []), ...extra])
-  return query.size ? `mobs.html?${query}` : 'mobs.html'
+  return query.size ? `mobs?${query}` : 'mobs'
 }
-const mobUrl = (mob) => `mobs.html?mob=${mob.id}`
+const mobUrl = (mob) => `mobs?mob=${mob.id}`
 const amount = (n) => (n ? format(n) : 'Not recorded')
 const ratioBadge = (index) =>
   el('span', { className: `ratio ratio-${index}`, textContent: data.ratios[index] })
@@ -128,7 +128,7 @@ function renderMob(mob) {
   }
 
   const crumb = el('nav', { className: 'crumb' },
-    el('a', { href: 'mobs.html', textContent: 'Mobs' }),
+    el('a', { href: 'mobs', textContent: 'Mobs' }),
     ...(band ? [' / ', el('a', { href: bandUrl(band), textContent: bandLabel(band) })] : []))
   crumb.setAttribute('aria-label', 'Breadcrumb')
 
@@ -164,7 +164,7 @@ function route() {
   if (mob) return renderMob(mob)
   main.append(
     el('h1', { textContent: 'Mob not found' }),
-    el('p', {}, el('a', { href: 'mobs.html', textContent: 'Back to the mob list' })))
+    el('p', {}, el('a', { href: 'mobs', textContent: 'Back to the mob list' })))
 }
 
 loadInto(main, loadMobs, (loaded) => {

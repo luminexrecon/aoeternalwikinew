@@ -4,9 +4,15 @@ const main = $('main')
 const params = new URLSearchParams(location.search)
 
 const distinct = (chain, key) => [...new Set(chain.steps.map((s) => s[key]).filter(Boolean))]
-const listUrl = (category, query) =>
-  `quest.html?category=${category}${query ? `&q=${encodeURIComponent(query)}` : ''}`
-const chainUrl = (chain) => `quest.html?chain=${chain.id}`
+// Main is the default tab, so it is left out of the address.
+const listUrl = (category, query) => {
+  const search = new URLSearchParams([
+    ...(category === 'Main' ? [] : [['category', category]]),
+    ...(query ? [['q', query]] : []),
+  ])
+  return search.size ? `quest?${search}` : 'quest'
+}
+const chainUrl = (chain) => `quest?chain=${chain.id}`
 const stepCount = (chain) => `${chain.steps.length} ${chain.steps.length === 1 ? 'step' : 'steps'}`
 
 function levelOf(chain) {
@@ -170,7 +176,7 @@ function renderChain(chain) {
   }
 
   const crumb = el('nav', { className: 'crumb' },
-    el('a', { href: 'quest.html', textContent: 'Quest' }), ' / ',
+    el('a', { href: 'quest', textContent: 'Quest' }), ' / ',
     el('a', { href: listUrl(chain.category), textContent: chain.category }))
   crumb.setAttribute('aria-label', 'Breadcrumb')
 
@@ -203,7 +209,7 @@ function route() {
   if (chain) return renderChain(chain)
   main.append(
     el('h1', { textContent: 'Quest not found' }),
-    el('p', {}, el('a', { href: 'quest.html', textContent: 'Back to the quest list' })))
+    el('p', {}, el('a', { href: 'quest', textContent: 'Back to the quest list' })))
 }
 
 loadInto(main, loadQuests, (loaded) => {
