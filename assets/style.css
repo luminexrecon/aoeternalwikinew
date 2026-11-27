@@ -26,7 +26,11 @@ body {
   color: var(--ink);
   font: 400 1rem/1.65 var(--sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
 }
+/* Page text cannot be selected; what the visitor types still can. */
+input, textarea { -webkit-user-select: text; user-select: text; }
 
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
 ul { padding: 0; list-style: none; }
@@ -56,8 +60,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding-block: 18px;
   border-bottom: 1px solid var(--line);
 }
-.brand { font: 500 1.25rem/1.2 var(--serif); text-decoration: none; margin-right: auto; }
+.brand { font: 500 1.25rem/1.2 var(--serif); text-decoration: none; }
 .brand span { color: var(--soft); }
+.saweria { flex: none; margin-right: auto; border-radius: 6px; }
+.saweria img { display: block; width: auto; height: 40px; border-radius: 6px; transition: transform .15s ease, filter .15s ease; }
+.saweria:hover img { transform: translateY(-1px); filter: brightness(1.06); }
 .top nav { display: flex; gap: 4px; margin-right: -12px; }
 .top nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: var(--soft); }
 .top nav a:hover { background: var(--surface); color: var(--ink); }
