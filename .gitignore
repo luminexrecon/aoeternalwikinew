@@ -1,0 +1,7 @@
+.env
+.env.*
+__pycache__/
+.playwright-cli/
+
+# Local source art, not used by the website (about 118 MB).
+Atlantica WorldMap/

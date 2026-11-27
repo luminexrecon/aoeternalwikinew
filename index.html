@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#241f1c">
+  <meta name="description" content="Quests, collections and mob drops for Atlantica Eternal INA.">
+  <link rel="icon" href="data:,">
+  <title>Atlantica Eternal Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/db.js" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/home.js" defer></script>
+  <script src="assets/streamers.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top wrap">
+    <a class="brand" href="index.html">Atlantica Eternal <span>Wiki</span></a>
+    <nav aria-label="Main">
+      <a href="quest.html">Quest</a>
+      <a href="collection.html">Collection</a>
+      <a href="mobs.html">Mobs</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div class="hero-main">
+        <img class="hero-art" src="assets/hero/portrait.webp" alt="Atlantica Eternal main character art" width="720" height="742">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Atlantica Online</p>
+          <p class="hero-title">ETERNAL</p>
+          <p class="hero-sub">Fandom&#8209;Wiki</p>
+          <p class="hero-actions">
+            <a class="primary" href="https://aoeternal.com" target="_blank" rel="noopener">Download Game</a>
+            <a href="https://wa.me/richlucky" target="_blank" rel="noopener">Buy GCash</a>
+          </p>
+        </div>
+      </div>
+      <aside class="streamer-panel" id="streamers" aria-labelledby="h-streamers">
+        <h2 id="h-streamers">Our Official Streamer</h2>
+        <div class="streamer-viewport">
+          <ul class="streamer-track" id="streamer-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <div class="ticker">
+      <div class="ticker-track">
+        <!-- Written twice so the text can loop without a gap. -->
+        <p class="ticker-item">
+          <span>Please avoid RMT (selling in-game items for real money) and BOT usage, to keep the community healthy and the server alive.</span>
+          <span lang="id">Mohon hindari RMT (menjual barang game dengan uang sungguhan) dan penggunaan BOT, demi menjaga kesehatan komunitas dan kelangsungan server.</span>
+        </p>
+        <p class="ticker-item" aria-hidden="true">
+          <span>Please avoid RMT (selling in-game items for real money) and BOT usage, to keep the community healthy and the server alive.</span>
+          <span lang="id">Mohon hindari RMT (menjual barang game dengan uang sungguhan) dan penggunaan BOT, demi menjaga kesehatan komunitas dan kelangsungan server.</span>
+        </p>
+      </div>
+    </div>
+
+    <section class="intro">
+      <h1>Find a quest, a collection or a mob.</h1>
+      <form class="search" id="search-form" role="search">
+        <label class="visually-hidden" for="search">Search the wiki</label>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Quest, NPC, item set, mob or drop">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+      <p class="examples">
+        Try
+        <button type="button" data-query="ruby">ruby</button>
+        <button type="button" data-query="pegasus">pegasus</button>
+        <button type="button" data-query="goblin">goblin</button>
+      </p>
+    </section>
+
+    <p class="visually-hidden" id="search-status" role="status"></p>
+    <div id="load-state"></div>
+    <section id="results" class="results" aria-label="Search results" hidden></section>
+
+    <div id="ledgers" class="ledgers">
+      <section class="card card-quest" aria-labelledby="h-quest">
+        <header>
+          <h2 id="h-quest"><a href="quest.html">Quest</a></h2>
+          <span class="count" data-count="quests"></span>
+        </header>
+        <p>NPC, level, location, mission and rewards for each quest.</p>
+        <ul class="rows" id="quest-categories"></ul>
+      </section>
+
+      <section class="card card-collection" aria-labelledby="h-collection">
+        <header>
+          <h2 id="h-collection"><a href="collection.html">Collection</a></h2>
+          <span class="count" data-count="sets"></span>
+        </header>
+        <p>Which items each set needs, how to get them, and the bonus they give.</p>
+      </section>
+
+      <section class="card card-mobs" aria-labelledby="h-mobs">
+        <header>
+          <h2 id="h-mobs"><a href="mobs.html">Mobs info</a></h2>
+          <span class="count" data-count="mobs"></span>
+        </header>
+        <p>Level, attack, experience, type and item drops. Browse by level.</p>
+        <ul class="bands" id="mob-bands"></ul>
+      </section>
+    </div>
+
+    <noscript><p>Search and totals need JavaScript.</p></noscript>
+  </main>
+
+  <footer class="wrap">
+    <p>Community wiki by <strong>[CC]AfterMath</strong>.</p>
+  </footer>
+</body>
+</html>
