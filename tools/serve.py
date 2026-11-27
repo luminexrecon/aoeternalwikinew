@@ -10,7 +10,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC_FOLDERS = {'assets'}
+PUBLIC_FOLDERS = {'assets', 'legal'}
 
 
 class Handler(SimpleHTTPRequestHandler):

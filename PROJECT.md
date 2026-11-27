@@ -86,6 +86,7 @@ assets/
   home.js, quest.js, collection.js, mobs.js
   item-icons/          ikon 40x40 hasil ekstraksi dari client
   collection-icons/    gambar buatan sendiri (menggantikan ikon bawaan)
+legal/                 halaman legal GinsengCounter
 supabase/
   schema.sql           tabel dan aturan akses
   streamers.sql        tabel panel streamer beserta daftar awalnya
@@ -102,7 +103,9 @@ color palette.png      acuan warna
 Atlantica WorldMap/    gambar peta, belum dipakai di web
 ```
 
-File yang perlu di-deploy hanya file `.html` dan folder `assets/`.
+`legal/` berisi halaman Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi **GinsengCounter**. Alamatnya terdaftar di Google, jadi nama file dan isinya jangan diubah tanpa alasan.
+
+File yang perlu di-deploy hanya file `.html` serta folder `assets/` dan `legal/`.
 
 ## 7. Cara menjalankan
 
