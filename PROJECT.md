@@ -87,6 +87,7 @@ assets/
   item-icons/          ikon 40x40 hasil ekstraksi dari client
   collection-icons/    gambar buatan sendiri (menggantikan ikon bawaan)
 legal/                 halaman legal GinsengCounter
+deploy/                konfigurasi nginx dan skrip deploy VPS
 supabase/
   schema.sql           tabel dan aturan akses
   streamers.sql        tabel panel streamer beserta daftar awalnya
@@ -142,6 +143,17 @@ Edit tabel `streamers`: `name`, `description`, `youtube_url`, `tiktok_url`, dan 
 3. Jalankan `python tools/sync_icons.py`.
 
 Item yang hanya berbeda awalan (`+7`, `+10`, `[All Grade]`) memakai satu gambar yang sama.
+
+### Deploy ke VPS
+
+Sebagai root, pertama kali:
+
+```
+git clone https://github.com/luminexrecon/aoeternalwikinew.git /root/aoeternalwikinew
+bash /root/aoeternalwikinew/deploy/vps-deploy.sh
+```
+
+Setiap ada perubahan: push ke GitHub, lalu jalankan baris kedua lagi. Setelah itu purge cache di Cloudflare. Skrip menghapus wiki lama dan folder legal lama hanya setelah web baru terbukti menjawab; kalau gagal, keadaan sebelumnya dikembalikan.
 
 ## 8. Masalah yang diketahui
 
