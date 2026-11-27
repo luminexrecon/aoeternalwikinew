@@ -5,7 +5,8 @@
     python tools/sync_icons.py           update the "icon" column
 
 A picture in assets/collection-icons/ always wins. A client icon only fills an
-empty "icon" cell, so a path typed in the dashboard is kept.
+empty "icon" cell, or replaces an extracted icon whose file no longer exists, so a
+path typed in the dashboard is kept.
 """
 import argparse
 import csv
@@ -14,7 +15,7 @@ from collections import defaultdict
 from urllib.parse import quote
 
 from import_supabase import ROOT, Api, read_env
-from item_icons import CUSTOM, Icons, slug
+from item_icons import CUSTOM, EXTRACTED, Icons, slug
 
 BATCH = 200
 
@@ -33,7 +34,9 @@ def plan(items, icons):
     changes = defaultdict(list)
     for item in items:
         found = icons.path(item['part'])
-        if found and found != item['icon'] and (found.startswith(CUSTOM + '/') or not item['icon']):
+        # The game changed this picture and the old extracted file was removed.
+        gone = item['icon'].startswith(EXTRACTED + '/') and not (ROOT / item['icon']).is_file()
+        if found != item['icon'] and (gone or (found and (found.startswith(CUSTOM + '/') or not item['icon']))):
             changes[found].append(item['id'])
             item['icon'] = found
     return changes

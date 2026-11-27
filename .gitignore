@@ -5,3 +5,9 @@ __pycache__/
 
 # Local source art, not used by the website (about 118 MB).
 Atlantica WorldMap/
+
+# Every client icon, exported locally by tools/export_all_icons.py.
+collection icon/
+
+# Files received from the GM, not part of the website.
+asset dari GM/

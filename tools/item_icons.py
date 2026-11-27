@@ -17,7 +17,7 @@ INDEX = ROOT / 'tools' / 'item_icons.json'
 def slug(name):
     """"+10 Pegasus Sword" and "[All Grade] Pegasus Sword" share one picture."""
     name = re.sub(r"^\s*(?:(?:\[[^\]]*\]|\+\d+|LEGEND\b)\s*)+", '', name or '', flags=re.I)
-    return re.sub(r'[^a-z0-9]+', '-', name.lower().replace("'", '')).strip('-')
+    return re.sub(r'[^a-z0-9]+', '-', re.sub("['‘’]", '', name.lower())).strip('-')
 
 
 class Icons:

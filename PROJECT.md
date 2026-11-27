@@ -54,7 +54,7 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 |---|---|
 | Quest yang tampil (rantai quest) | 285: Main 141, General 36, Recruit 28, Repeat 75, Legion 5 |
 | Langkah quest | 2.324 |
-| Set koleksi | 281 (1.423 item) |
+| Set koleksi | 281 (1.422 item) |
 | Item koleksi bergambar | 1.133 dari 1.423 (274 nama item belum bergambar) |
 | Mob | 654, dengan 5.866 drop |
 | Streamer | 10 |
@@ -127,10 +127,14 @@ tools/
   write_config.py      membuat assets/config.js dari .env
   sync_icons.py        memasang gambar item ke Supabase
   extract_icons.py     mengambil ikon dari client (hanya membaca)
+  export_all_icons.py  mengekspor semua ikon client ke folder "collection icon"
+  icon_aliases.json    nama koleksi yang ditulis berbeda dengan nama item di client
+  client_items.py      membaca nama item dari client terkini dan dump lama
   import_supabase.py   impor data awal dari wiki lama
   quests.py, collection_sets.py, mobs.py, item_icons.py   pengolahan data
 .env                   kunci Supabase; tidak ikut ke repository
 missing-icons.csv      daftar item tanpa gambar
+collection icon/       semua ikon client (classified, unclassified); tidak ikut ke repository
 color palette.png      acuan warna
 Atlantica WorldMap/    gambar peta, belum dipakai; tidak ikut ke repository
 ```
@@ -156,6 +160,8 @@ Kebutuhan di PC: Python 3. `extract_icons.py` juga membutuhkan Pillow.
 4. Commit, push, lalu deploy supaya gambarnya ada di server.
 
 Item yang hanya berbeda awalan (`+7`, `+10`, `[All Grade]`) memakai satu gambar yang sama.
+
+Kalau nama koleksi beda ejaan dengan item di client, tambahkan baris di `tools/icon_aliases.json` (`"nama-file-tanpa-png": "Nama Item di Client"`), lalu jalankan `extract_icons.py` dan `sync_icons.py`.
 
 ### Deploy
 

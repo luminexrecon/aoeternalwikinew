@@ -13,11 +13,13 @@ from pathlib import Path
 
 from PIL import Image
 
+from client_items import icon_positions
 from item_icons import EXTRACTED, INDEX, ROOT, slug
 
 CLIENT = Path(sys.argv[1] if len(sys.argv) > 1 else r'F:\Atlantica Eternal INA') / 'DUI' / 'Image'
 DATA = Path(sys.argv[2] if len(sys.argv) > 2 else r'F:\atlantica-eternal-wiki\data\clean')
 # The client adds this to the 18 header bytes of its TGA files.
+ALIASES = ROOT / 'tools' / 'icon_aliases.json'
 KEY = bytes.fromhex('0000c8000035a16a429fe3d48409263ec76a')
 SIZE = 40
 PER_ROW = 10  # a sheet is 10 icons wide; the rest of the 512px texture is blank
@@ -69,13 +71,13 @@ def open_tga(path):
 
 
 def item_cells():
-    """slug -> (sheet number, cell index) for every named item."""
-    cells = {}
-    for item in json.loads((DATA / 'items.json').read_text(encoding='utf-8')):
-        sheet, cell = item['_all'].get('ImageFile', ''), item['_all'].get('ImageFont', '')
-        key = slug(item['name_en'])
-        if key and sheet.isdigit() and cell.isdigit():
-            cells.setdefault(key, (int(sheet), int(cell)))
+    """slug -> (sheet number, cell index) for every named item, plus the aliases."""
+    cells, by_name = icon_positions(DATA, CLIENT.parent.parent)
+    # Collection names the client spells differently: slug -> client item name.
+    for key, name in json.loads(ALIASES.read_text(encoding='utf-8')).items():
+        if name not in by_name:
+            raise SystemExit(f'{ALIASES.name}: no client item called "{name}"')
+        cells.setdefault(key, by_name[name])
     return cells
 
 
