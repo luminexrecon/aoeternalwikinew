@@ -1,0 +1,179 @@
+npc NIKOLA | Nikola
+tab General | 3
++5 Pegasus Equipment Box | Pegasus Equipment Box x50
++5 Dark Pegasus Equipment Box | Dark Pegasus Equipment Box x50
++5 Judgment Equipment Box | Judgment Equipment Box x50
++5 Twilight Equipment Box | Twilight Equipment Box x50
+Crystal Of Temptation | Atlantis Platinum Coin x10
+Crystal Of Darkness | Atlantis Platinum Coin x10
+Atlantis Copper Coin | Atlantis Coin Shard x11
+Atlantis Silver Coin | Atlantis Copper Coin x11
+Atlantis Gold Coin | Atlantis Silver Coin x11
+Atlantis Platinum Coin | Atlantis Gold Coin x11
+Old Kendama | Atlantis Silver Coin x70
+Sealed Guan Dao | Atlantis Gold Coin x120
+Red Hare's Saddle | Atlantis Gold Coin x12
+Aeolus' Horn | Atlantis Gold Coin x20
+Hermes' Herb | Atlantis Gold Coin x3
+Shining Gold Sickle | Atlantis Gold Coin x120
+Giant Bull's Horn | Atlantis Gold Coin x120
+Heavenly Crystal | Atlantis Gold Coin x5
+tab Usable | 2
+# The game window cuts off some amounts of these licenses; "?" until the user supplies them.
+Exp Concentration License (No Trade/1 Day) | Exp Concentration License (1 Hr/ No Trade) x?
+Exp Concentration License (No Trade/1 Day) | Exp Concentration License (No Trade/3 Hrs) x?
+Exp Concentration License (7 Day) | Exp Concentration License (1 Day) x8
+Exp Concentration License (7 Days/No Trade) | Exp Concentration License (No Trade/1 Day) x?
+Ancient Book Of Experience | Book Of Experience [Adv] x11
+Ancient Skill Book | Ancient Book Of Experience x11
+Ancient Book Of Knowledge | Ancient Skill Book x6
+Ancient Book Of Intelligence | Ancient Book Of Knowledge x2
+Ancient Book Of Growth | Ancient Book Of Intelligence x6
+Orb Of Supremacy | Ancient Book Of Growth x11
+Ancient Skill Book(10 Billion) | Warrior's Ancient Manual (Merc. Only) x7
+tab Usable | 2
+Book: War Cry [I] | Sea Element x500 | limit 80 | weekly
+Book: Blazing Earth [I] | Flame Element x500 | limit 40 | weekly
+Book: Marauder's Edge [I] | Sunset Afterglow x5 | limit 40 | weekly
+Book: Crimson Blade [I] | Sea Element x500 | limit 80 | weekly
+Book: Forest Prison [I] | Earth Element x500 | limit 80 | weekly
+Book: Beast's Soul [I] | Earth Element x700 | limit 80 | weekly
+Book: Empress' Blessing [I] | Sea Element x900 | limit 80 | weekly
+Book: Empress' Curse [I] | Sea Element x300 | limit 80 | weekly
+Book Of Expertise | Sea Element x1000 | limit 50 | weekly
+
+npc PADDLE DOLL | Paddle Doll
+tab Event | 2
+need Regular Toy Repair Hammer
+Toy Factory Pass | Gold x100000000
+Magic Book: Protection of Galaxy [Lv.4] (No Trade) | 350
+Magic Book: Blessing of Galaxy [Lv.4] (No Trade) | 350
+Magic Book: Ari's Patience [Lv.4] (No Trade) | 350
+Magic Book: Flash of Galaxy [Lv.4] (No Trade) | 350
+Magic Book: Splitting Starlight [Lv.4] (No Trade) | 350
+Magic Book: Starlight Dash [Lv.4] (No Trade) | 350
+Magic Book: Starlight Boost [Lv.4] (No Trade) | 350
+Magic Book: Ann's Rush [Lv.4] (No Trade) | 350
+tab Event | 5
+need Regular Toy Repair Hammer
+Chic Idol Hair | 1500
+Chic Idol Outfit | 1500
+Chic Idol Lightstick | 1500
+Chic Idol Stage | 1500
+Trench Coat Hair | 1500
+Trench Coat Outfit | 1500
+Late Autumn Squirrel Tail | 1500
+Late Autumn Squirrel Car | 1500
+Ching Ya: Clover Outfit (No Trade) | 2000
+St. Patrick Garuda's Wings (Event) | 1500
+St. Patrick Headpiece (Event) | 1500
+St. Patrick Outfit (Event) | 1500
+Aristocratic Elf Headdress | 1500
+Aristocratic Elf Costume | 1500
+Elf Headdress | 1500
+Elf Costume | 1500
+Musketeer Hat | 1500
+Musketeer Outfit | 1500
+Elderbranch | 1500
+Spirit Eldebranch | 1500
+Valentine's Day Chocolate Of Love | 500
+White Cookie Decoration | 500
+Acong Buddy (No Trade) | 500
+Wings Of Love | 500
+Chocolate Hair Accessory | 2000
+Cupcake Hair Accessory (No Trade) | 2000
+tab Event | 4
+need Regular Toy Repair Hammer
+Christmas Toy Box | Advanced Toy Repair Hammer x150
+Title: Toy Collector Master | Advanced Toy Repair Hammer x500
+Secret Vial Of Potential [I] | 50
+Toy Factory Buff | 15
+Swimsuit Set | 2000
+Summer Guardian Headdress | 2000
+Summer Guardian Costume | 2000
+Ponytails For Hakama | 2000
+Hakama | 2000
+Headdress For Hakama | 2000
+Gorgeous Hakama | 2000
+Jackpot Valentine Trinket Cube | 30
+Valentine's Earring(No Trade) | 500
+Valentine's Necklace(No Trade) | 500
+Valentine's Bracelet(No Trade) | 500
+Valentine's Ring (No Trade) | 500
+Chocolate Earring (No Trade) | 500
+Chocolate Necklace (No Trade) | 500
+Chocolate Bracelet (Untradeable) | 500
+Chocolate Ring (No Trade) | 500
+Heart Balloons of Affection | 2000
+Heart Wings of Affection | 2000
+
+npc PANDORA ACONG | Pandora Acong
+tab General | 2
+need Pandora Coin
+Pandora Coin | Art gallery Medal x1
+Flame Cerberus | 250
+Feral Fenrir | 180
+Fenrir | 150
+Enraged Beastman's Symbol | 180
+Beastman's Symbol | 150
+[EVENT]Storm Archangel Wings | 150
+[EVENT]Blazing Archangel Wings | 150
+[EVENT]Frost Archangel Wings | 150
+tab Event | 1
+Golden Bunny (No Trade) | Red Egg x1
+
+npc PRINCE VACLAV OF OPAVA | Prince Vaclav of Opava
+tab Event | 3
+need Faust's Trace
+Faust Mansion Invitation (Pc / Event) | Atlas Ore x5
+Faust Summon Marble [Lv. 120] (Event) | 1300
+Wolf Spirit | 2000
+Baby Elemental Spirit | 2000
+Shaman Head | 2000
+Shaman Outfit | 2000
+Viking Eagle | 2000
+Wolf Head | 2000
+Viking Head | 2000
+Viking Costume | 2000
+Cozy Arctic Fox | 2000
+Cozy Winter Socks | 2000
+Cozy Winter Headgear | 2000
+Cozy Winter Coat | 2000
+Black Dolphin Tube | 1300
+Blue Dolphin Tube | 1300
+Pink Dolphin Tube | 1300
+Ariana's Puzzle Piece | 50
+tab Event | 4
+need Faust's Trace
+Beast Form of the Demon of Chaos | 1200
+Chain Core of the Demon of Chaos | 1200
+Head of the Demon of Chaos | 1200
+Body of the Demon of Chaos | 1200
+Halloween Zombie Hat | 800
+Halloween Zombie Outfit | 800
+Dark Knight Costume Set | 1500
+Matador Costume Set | 1500
+Zorro Outfit Set | 1500
+Dark Pirate Costume Set | 1500
+Succubus Hair | 1500
+Succubus Dress | 1500
+Splendid Crystal Rudolph Sleigh | 500
+Cute Rudolph Bag | 500
+Santa Bathing Cap | 500
+Santa Swimsuit | 500
+Incarnation of Archangel | 500
+Archangel Wings | 500
+Archangel Battle Suit | 500
+Archangel Battle Cap | 500
+tab Event | 2
+need Faust's Trace
+Maroon Soccer Headband | 1500
+Maroon Soccer Uniform | 1500
+Red-And-Blue Soccer Headband | 1500
+Red-And-Blue Soccer Uniform | 1500
+Blue-And-White Soccer Headband | 1500
+Blue-And-White Soccer Uniform | 1500
+Black-And-White Soccer Headband | 1500
+Black-And-White Soccer Uniform | 1500
+Red-And-White Soccer Headband | 1500
+Red-And-White Soccer Uniform | 1500

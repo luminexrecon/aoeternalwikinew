@@ -1,0 +1,119 @@
+npc POINTRY | Pointry | points
+# Parts of long names are cut off by the game window; "..." marks what is still unknown.
+tab Guild | 4
+need Guild Points
+Secret Vial Of Protection | 10000
+Avalon Key | 25000
+Snake Scale Key | 200
+Key of Lunacy | 1000
+Immortal King's Key | 1000
+Broken Stalactite Key | 1300
+Cube Of Amnesia | 1500
+Ghost Commander's Key | 3000
+Alcatraz Key | 5000
+World Tree Gateway Key | 7000
+Chaos Key | 7500
+Guild Operation Textbook | 550
+[Guild] Feast With Friends | 600
+[Guild] Feast Of Unity | 3000
+[Guild] Feast Of Growth | 2000
+[Guild] Feast Of Craftsmanship | 4000
+tab Battle | 8
+need Battle Points
+Harlequin's Mask (No Trade) | 3500
+League Victory Booster | 1250
+League Exp Booster | 1250
+Merlin's Palace Key | 2000
+Godless Challenge | 2000
+Magic Power Control Center Pass | 750
+Fire Dragon Key | 600
+Corrupted Key | 750
+Infatuation Jewel | 500
+Occupied Shoreline Map | 400
+Sealed Black Key | 400
+Three Headed Dragon Tag | 300
+Arachne's Web | 200
+Sea King's Scale | 150
+Emblem Of Trust | 2000
+Hand-Made Carnation | 500
+[Common] Nouvelle Cuisine Feast | 350
+[General] Quick-Grow Feast | 500
+Snowy White Horse | 150
+Improved Strength Refund Vial | 500
+Improved Vitality Refund Vial | 500
+Improved Dexterity Refund Vial | 500
+Improved Intelligence Refund Vial | 500
+Secret Vial Of Potential [II] (No Trade) | 1000
+Merc. Lv. +1 Coupon [Lv. 165] | 200
+[Merc Only] +1 Level Up Ticket [1...] | 500
+[Merc Only] +1 Level Up Ticket [1...] | 1000
+[Merc Only] +1 Level Up Ticket [1...] | 2000
+[Merc Only] +1 Level Up Ticket [1...] | 3000
+[Merc Only] +1 Level Up Ticket [1...] | 10000
+[Merc Only] +1 Level Up Ticket [1...] | 12000
+[Merc Only] +1 Level Up Ticket [1...] | 15000
+Golden Tears (No Trade) | 300
+Growth Vial(No Trade) | 300
+Exp Concentration License (No Trade...) | 3000
+Quest Exp 2x License (1 Day/No Trade) | 3000
+Mercenary Transfer Ticket | 5000
+[Event] Star Sphere (Japan) | 8000
+Sorceress Idol (No Trade) | 2500
+Merc. Room License (Perm. / No Trade) | 5000
+tab Fishing | 3
+need Fishing Points
+Blessed Ambrosia (No Trade) | 20
+Growth Vial(No Trade) | 60
+Golden Tears (No Trade) | 30
+Purified Enchant Stone (No Trade) | 60
+Purified Enhance Stone (No Trade) | 15
+Lucky Enhance Stone (No Trade) | 1000
+Warrior's Ancient Manual (Merc. Only) | 3000
+Merc. Lv. +1 Coupon [Lv. 150] | 10000
+Merc. Lv. +1 Coupon [Lv. 160] | 20000
+Merc. Lv. +1 Coupon [Lv. 165] | 40000
+Mercenary Level Up Ticket (Lv 18...) | 100000
+Honey Jar Key | 6000
+Hand-Made Carnation | 140
+Emblem Of Trust | 480
+Albert's Fishing Tackle | 240
+tab AT | 8
+need AT Points
+Mount Enhancement Stone (No Trade) | 500
+Mount Dismantle Hammer | 5000
+Decoration Dismantle Hammer | 5000
+Hat Dismantle Hammer | 5000
+Costume Dismantle Hammer | 5000
+Infatuation Jewel | 400
+Holy Ares' Earrings | 1200
+Holy Artemis' Earrings | 1200
+Holy Hestia's Earrings | 1200
+Holy Metis' Earrings | 1200
+Holy Ares' Bracelet | 1200
+Holy Artemis' Bracelet | 1200
+Holy Hestia's Bracelet | 1200
+Holy Metis' Bracelet | 1200
+Ares' Splendid Earrings | 450
+Artemis' Splendid Earrings | 450
+Metis' Splendid Earrings | 450
+Hestia's Splendid Earrings | 450
+Ares' Splendid Bracelet | 450
+Artemis' Splendid Bracelet | 450
+Metis' Splendid Bracelet | 450
+Hestia's Splendid Bracelet | 450
+Ares' Glittering Bracelet | 150
+Artemis' Glittering Bracelet | 150
+Metis' Glittering Bracelet | 150
+Hestia's Glittering Bracelet | 150
+Ares' Glittering Earrings | 150
+Artemis' Glittering Earrings | 150
+Metis' Glittering Earrings | 150
+Hestia's Glittering Earrings | 150
+Ares' Earrings | 10
+Artemis' Earrings | 10
+Metis' Earrings | 10
+Hestia's Earrings | 10
+Ares' Bracelet | 10
+Artemis' Bracelet | 10
+Metis' Bracelet | 10
+Hestia's Bracelet | 10

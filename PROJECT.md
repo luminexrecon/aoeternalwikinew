@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 27 November 2026. Web sudah live.
+> Diperbarui 28 November 2026. Web sudah live; NPC Exchange selesai dan menunggu deploy; forum Discussion sedang direncanakan.
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@
 
 Wiki komunitas untuk server **Atlantica Eternal INA**, dibangun ulang dari wiki lama dengan tampilan yang lebih sederhana dan nyaman di mata. Web berupa halaman statis yang membaca data langsung dari Supabase.
 
-Isi utamanya tiga bagian: **Quest**, **Collection** (beserta Collection effect), dan **Mobs info**.
+Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info**, dan **NPC Exchange**.
 
 **Sasaran pengguna:** pemain game ini. Karena gamenya di PC, wiki dirancang untuk dibuka di PC; tampilan HP bukan prioritas.
 
@@ -27,7 +27,9 @@ Isi utamanya tiga bagian: **Quest**, **Collection** (beserta Collection effect),
 | Quest | Selesai, live (template sudah disetujui) |
 | Collection effect dan Collection list | Selesai, live |
 | Mobs info | Selesai, live |
+| NPC Exchange | Selesai, data di Supabase; menunggu deploy |
 | Banned List | Selesai, data masih 100 nick contoh |
+| Discussion (forum) | Rencana; contoh tampilan hanya di komputer lokal (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
 | Database Supabase | Terpasang, dipakai semua halaman |
 | Deploy ke VPS | Selesai; wiki lama sudah diganti |
@@ -43,6 +45,7 @@ Isi utamanya tiga bagian: **Quest**, **Collection** (beserta Collection effect),
 | `/collection-list` | Tabel koleksi bergaya spreadsheet dengan ikon item, pencarian, dan filter Effects, Classes, NPCs |
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
+| `/exchange` | Daftar tukar item per NPC dan tab: item, bahan, jumlah, batas tukar. Pencarian dua arah: didapat dari NPC mana, dan bisa ditukar jadi apa. Klik nama bahan untuk mencarinya |
 | `/banned` | Tabel pemain yang di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
@@ -59,6 +62,7 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 | Set koleksi | 281 (1.423 item) |
 | Item koleksi bergambar | 1.408 dari 1.423 (11 nama item belum bergambar, 4 baris tanpa nama) |
 | Mob | 654, dengan 5.866 drop |
+| NPC Exchange | 39 NPC, 1.501 penukaran |
 | Streamer | 10 |
 | Nick banned | 100 (contoh, berawalan `Dummy`) |
 
@@ -79,6 +83,7 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 | Quest | `quests`, `quest_steps` |
 | Collection | `collection_effects`, `collection_sets`, `collection_set_effects`, `collection_items` |
 | Mobs | `mobs`, `mob_drops`, `mob_locations` |
+| NPC Exchange | `exchange_npcs`, `exchange_items` |
 | Panel streamer | `streamers` |
 | Banned List | `banned_users` |
 
@@ -103,6 +108,15 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 - Label "Event" atau "Aspi event" diisi di kolom `tag`.
 - Filter NPC dihitung dari kolom `method`; kolom `npcs` di `collection_sets` tidak dipakai.
 
+**NPC Exchange**
+- NPC di `exchange_npcs`: `name`, `is_event` (label Event), `hidden` (centang untuk menyembunyikan). Kolom `id` dipakai di alamat halaman. NPC tanpa baris tidak tampil.
+- Satu baris di `exchange_items` satu penukaran: `item`, `material`, `amount`, `exchange_limit`, `level_range`, `reset_time`, `tab`, `position`.
+- `tab` adalah nama tab di web (misalnya `Event 1`); urutan tab mengikuti baris pertamanya.
+- `amount` kosong tampil `?`. `Gold` dan poin (`AoA Points`, `Guild Points`, `Battle Points`, `Fishing Points`, `AT Points`) ditulis persis seperti itu.
+- `position` berkelipatan 10 supaya baris bisa disisipkan; baris baru otomatis di urutan terakhir.
+- `icon` berisi alamat gambar, misalnya `assets/exchange-icons/oriharukon.png`; kosong tampil sebagai kotak.
+- Data awal disalin dari screenshot game dan masuk lewat `supabase/exchange.sql`.
+
 **Banned List**
 - Satu baris satu pemain: `nick`, `guild`, `nation`, `case_detail` (kolom Case di web), `status`.
 - `status` dipilih dari daftar: `Permanent` atau `30 Days`; wajib diisi.
@@ -117,22 +131,26 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 ## 6. Struktur folder
 
 ```
-index.html, quest.html, collection.html, collection-list.html, mobs.html, banned.html
+index.html, quest.html, collection.html, collection-list.html, mobs.html, exchange.html, banned.html
+discussion.html        contoh tampilan forum (belum dipublikasikan)
 assets/
   style.css            gaya semua halaman
   config.js            URL dan kunci publik Supabase (dibuat write_config.py)
   db.js                membaca dan membentuk data dari Supabase
   common.js            fungsi bersama (pencarian, dropdown filter, status memuat)
-  home.js, quest.js, collection.js, mobs.js, banned.js, streamers.js
+  home.js, quest.js, collection.js, mobs.js, exchange.js, banned.js, streamers.js
+  discussion.js, discussion.css, discussion-sample.js   contoh tampilan forum
   hero/                gambar karakter halaman utama
   streamers/           logo YouTube dan TikTok
   item-icons/          ikon 40x40 hasil ekstraksi dari client
+  exchange-icons/      ikon NPC Exchange, dipotong dari screenshot
   collection-icons/    gambar buatan sendiri (menggantikan ikon bawaan)
 legal/                 halaman legal GinsengCounter
 deploy/                konfigurasi nginx dan skrip deploy VPS
 supabase/
   schema.sql           tabel utama dan aturan akses
   streamers.sql        tabel panel streamer beserta daftar awalnya
+  exchange.sql         tabel NPC Exchange beserta data awalnya
   banned.sql           tabel Banned List beserta 100 nick contoh
   banned_columns.sql   kolom guild, nation, case, status (dijalankan setelah banned.sql)
 tools/
@@ -142,6 +160,8 @@ tools/
   extract_icons.py     mengambil ikon dari client (hanya membaca)
   export_all_icons.py  mengekspor semua ikon client ke folder "collection icon"
   icon_aliases.json    nama koleksi yang ditulis berbeda dengan nama item di client
+  exchange_build.py    membuat exchange.sql dan ikon dari daftar di tools/exchange
+  exchange/            daftar NPC Exchange yang disalin dari screenshot
   client_items.py      membaca nama item dari client terkini dan dump lama
   import_supabase.py   impor data awal dari wiki lama
   quests.py, collection_sets.py, mobs.py, item_icons.py   pengolahan data
@@ -150,6 +170,7 @@ missing-icons.csv      daftar item tanpa gambar
 collection icon/       semua ikon client (classified, unclassified); tidak ikut ke repository
 color palette.png      acuan warna
 Atlantica WorldMap/    gambar peta, belum dipakai; tidak ikut ke repository
+NPC EXCHNAGE LIST/     screenshot NPC Exchange (memuat chat dan nick pemain); tidak ikut ke repository
 ```
 
 `legal/` adalah halaman aplikasi **GinsengCounter** yang alamatnya terdaftar di Google, jadi nama file dan isinya jangan diubah tanpa alasan.
@@ -164,6 +185,7 @@ Kebutuhan di PC: Python 3. `extract_icons.py` juga membutuhkan Pillow.
 | `python tools/write_config.py` | Setelah URL atau kunci publik di `.env` berubah |
 | `python tools/sync_icons.py` | Setelah menambah gambar atau item (`--check` untuk melihat saja) |
 | `python tools/extract_icons.py` | Mengambil ulang ikon dari client, lalu jalankan `sync_icons.py` |
+| `python tools/exchange_build.py` | Hanya untuk menyusun data awal NPC Exchange dari screenshot; setelah SQL dijalankan, edit di Supabase |
 
 ### Menambah gambar item
 
@@ -213,13 +235,101 @@ Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 | Data quest Repeat tidak lengkap | Sebagian hanya punya judul dan NPC |
 | Sel gabungan koleksi | Perlu dibandingkan dengan spreadsheet asli pada set yang isinya tidak merata, misalnya Baphomet Set Collection |
 | Gambar item belum lengkap | Lihat `missing-icons.csv` |
+| Nama dan jumlah NPC Exchange yang terpotong | Nama berakhiran `...` di Pointry, dan 4 baris tanpa jumlah (3 di Nikola, 1 di Halloween Ghost); lengkapi di `exchange_items` |
 | Tombol Buy GCash | Tautan `wa.me/richlucky` dibawa dari landing page lama; perlu dicoba |
 | Ukuran unduhan | Per kunjungan sekitar 50-120 KB per bagian, halaman utama sekitar 260 KB; pantau kuota di dashboard Supabase |
 
-## 10. Langkah berikutnya
+## 10. Rencana forum Discussion
 
-1. Atur Browser Cache TTL di Cloudflare.
-2. Perbaiki data yang janggal langsung di Supabase.
-3. Lengkapi gambar item yang masih kosong.
-4. Putuskan apakah price list GCash perlu dibawa ke web baru.
-5. Pertimbangkan cadangan data Supabase secara berkala.
+Halaman diskusi dengan akun pengguna. Semua orang bisa membaca; hanya yang sudah login bisa menulis.
+
+### Sudah diputuskan (27 November 2026)
+
+| Hal | Keputusan |
+|---|---|
+| Bentuk | Forum sendiri, bukan sekadar tautan ke Discord |
+| Login | Email atau Discord (tanpa Google) |
+| Moderator | Untuk saat ini hanya [CC]AfterMath |
+
+### Belum diputuskan
+
+| Pertanyaan | Saran |
+|---|---|
+| Login email pakai kode atau password? | Kode lewat email: tidak ada password yang bisa lupa atau bocor |
+| Kategori | General, Quest, Collection, Mobs; tanpa Trade supaya tidak jadi tempat RMT |
+| Halaman privasi dan aturan forum | Buat halaman khusus wiki; halaman legal GinsengCounter tidak diubah |
+| Tampilan contoh | Menunggu penilaian |
+
+### Contoh tampilan
+
+Sudah dibuat dengan data karangan. Tidak ada yang disimpan, dan menu **Discussion** baru ada di halaman ini. Jalankan `python tools/serve.py`, lalu buka:
+
+| Alamat lokal | Isi |
+|---|---|
+| http://127.0.0.1:5199/discussion | Daftar topik dengan filter kategori dan pencarian |
+| http://127.0.0.1:5199/discussion?topic=2 | Satu diskusi dengan komentar |
+| http://127.0.0.1:5199/discussion?as=member&new=1 | Form membuat topik |
+
+Pilihan **Guest**, **Member**, dan **Moderator** di bagian atas hanya ada di contoh.
+
+### Isi versi pertama
+
+| Bagian | Rencana |
+|---|---|
+| Topik | Kategori, judul 5-100 karakter, isi teks maksimal 5.000 karakter |
+| Komentar | Teks maksimal 2.000 karakter, bisa mengutip |
+| Nick forum | Dipilih saat pertama masuk, tidak boleh sama; email tidak ditampilkan |
+| Laporan | Member bisa melaporkan tulisan |
+| Pembatasan | Jeda antar kiriman |
+| Aturan forum (usulan) | Sopan; tanpa RMT dan iklan BOT; tidak menuduh pemain lain dengan menyebut nama; satu pertanyaan per topik |
+
+Ditunda: upload gambar, format teks, pesan pribadi, like, notifikasi, dan tombol angkat moderator di web.
+
+### Peran
+
+| Hak | Member | Moderator | Admin |
+|---|:-:|:-:|:-:|
+| Buat topik dan komentar | ya | ya | ya |
+| Ubah atau hapus tulisan sendiri | ya | ya | ya |
+| Sembunyikan tulisan orang lain, kunci atau sematkan topik | | ya | ya |
+| Blokir akun member | | ya | ya |
+| Angkat atau cabut moderator, atur kategori | | | ya |
+
+- Peran disimpan di tabel `profiles` (`member`, `moderator`, `admin`) dan tidak bisa diubah oleh pengguna sendiri.
+- Menambah moderator: orangnya mendaftar di web, lalu admin mengubah perannya di Table Editor Supabase. Mencabutnya dengan mengembalikan ke `member`.
+- Moderator bekerja lewat web, tanpa akses ke Supabase. Moderator tidak bisa memblokir admin atau sesama moderator.
+- Tulisan yang disembunyikan bisa dikembalikan, dan tindakan moderasi dicatat.
+
+### Keamanan
+
+- Semua aturan (siapa boleh menulis dan mengubah apa, batas panjang, jeda kirim) dipasang di database, bukan hanya di tampilan.
+- Tulisan pengguna selalu ditampilkan sebagai teks biasa.
+- Aturan akses semua tabel diperiksa sebelum pendaftaran dibuka.
+- Kunci rahasia layanan email, Discord, dan Turnstile ditempel langsung di dashboard Supabase, tidak masuk repository atau chat.
+
+### Yang perlu disiapkan
+
+| Kebutuhan | Keterangan |
+|---|---|
+| Layanan email (SMTP) | Email bawaan Supabase hanya mengirim ke anggota tim proyek. Saran: Resend, paket gratis 3.000 email per bulan dan maksimal 100 per hari (dicek 27 November 2026); domain diverifikasi lewat DNS di Cloudflare |
+| Aplikasi Discord | Dibuat di Discord Developer Portal |
+| Cloudflare Turnstile | Gratis, untuk menahan bot |
+
+### Urutan pengerjaan
+
+1. Contoh tampilan disetujui.
+2. Database dan aturan aksesnya (SQL).
+3. Login email dan Discord.
+4. Halaman forum membaca dan menulis ke database; fitur moderasi.
+5. Halaman privasi dan aturan forum.
+6. Menu Discussion di semua halaman, pengalihan alamat `.html`, pengecekan di skrip deploy.
+7. Pengujian, lalu pendaftaran dibuka.
+
+## 11. Langkah berikutnya
+
+1. Nilai contoh tampilan forum dan jawab pertanyaan di bagian 10.
+2. Atur Browser Cache TTL di Cloudflare.
+3. Perbaiki data yang janggal langsung di Supabase.
+4. Lengkapi gambar item yang masih kosong.
+5. Putuskan apakah price list GCash perlu dibawa ke web baru.
+6. Pertimbangkan cadangan data Supabase secara berkala.

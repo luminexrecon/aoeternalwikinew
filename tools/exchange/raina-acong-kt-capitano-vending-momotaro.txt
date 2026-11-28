@@ -1,0 +1,208 @@
+npc RAINA | Raina
+tab Event | 2
+need Rose
+Rose Garden Key | Atlas Ore x10
+Yeti | 3999
+Winter Wool Cape | 3999
+Winter Wool Hat | 3999
+Winter Wool Clothes | 3999
+Apprentice Black Wyvern | 3999
+Apprentice Dragon Knight Cloak | 3999
+Apprentice Dragon Knight Helm | 3999
+Apprentice Dragon Knight Armor | 3999
+tab Event | 6
+need Rose
+Giant Gorilla | 3500
+Berserker Battle Axe | 3500
+Berserker Head | 3500
+Berserker Outfit | 4000
+Rose Hairpin (No Trade) | 3500
+Rose Outfit (No Trade) | 3500
+Beach Hat [2] | 3500
+Beach Outfit | 4000
+Wave Circlet | 4000
+Vestment Of The Waves | 4000
+Battle Of The Waves Seahorse | 4000
+Pearl Shell Mount | 4000
+Deep Sea White Shell Decoration | 4000
+Faded White Seashell Decoration | 4000
+Deep Sea Purple Shell Decoration | 4000
+Sea Horse Soldier Of The Waves | 4000
+Baron's Conquest Helm | 4000
+Baron's Conquest Armor | 4000
+Possessed Demonic Horns | 4000
+Possessed Demonic Outfit | 4000
+Merciless Spirit Commander Head Decoration | 4000
+Merciless Spirit Commander Outfit | 4000
+Miracle Potion | 5
+Succubus Dress Box | 6000
+Red Officer Hat | 4000
+Red Officer Uniform | 4000
+Plain Butterfly Wings | 4000
+Plain White Day Hat | 4000
+Plain White Day Outfit | 4000
+Strawberry Macarons | 4000
+Choco Butterfly Wings | 4000
+Assassin's Arrow (14 Days) | 666
+Assassin's Bullet (14 Days) | 666
+Assassin's Cannonball (14 Days) | 666
+Assassin's Music Sheet (14 Days) | 666
+Sage's Charm (7 Days) | 750
+
+npc STAR-THIEF ACONG | Star-thief Acong
+tab General | 9
+Star Stone [I] Box | Atlas Ore x100
+stones Star Stone: Rabbit | 12
+stones Star Stone: Panda | 12
+stones Star Stone: Blue Wolf | 6
+stones Star Stone: Blue Scorpion | 6
+stones Star Stone: Red Ox | 6
+stones Star Stone: Red Fox | 6
+stones Star Stone: Gold Ram | 6
+stones Star Stone: Gold Eagle | 6
+stones Star Stone: White Whale | 6
+stones Star Stone: White Monkey | 6
+stones Star Stone: Black Shark | 6
+stones Star Stone: Black Cat | 6
+tab General | 1
+Essence of the Great Tree [Lv.2] | Essence of the Great Tree [Lv.1] x5
+Essence of the Great Tree [Lv.3] | Essence of the Great Tree [Lv.2] x10
+Essence of the Great Tree [Lv.4] | Essence of the Great Tree [Lv.3] x15
+tab General | 1
+Star Stone [II] Box | Star Stone [I] Box x6
+Star Stone [III] Box | Star Stone [II] Box x6
+Star Stone [IV] Box | Star Stone [III] Box x6
+Star Stone [V] Box | Star Stone [IV] Box x6
+
+npc TIGERFIELD K.T | Tigerfield K.T
+tab General | 6
+need Blue Glory
+Blue Glory | Symbol Of Glory x2
+Bloodmoon Championship Box | 4000
+Sae Live Venue Tickets | 25
+Merlin's Palace Key | 30
+Intense Aura | 50 | level 175-200
+Lord's Authority Ring | 500 | level 175-200
+Lord's Ring Of Honor | 1000 | level 175-200
+Double EXP License (30 min/No Trade) | 50
+Corrupted Dragon Necklace | 1000 | level 175-200
+Crimson Kronos Banner | 500
+Midnight Kronos Banner | 500
+Green Kronos Warhorse | 500
+Purple Kronos Warhorse | 500
+Crimson Kronos Warhorse | 500
+Midnight Kronos Warhorse | 500
+Title: Consummate Fighter | 250
+Title: Mad Dog | 750
+Title: Arena Master | 1000
+Mercenary Transfer Ticket | 750
+Operation Orders | 20
+Atlas Restoration Ore (No Trade) | 6
+Atlas Outfit Stone (No Trade) | 4
+Rin's Precious Puppet (No Trade) | 500
+Harlequin's Mask (No Trade) | 500
+Merc. Lv. +1 Coupon [Lv. 160] | 40
+Merc. Lv. +1 Coupon [Lv. 165] | 60
+Mercenary Level Up Ticket (Lv 180) | 400
+Mercenary +1 Level Up Ticket [1~185 Lv](No Trade) | 600
+Mercenary Level Up Ticket (Lv 190) | 800
+Merc. Room License (Perm. / No Trade) | 50
+Glorious Accessory Box | 20
+[Common] Glorious Feast | 5
+[General] Quick-Grow Feast | 5
+tab General | 1
+need Proof of Fighter
+Bloodmoon Championship Box | 250
+LEGEND Gilgamesh Equipment Box | 500
+LEGEND Osiris Equipment Box | 500
+LEGEND Ghost Equipment Box | 500
+LEGEND Nostalgic Weapon | 500
+Double EXP License (30 min/No Trade) | 30
+tab WK Exchange | 3
+need Eternal Champion Ticket
+Eternity Weapon | 25
+HMG 'R.I.P.' | 25
+Eternity's Coffin | 25
+Eternal Coffin | 25
+Sloth's Weapon Selection Box | 20
+Bloodmoon Championship Box | 4
+LEGEND Macan Cemani | 15
+LEGEND Yellow Tiger | 10
+LEGEND Chironia's Best Friend | 10
+Brilliant Combat Bird | 10
+Golden Combat Bandit | 10
+Pink Combat Bandit | 10
+Common Combat Type | 10
+[Merc Only] +1 Level Up Ticket [1 - 170 Lv] | 1
+[Merc Only] +1 Level Up Ticket [1 - 175 Lv] | 2
+Mercenary Level Up Ticket (Lv 180) | 3
+Mercenary +1 Level Up Ticket [1~190 Lv](No Trade) | 4
+
+npc TRAITOR CAPITANO | Traitor Capitano
+tab General | 3
+need Dell'arte Page
+Dell'arte's Ambition | 300
+Harlequin's Mask [Lv. 120] (No Trade) | 300
+Dell'arte Phantom Sword | 150
+events Book: Dell'arte | 5 10 15 20
+events Book: Fatal Flourish | 5 10 15 20
+events Book: Masquerade | 5 10 15 20
+
+npc VENDING MACHINE | Vending Machine
+tab General | 2
+need Gold
+Film | 10000
+K-Type Screw | 5000
+Bearing No.1 | 30000
+Type B Battery | 30000
+Rubber Tire | 100000
+Green Security Card | 100000
+Industrial Detergent | 50000
+Gang's Secret Room Key | 5000000
+
+npc YOUNG MOMOTARO | Young Momotaro
+tab Event | 5
+need Cherry Blossom Bouquet
+Cherry Blossom Festival Ticket | Atlas Ore x5
+Cherry Blossom Tree (Event) | 2000
+Spring Cherry Blossom Tree (Event) | 3500
+Cherry Blossom Wings (Event) | 2000
+Spring Cherry Blossom Wings (Event) | 3500
+Sexy Party Hair | 2000
+Sexy Party Dress | 2000
+Fancy Party Hair | 2000
+Fancy Party Dress | 2000
+Yellow Raincoat | 2000
+Spring Wing Decoration In The Garden | 2000
+Forest Wanderer Headdress | 2000
+Forest Wanderer Outfit | 2000
+Wilted Leaf Decoration | 2000
+Warm Spring Aura | 2000
+Azalea Hat | 1000
+Azalea Costume | 1000
+Title: OYO Lovers | 1500
+Brilliant Goddess Of Life (No Trade) | 10
+[Event] Mercenary Upgrade Soul Stone Box | 100
+Will Recovery Stone [50%] (No Trade) | 25
+Perimeter License [No Trade/1 hr] | 100
+Auto-Battle Upgrade License (No Trade) | 200
+Cherry Blossom Tree (10 Days) | 500
+Cherry Blossom Cookie (Event) | 50
+Cherry Blossom Dumplings | 25
+Cherry Blossom Mochi | 25
+Cherry Ice Cream | 25
+tab Event | 3
+need Cherry Blossom Bouquet
+Aqua Toad (No Trade) | 2000
+Pink Toad (No Trade) | 2000
+Red Toad (No Trade) | 2000
+Silver Toad (No Trade) | 2000
+Blue Explorer Young Dragon (No Trade) | 2000
+Red Explorer Young Dragon (No Trade) | 2000
+Explorer Red Baby Dragon | 2000
+Explorer Blue Baby Dragon | 2000
+Golden Bunny (No Trade) | 2000
+Burning Racing Car | 2000
+Blighted Garuda Wings | 2000
+White Cookie Decoration | 2000
+Chaotic Garuda Wings | 2000

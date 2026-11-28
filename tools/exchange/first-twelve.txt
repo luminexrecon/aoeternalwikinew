@@ -1,0 +1,169 @@
+npc ABYSS RESEARCHER | Abyss Researcher
+tab General | 1
+Researcher's Reward | Record Of The Torn Abyss x5
+Ancient Atlantis Spellbook Box | Record Of The Torn Abyss x20
+Sage's Charm (30 Days/No Trade) | Record Of The Torn Abyss x10
+Secret Vial Of Potential(No Trade) | Record Of The Torn Abyss x1
+
+npc ADVANCED ETERNAL | Advance Eternal
+# The game shows "44492-Item:None" for one item; the real name is from the user.
+tab General | 1
+Brilliant Goddess Of Life (No Trade) | Water Of Life(No Trade) x7
+Art gallery Pass | Atlas Ore x5
+Sealed Rune of Magic | Repositorium Token x200
+Shining Dragon Scale | Repositorium Token x200
+tab Event | 1
+Dragon's Treasure Box[Random] | Atlantis Platinum Coin x35 | level 171-200
+Dragon's Treasure Box V2 | Atlantis Platinum Coin x115 | level 181-200
+Dragon's Treasure V3 | Atlas Ore x100 | level 185-200
+
+npc AOA QUARTERMASTER | AoA Quartermaster | points
+tab Usable | 3
+Improved Strength Refund Vial | AoA Points x100
+Improved Vitality Refund Vial | AoA Points x100
+Improved Dexterity Refund Vial | AoA Points x100
+Improved Intelligence Refund Vial | AoA Points x100
+Secret Vial Of Potential [II] (No Trade) | AoA Points x200
+Merc. Lv. +1 Coupon [Lv. 120] | AoA Points x35
+Merc. Lv. +1 Coupon [Lv. 130] | AoA Points x70
+Merc. Lv. +1 Coupon [Lv. 140] | AoA Points x140
+Merc. Lv. +1 Coupon [Lv. 150] | AoA Points x280
+Merc. Lv. +1 Coupon [Lv. 160] | AoA Points x700
+Merc. Lv. +1 Coupon [Lv. 165] | AoA Points x1400
+Golden Tears (No Trade) | AoA Points x50
+Growth Vial(No Trade) | AoA Points x50
+Exp Concentration License (No Trade) | AoA Points x500
+Quest Exp 2x License (1 Day/No Trade) | AoA Points x500
+tab Equipment | 2
+[Event] Lv. 15 Weapon Box | AoA Points x50
+[Event] Lv. 35 Weapon Box | AoA Points x65
+[Event] Lv. 50 Weapon Box | AoA Points x85
+[Event] Lv. 80 Weapon Box | AoA Points x110
+[Event] Lv. 100 Weapon Box | AoA Points x140
+[Event] Lv. 110 Weapon Box | AoA Points x215
+[Event] Lv. 120 Weapon Box | AoA Points x320
+
+npc BEGINNER NPC | Beginner NPC
+tab General | 1
+Mount Enhancement Stone | Mount Enhancement Stone (No Trade) x2
+LEGEND AFK Necklace | Gold x10000000
+Book Of The Sphinx | Gold x10000000
+Ancient Book Box Of Nirvana | Gold x10000000
+Holy Warrior's Soul Stone | Gold x10000000 | limit 1
+Athena's Blessing | Gold x10000000 | limit 1
+
+npc [EVENT]CRYING ANNA | Crying Anna | event
+tab Event | 3
+[Event] Accessory Selection Box Of Goddess | Gold x800000000
+Goddess Cube | Rose Amulet x30
+Water Of Life(No Trade) | Little Luna's Heart x10
+Blunderbuss Random Box | Little Luna's Heart x200
++5 Washington's Blunderbuss (No Trade) | Little Luna's Heart x200
+Mysterious Sea Stingray | Little Luna's Heart x3500
+Sea Stingray | Little Luna's Heart x2500
++10 Dark Crystal Equipment Box | Little Luna's Heart x500
+Goddess Cube | Little Luna's Heart x5
+Lovely Pink Baby Dragon (No Trade) | Little Luna's Heart x3000
+Legendary Pegasus | Little Luna's Heart x3000
+Snowmobile | Little Luna's Heart x2000
+Speedy Snowmobile | Little Luna's Heart x3500
+Lovable Song-I Bag | Little Luna's Heart x1000
+Celestial Hunter's Blades | Little Luna's Heart x1500
+Jiangshi Costume Box | Little Luna's Heart x1500
+Casino Costume Set | Little Luna's Heart x1500
+Wedding Clothes Set | Little Luna's Heart x1500
+tab Event | 3
+Halloween Sharp Syringe Mount | Little Luna's Heart x2500
+Halloween Spiky Syringe Mount | Little Luna's Heart x1500
+Halloween Intricate Linguistic Decoration | Little Luna's Heart x1500
+Halloween Simple Intravenous Decoration | Little Luna's Heart x1000
+Creepy Manager's Hat | Little Luna's Heart x750
+Creepy Manager's Costume | Little Luna's Heart x750
+Creepy Clerk's Hat | Little Luna's Heart x500
+Creepy Clerk's Costume | Little Luna's Heart x500
+Lovely Pink Baby Dragon | Little Luna's Heart x1500
+Guardian Gigas | Little Luna's Heart x1000
+Auto-Battle Upgrade License | Little Luna's Heart x20
+Title: Luna's Heart | Little Luna's Heart x500
+Title: Luna's Full Heart | Little Luna's Heart x750
+tab Event | 4
+Patriot's Pistol [Lv. 120] (No Trade) | Little Luna's Heart x2000
+Book: Battlefield Courage (Event) | Little Luna's Heart x40
+Book: Camaraderie (Event) | Little Luna's Heart x40
+Book: Patriotic Resolve (Event) | Little Luna's Heart x40
+Sylvie's Gold Cube [Lv. 120] (No Trade) | Little Luna's Heart x2000
+Book: Preemptive Strike [III] (No Trade) | Little Luna's Heart x40
+Book: Demeian Tactics [III] (No Trade) | Little Luna's Heart x40
+Book: Flashbang [III] (No Trade) | Little Luna's Heart x40
+Rin's Precious Puppet [Lv. 120] | Little Luna's Heart x800
+Book: Empowering Control [I] | Little Luna's Heart x10
+Book: Empowering Control [II] | Little Luna's Heart x20
+Book: Empowering Control [III] | Little Luna's Heart x40
+Book: Empowering Control [IV] | Little Luna's Heart x80
+Book: Bloody Strings [I] | Little Luna's Heart x10
+Book: Bloody Strings [II] | Little Luna's Heart x20
+Book: Bloody Strings [III] | Little Luna's Heart x40
+Book: Bloody Strings [IV] | Little Luna's Heart x80
+Book: Curse Of Strings [I] | Little Luna's Heart x10
+Book: Curse Of Strings [II] | Little Luna's Heart x20
+Book: Curse Of Strings [III] | Little Luna's Heart x40
+Book: Curse Of Strings [IV] | Little Luna's Heart x80
+
+npc DRAGON MERCHANT | Dragon Merchant
+tab General | 1
+Dragon's Treasure Chest | Dragon Tag x300
+Black Dragon's Treasure Chest | Dragon Tag x400
+Black Dragon's Spiritual Item Chest | Dragon Tag x1000
+Title: Challenger | Dragon Tag x2000
+Title: Black Dragon's Master | Dragon Tag x3500
+
+npc ELAINE | Elaine
+# The game cuts the second tab name off; the full name is from the user.
+tab General | 1
+Title: Worthy Of The Sword | Barrier Fragment Of The Lake x200
+Title: Knight Of The Round | Barrier Fragment Of The Lake x300
+Title: King-Maker | Barrier Fragment Of The Lake x500
+Sword In The Stone (10 Days) | Barrier Fragment Of The Lake x500
+Round Feast Table (10 Days) | Barrier Fragment Of The Lake x500
+tab Fallen Realm Of Transcendent | 1
+Title: Prophet | Prophet Stone x200
+Title: Archmage | Prophet Stone x300
+Title: Space Mage | Prophet Stone x500
+
+npc EXPLORERS SUPPLY WITCH | Explorers Supply Witch
+tab General | 1
+Explorers Weapon Box | [Event] Exploration Journal x5
+Explorers Armor Box (Melee) | [Event] Exploration Journal x5
+Explorers Armor Box (Ranged) | [Event] Exploration Journal x5
+Explorers Armor Box (Magic) | [Event] Exploration Journal x5
+Water Of Life(No Trade) | [Event] Exploration Journal x1
+Enchant Stone [V] | [Event] Exploration Journal x1
+
+npc JOHN JAY | John Jay
+tab General | 1
+Scout's Secret Orders | Broken Ammunition x50
+Operation Orders | Atlas Ore x30
+Secret Military Supplies | Broken Ammunition x20
+Quartermaster's Box | Broken Cannonball x20
+
+npc LUMINA | Lumina
+tab Event | 1
+Faded Wave Box | Faded Artifact Fragment x300 | limit 3 | daily | level 180-200
+Dim Wave Box | Dim Artifact Fragment x300 | limit 1 | daily | level 180-200
+Radiant Wave Chest | Radiant Artifact Shard x300 | limit 2 | daily | level 195-200
+
+npc OVERSEER ALCACAT | Overseer Alcacat
+tab General | 1
+Title: Alcatraz Boss | Alcatraz Prison Key x10000
+Judgment Equipment Box | Alcatraz Prison Key x2000
+Al Capone's Cell Key | Alcatraz Prison Key x500
+Corrupted Unicorn Tear | Alcatraz Prison Key x200
+Oriharukon | Alcatraz Prison Key x100
+
+npc WORRIED CHILD | Worried Child
+tab Event | 1
+Street of Revenge Back Alley Key | Atlas Ore x5
+Blade of Shadows | Shadow Aura x50
+Natasha's Shadow Blade | Shadow Aura x50
+Title: Prime | Shadow Aura x250
+Title: Brutal Killer | Shadow Aura x250

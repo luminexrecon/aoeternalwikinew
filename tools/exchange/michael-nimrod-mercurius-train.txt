@@ -1,0 +1,240 @@
+npc MANAGER MICHAEL | Manager Michael
+tab Event | 1
+need Acong Water Park Stamp
+Acong Water Park Ticket | Gold x100000000
+Exp Concentration License (1 Hr/ No Trade) | 1000
+Neo ACA-II Search Robot License (1 day/ No Trade) | 1000
+Taehwagong's My Home Package | 1000
+Character Level Up Ticket [V] (Merc. Only/No Trade) | 1500
+Character Level Up Ticket [VI] (No Trade) | 1500
+tab Event | 3
+need Acong Water Park Stamp
+Cafe Cake Mount | 3000
+Cafe Fork Decoration | 3000
+Cafe Maid Uniform | 3000
+Cafe Maid Headpiece | 3000
+Shadowmane Abyrion | 2500
+Eclipsion Blade | 2500
+Dawnreaver Armor | 2500
+Dawnreaver Headgear | 2500
+Relaxed Natural Hair | 2500
+Comfortable Sleepwear Pajamas | 2500
+Baby Angel Lamb | 2500
+Scarf Baby Lamb | 2500
+Limousine Pink Rabbit | 2500
+Pink Rabbit Familiar | 2500
+Pink Bunny Hood | 2500
+Pink Bunny Party Look | 2500
+tab Event | 3
+need Acong Water Park Stamp
+Blue Baby Phoenix | 1500
+Azure Leader's Majesty | 2500
+Azure Leader's Wings | 2500
+Azure Leader's Battle Helm | 2500
+Azure Leader's Battle Armor | 2500
+Atlana Cabin Crew Hat | 2500
+Atlana Cabin Crew Uniform | 2500
+Atlantica Airline Cabin Crew Hat | 2500
+Atlantica Airline Cabin Crew Uniform | 2500
+Air Atlantica Cabin Crew Hat | 2500
+Air Atlantica Cabin Crew Uniform | 2500
+Atlantica Star Cabin Crew Hat | 2500
+Atlantica Star Cabin Crew Uniform | 2500
+
+npc MANAGER NIMROD | Manager Nimrod
+tab General | 6
+need Nation token
+Intense Aura | 15
+Whale's Back-To-School Ring | 200
+Darkness Origin | 5
+Warehouse Scroll (30 Day/No Trade) | 200
+Warehouse Scroll (60 Days/No Trade) | 350
+Warehouse Scroll (90 Days/No Trade) | 500
+Auto Battle Max License (20 Time/30 Day) | 400
+Auto Battle Max License (30 Time/30 Day) | 600
+Auto Battle Max License (40 Time/30 Day) | 750
+Holy Ares' Necklace | 150
+Holy Artemis' Necklace | 150
+Holy Metis' Necklace | 150
+Holy Hestia's Necklace | 150
+Cake Box | 3
+Scroll of Empowerment | 3
+Scroll of Cure | 3
+Shiny Soul Stone | 20
+Rainbow Soul Stone | 20
+Colorful Soul Stone | 20
+Soul Jewel Box | 5
+Exp Concentration License (No Trade/3 Hrs) | 5
+Quest Exp 2x License (1 Day/No Trade) | 5
+Merc. Room License (Perm. / No Trade) | 30
+Lucky Chain Letter | 5
+Water Of Life(No Trade) | 2 | limit 50 | daily
+Premium Training Supply Chest | 30
+Honey Jar Key | 3 | limit 1 | daily
+Scout's Secret Orders | 5
+[Event] Love Chocolate | 1
+[Event] Friendship Chocolate | 1
+[Event] Love Candy | 1
+[Event] Friendship Candy | 1
+tab Event | 4
+need Challenge Emblem
+Silver Blazewheel | 1500
+VIP Gondola | 1000
+Sunflowers At That Time | 1000
+VIP Looks | 1000
+VIP Style | 1000
+Red Officer Hat | 1000
+Red Officer Uniform | 1000
+Scarlet Horns | 1000
+Scarlet Costume | 1000
+Slayer Shades | 1000
+Slayer Suit | 1000
+Dark Pirate Headpiece | 1000
+Dark Pirate Costume | 1000
+Elf Headdress | 1000
+Elf Costume | 1000
+Trojan Crown | 1000
+Trojan Outfit | 1000
+White Flying Belt (No Trade) | 1000
+Title: Master Of Infinity | 1500
+Title: Champion Of Infinity | 1500
+Merc. Room License (Perm.) | 500
+tab General | 6
+Water Of Life | Joy Firecracker (No Trade) x50
+Water Of Life | Love Firecracker (No Trade) x5
+Water Of Life | Fantasy Firecracker (No Trade) x5
+Blessed Ambrosia | Ambrosia x5
+Blessed Ambrosia (No Trade) | Ambrosia (No Trade) x5
+Elementalist's Head Decoration [Lv. 140] | Elementalist's Head Decoration x5
+Heart Of Gigas [Lv. 140] | Heart Of Gigas x5
+Hwarang's Letter [Lv. 140] | Hwarang's Letter x5
+Pledge Of A Janissary [Lv. 140] | Pledge of a Janissary x5
+Cannoneer's Challenge [Lv. 140] | Cannoneer's Challenge x5
+Spartan's Sealed Slate [Lv. 140] | Spartan's Sealed Slate x5
+Princess' Contract [Lv. 140] | Princess' Contract x5
+Druid's Soul-Sealing Stone [Lv. 140] | Druid's Soul-Sealing Stone x5
+Witch Summon Marble [Lv. 140] | Witch Summon Marble x5
+Inventor Summon Kit [Lv. 140] | Inventor Summon Kit x5
+Valhalla Horn [Lv. 140] | Valhalla Horn x5
+Beast Trainer Summon Marble [Lv. 140] | Beast Trainer Summon Marble x5
+Lady Knight's Pledge [Lv. 140] | Lady Knight's Pledge x5
+Prophet Summon Marble [Lv. 140] | Prophet Summon Marble x5
+Odysseus' Summon Paper [Lv. 140] | Odysseus' Summon Paper x5
+Frank Reade's Card [Lv. 140] | Frank Reade's Card x5
+Monk Summon Marble [Lv. 140] | Huike's Letter x5
+Chironia's Crystal Mirror [Lv. 140] | Chironia's Crystal Mirror x5
+Paganini's Piccolo [Lv. 140] | Paganini's Piccolo x5
+Roro Kidul's Conch [Lv. 140] | Roro Kidul's Conch x5
+Empress' Ornament [Lv. 140] | Empress' Ornament x5
+Pirate's Signal Shot [Lv. 140] | Pirate's Signal Shot x5
+Exorcist Summon Marble [Lv. 140] | Exorcist Summon Marble x5
+Sorceress Idol [Lv. 140] | Sorceress Idol x5
+Guan Yu's Expedition Notice [Lv. 140] | Guan Yu's Expedition Notice x5
+Oracle's Papyrus [Lv. 140] | Oracle's Papyrus x5
+tab Event | 4
+need Firecracker (Event)
+[Event] Acong's Fishing Rod | Gold x1000000000
+Fireworks Bait (Event) | Gold x10000000
+Resplendent Dagon | 5000
+Royal Chessboard | 3000
+Royal Blade | 3000
+Royal Crown | 3000
+Royal Outfit | 3000
+Arabian Hat | 5000
+Arabian Costume | 5000
+Arabian Carpet | Fireworks Marble (Event) x50
+Arabian Acong | 5000
+Khun Phaen's Carrier Pigeon (Event) | Fireworks Marble (Event) x50
+Acong Ducky | 1000
+King Firecracker Decoration | 1000
+Fancy Fireworks Head Piece | 1000
+Title: Exploding | 1000
+[Event] Summer Fever Random Box | Fireworks Marble (Event) x5
+Burnt Fireworks Hair Decoration | 1500
+Fireworks Game My Home Decoration | 500
+Fireworks Kit (Event) | 50
+Acong's Scroll Box | Scroll Of Life's Blessing (Event) x10
+Acong's Scroll Box | Scroll Of Resurrection (Event) x10
+Acong's Scroll Box | Phoenix Scroll (Event) x10
+
+npc MERCURIUS | Merchant Mercurius
+tab General | 6
+need Torn Page
+Adept Necklace Treasure Box | Emblem Of Training x100
+Adept Necklace Box | Emblem Of Training x350
+Chief's Ivory Horn | Guild Operation Textbook x9
+Holy Bow Case | Evil-Slaying Arrow x111
+Empress' Dagger | Evil-Slaying Arrow x111
+Empress' Incense Pouch | Evil-Slaying Arrow x111
+Bow Of Forbidden Abyss | Water Dragon Scale x200
+Water Dragon Scale Cannon | Water Dragon Scale x200
+Dead Sea Wand | Water Dragon Scale x200
+Arachne's Fang | Insect Shell x200
+Gate Keeper's Sickle | Insect Shell x200
+Destroyer's Stinger | Insect Shell x200
+Thick Larva Shell Shield | Insect Shell x200
+Sumbha's Determination | Dust Of Death x250
+Masan's Grudge | Dust Of Death x250
+Asura's Rage | Dust Of Death x250
+Phantom Of Agasura | Dust Of Death x250
+Darkest Night Helmet | 300
+Darkest Night Gauntlets | 300
+Darkest Night Heavy Armor | 300
+Darkest Night Greaves | 300
+Darkest Night Boots | 300
+Darkest Night Chain Helm | 300
+Darkest Night Chain Gloves | 300
+Darkest Night Light Armor | 300
+Darkest Night Leggings | 300
+Darkest Night Chain Boots | 300
+Darkest Night Hat | 300
+Darkest Night Gloves | 300
+Darkest Night Robe | 300
+Darkest Night Shoes | 300
+Dark Lord's Axe | Poisonous Fang x600
+Bow Of Dark Rage | Poisonous Fang x600
+Crystal Of Temptation | Broken Crystal Shard x500
+
+npc MYSTERY TRAIN GUIDE | Mystery Train Guide
+tab Event | 2
+need Mystery Token
+Mystery Train Ticket | Atlas Ore x10
+Astral Vanguard Whale | 5000
+Astral Vanguard Telescope | 5000
+Star Traveler Headgear | 5000
+Astral Vanguard Outfit | 5000
+Tuk Tuk | 5000
+Acong's Classic Game Console ☆ | 5000
+Emotional Retro Style ☆ | 5000
+Emotional Retro Pin ☆ | 5000
+tab Quest | 3
+need Mystery Token
+Culprit's Hint Box | 400
+Amethyst Dagon | 5000
+Valentine Dagon | 5000
+Pilot Sunglasses | 5000
+Pilot Suit | 5000
+Parachute Backpack | 5000
+ACA-16 MK.I | 5000
+Valentine Love Magician's Hat | 5000
+Valentine Magician's Costume | 5000
+Valentine Magician's Wand | 5000
+Valentine's Card | 5000
+Summer Surfboard | 5000
+Grumpy Octopus Chibi | 5000
+Shark Hood | 5000
+Shark Onesie | 5000
+tab Usable | 2
+need Mystery Token
+Warehouse Scroll (30 Day/No Trade) | 5000
+Auto-Battle Upgrade License (No Trade) | 500
+Assassin's Music Sheet (14 Days) | 1000
+Assassin's Arrow (14 Days) | 1000
+Assassin's Cannonball (14 Days) | 1000
+Assassin's Bullet (14 Days) | 1000
+Announcement Ticket | 100
+Brilliant Goddess Of Life | 5
+Pink Stuffed Rice Cake [Stage 2] | 50
+Mugwort Stuffed Rice Cake [Stage 2] | 50
+White Stuffed Rice Cake [Stage 2] | 50
+Will Recovery Stone [50%] (No Trade) | 25

@@ -1,0 +1,143 @@
+npc CALYPSO | Calypso
+tab Event | 5
+Sage Aura | +4 Lapis Box x3
+need Sage Aura
++10 Lucky Weapon Box | 50
+Brilliant Soul Stone | 10
+Patrol Captain's Supply | 25
+Powerful Golden Dumpling Soup | 75
+Golden Rice Cake Soup Of Blessing | 50
+Book Rare [I] Random Box | 5
+Random Book [I] Box | 5
+Cursed Coin | 75
+Dagon | 3000 | limit 1 | never
+Dagon (Event) | 3000 | limit 1 | never
+Resplendent Dagon | 5000 | limit 1 | never
+Shining Wayang Decoration | 750
+Wayang Decoration | 500
+Skin Diving Goggle | 500
+Skin Diving Suit | 500
+Perimeter License (1 hour) | 5
+[Event] Cream Caviar Blin | 3
+[Event] Honey Berry Blin | 3
+Water Of Life | 3
+Multi-Hued Soul Crystal | 5
+Multi-Hued Soul Jewel | 10
+Golden Tear | 3
+Scroll of Resurrection (Common) | 3
+Scroll of Life's Blessing (Common) | 3
+Blessed Ambrosia | 3
+tab Event | 4
+need Ricebox Coupon
+Uniass Costume | 5000
+Uniass Headdress | 4000
+Bomris Costume | 5000
+Bomris Headpiece | 4000
+Therymathias Dragon Garb | 5000
+Therymathias Dragon Horns | 3000
+Demeter Outfit | 5000
+Demeter Headdress | 4000
+Perimeter License (1 hour) | 10
+[Event] Cream Caviar Blin | 5
+[Event] Honey Berry Blin | 5
+Water Of Life | 5
+Giant Soul Crystal | 20
+Giant Soul Jewel | 40
+Dragon Soul Crystal | 20
+Dragon Soul Jewel | 40
+Phoenix Soul Crystal | 20
+Phoenix Soul Jewel | 40
+Multi-Hued Soul Crystal | 20
+Multi-Hued Soul Jewel | 40
+Golden Tear | 5
+Scroll of Resurrection (Common) | 5
+Scroll of Life's Blessing (Common) | 5
+Blessed Ambrosia | 5
+tab Event | 4
+need Ricebox Coupon
++4 Lapis Box | 50
+Rice Cake Box [III] | 50
+Announcement Ticket | 75
+Premium Announcement Ticket | 150
+Double EXP License (30 min/No Trade) | 500
+Guardian of Light | 2500
+Blessed Paladin's Helm | 2500
+Blessed Paladin | 2500
+Paladin's Blessed Wings | 2500
+Baby, Therymathias Lone Woods | 2500
+Reombarth: The Quiet | 2500
+Albius, the Silken Guardian | 2500
+Valtazzar, the Ashen Lord | 2500
+Phantom Owl | 2500
+Phantom Thief Decoration | 2500
+13th Anniversary Celebration Hair Ornament | 2000
+Phantom Thief Costume | 2000
+13th Anniversary Celebration Cake | Sage Aura x15
+13th Anniversary Celebration Cake | 10
+Red Gothic Set Box | 2000
+Gothic Costume Set | 2000
+White Gothic Outfit Set | 2000
+tab Event | 5
+need Sage Aura
+Assassin Bandana | 2500
+Assassin Clothes | 2500
+Assassin Bandana 2 | 2500
+Assassin Clothes 2 | 2500
+Assassin Bandana 3 | 2500
+Assassin Clothes 3 | 2500
+Model Tuk Tuk | 3000
+Acong's High End Game Console ★ | 3000
+Nostalgic Retro Bandana ★ | 3000
+Nostalgic Retro Fashion ☆ | 3000
+Tuk Tuk | 2500
+Acong's Classic Game Console ☆ | 2500
+Emotional Retro Pin ☆ | 2500
+Emotional Retro Style ☆ | 2500
+Officer Clothing Bundle | 500
+Taoist Outfit Set | 1000
+Guardian Ice Dragon | 2000
+Blue Baby Dragon | 2000
+Dragon's Uniform | 1500
+Dragon Hair | 1500
+Barbell 60kg | 2000
+Aerobic Hair Band | 1500
+Cardio Workout Clothes | 1500
+Green Hairband | 1500
+Green Tracksuit | 1500
+Funny's Gift Box | 3000
+Plain Funny Decorations | 2500
+Plain Funny Doll Clothes | 2000
+Normal Funny Doll Mask | 1500
+
+npc CHAIN LETTER BROKY | Chain Letter Broky
+tab General | 2
+need Lucky Chain Letter
+[Event] Lv. 15 Weapon Box | 1
+[Event] Lv. 35 Weapon Box | 1
+[Event] Lv. 50 Weapon Box | 1
+[Event] Lv. 80 Weapon Box | 1
+[Event] Lv. 100 Weapon Box | 1
+[Event] Lv. 110 Weapon Box | 2
+[Event] Lv. 15 Armor Box | 1
+[Event] Lv. 35 Armor Box | 1
+[Event] Lv. 50 Armor Box | 1
+[Event] Lv. 80 Armor Box | 1
+[Event] Lv. 100 Armor Box | 1
+[Event] Lv. 110 Armor Box | 2
+
+npc COLLECTOR BARTEAU | Collector Barteau
+tab General | 2
+need Lucky Coin
+Corrupted Key | 200
+Evil Equipment Box | 50
+Pegasus Equipment Box | 100
+Title: Great Warrior | 700
+Title: Legendary Warrior | 1400
+Title: Immortalized | 2500
+need Historia Seal
+Historia Supplies | 10
+Silver Box | 60
+Osiris' Equipment Box | 70
+Shogun's Equipment Box | 100
+Volcano Valley Equipment Box | 200
+Golden Box | 300

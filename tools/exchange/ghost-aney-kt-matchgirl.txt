@@ -1,0 +1,202 @@
+npc HALLOWEEN GHOST | Halloween Ghost
+tab Event | 6
+need Pumpkin Bomb
+Halloween Headdress | 5000
+Halloween Costume | 5000
+Halloween Ghost Decorations | 5000
+Halloween Ghost Carriage | 5000
+Legendary Phoenix | 5000
+Legendary Phoenix Wings | 5000
+Legendary Phoenix Head Decoration | 5000
+Legendary Phoenix Costume | 5000
+Magician's Mantle Set | 5000
+Phoenix | 2500
+Dark Gold Bat | 5000
+Gold Bat | 2500
+Halloween Simple Intravenous Decoration | 3000
+[EVENT] Halloween Accessory Select Box | 100
+[EVENT] Halloween Accessory Select Box | Gold x800000000
+[EVENT] Halloween Accessory Select Box | Atlas Ore x100
+[EVENT] Spooky Halloween Pumpkin | 100
+[EVENT] Spooky Halloween Pumpkin | Gold x400000000
+[EVENT] Spooky Halloween Pumpkin | Atlas Ore x50
+[EVENT] Halloween Lucky Random Box | 200
+[EVENT] Halloween Pumpkin Bomb Lucky Box | [EVENT] Halloween Accessory Select Box x?
+Naruk: Halloween Prankster (No Trade) | 2000
+Carmilla: Halloween Nurse (No Trade) | 2000
+Halloween: The day of the Dead men's hat | 1000
+Halloween: The day of the Dead men's Outfit | 1000
+Halloween Witch's Broomstick | 1000
+Dracula Mask | 100
+Frankenstein Mask | 100
+Reaper Mask | 100
+Horse Mask (No Trade) | 100
+Pumpkin Mask | 100
+Demon Mask (No Trade) | 100
+Wolf Mask (No Trade) | 100
+tab Event | 5
+need Piece Candy
+Witch's Hut Ticket | Atlas Ore x5
+Mecha T-Rex | 3000
+Mecha Quetzal Wings | 3000
+Mecha Dino Mask | 2500
+Mecha Dino Armor | 2500
+Ancient Fox Ears | 2500
+Ancient Fox Outfit | 2500
+Chironia's Crystal Mirror [Lv. 120] (No Trade) | 2500
+Attila's Banner [Lv. 120] (No Trade) | 2500
+Sadko's Fur Hat [Lv. 120] (No Trade) | 2000
+Dryad's Leaf Of Life (Event) | 1000
+Empress' Ornament [Lv. 120] (No Trade) | 1000
+Frank Reade's Card [Lv. 120] (No Trade) | 1000
+Flying Witch's Broom | Stunning Halloween Candy x2000
+Young Winged Cat | 6666
+Scary Witch Mask | 6666
+Coven Clothing | 6666
+Fiamma's Protection | Stunning Halloween Candy x2000
+Majesty of the Red Flame | 6666
+Apostle of the Red Flame Headdress | 6666
+Apostle of the Red Flame Outfit | 6666
+Muspelheim Beast | Stunning Halloween Candy x2000
+Muspelheim Wing | 6666
+Muspelheim Headdress | 6666
+Muspelheim Suit | 6666
+tab Event | 3
+need Stunning Halloween Candy
+Ghost Bride's Gift Box | Piece Candy x2000
+Halloween Decor Box | Piece Candy x250
+Heavenly Crystal | Piece Candy x50
+Multi-Hued Soul Jewel | 100
+Giant Soul Jewel | 50
+Phoenix Soul Jewel | 50
+Redemption Soul Jewel | 50
+Dragon Soul Jewel | 50
+Multi-Hued Soul Crystal | 50
+Giant Soul Crystal | 30
+Phoenix Soul Crystal | 30
+Redemption Soul Crystal | 30
+Dragon Soul Crystal | 30
+tab Event | 4
+need [Event] Lollipop [Na]
+[Event]Halloween Box | 50
+Veteran Treasure Hunter Hat | 5000
+Veteran Treasure Hunter Costume | 5000
+Rookie Treasure Hunter Hat | 5000
+Rookie Treasure Hunter Costume | 5000
+Cyber Leopard | 5000
+Holographic Decoration | 5000
+Night Intruder Headdress | 5000
+Night Intruder Costume | 5000
+Acong Origins | 5000
+Ornament Acong from Origin | 5000
+Origin Headdress | 5000
+Origin Costume | 5000
+Wings Of The Past Winter Night | 5000
+Wings Of The Past Winter Day | 5000
+Treble Clef Mount | 5000
+Lily Harp Decoration | 5000
+Military Band Soldier Hat | 5000
+Military Band Soldier Costume | 5000
+
+npc HEROIC ANEY | Heroic Aney
+tab General | 3
+need Heroic Emblem
+Title: Golden Guardian | 200
+Golden Scepter | 200
+Star Sphere | 150
+Enchanted Judgment Equipment Box | 30
+Gold Lachrymal | 2
+Star Soul Crystal | 2
+Star Soul Jewel | 4
+Book: Star Spite [I] | 2
+Book: Stellar Hunt [I] | 2
+Book: Celestial Venom [I] | 2
+Book: Star Spite [II] | 3
+Book: Stellar Hunt [II] | 3
+Book: Celestial Venom [II] | 3
+Book: Star Spite [III] | 4
+Book: Stellar Hunt [III] | 4
+Book: Celestial Venom [III] | 4
+
+npc K.T | K.T.
+tab General | 2
+need Atlantica Day Coupon
++7 [Event] Walachia Sword (7 Days) | 1
++7 [Event] Walachia Spear (7 Days) | 1
++7 [Event] Walachia Axe (7 Days) | 1
++7 [Event] Walachia Power Saw (7 Days) | 1
++7 [Event] Walachia Bow (7 Days) | 1
++7 [Event] Walachia Cannon (7 Days) | 1
++7 [Event] Walachia Rifle (7 Days) | 1
++7 [Event] Walachia Instrument (7 Days) | 1
++7 [Event] Walachia Staff (7 Days) | 1
+
+npc LITTLE MATCH GIRL | Little Match Girl
+tab Event | 7
+need Christmas Token
+[Event] Holy Town Ticket | Atlas Ore x5
+Silent Night Wreath | 2700
+Silent Night Jingle Bells | 2700
+Eve's Night Hat | 1800
+Eve's Night Outfit | 1800
+Incarnation of Christmas Archangel | 4500
+Cute Polar Bear | 2700
+Hefty Polar Bear Bag | 2700
+Polar Bear | 1800
+Polar Bear Bag | 1800
+Headdress Of Endless Eyes | 1800
+Raiment Of Endless Eyes | 1800
+Servant Of The Eye | 1800
+Seat of The Eye | 1800
+Plain Poinsettia Headband | 1800
+Plain Poinsettia Costume | 1800
+Snow Crystal | 1800
+Tree Decorations | 1800
+Santacong Bag | 1800
+Merc. Lv. +1 Coupon [Lv. 160] | 500
+[Merc Only] +1 Level Up Ticket [1 - 170 Lv] | 1000
+[Merc Only] +1 Level Up Ticket [1 - 180 Lv] | 1500
+[Merc Only] +1 Level Up Ticket [1 - 190 Lv] | 2000
+[Merc Only] +1 Level Up Ticket [1 - 200 Lv] | 3000
+Title: Christmas Guardian | 500
+Title: Holy Town Diplomat | 500
+Title: Close Friend | 500
+Morrighan: Seasons Greetings | 1800
+Shaman: White Shogun (No Trade) | 1800
+Tania: Winter Fantasy | 2700
+Arthur: Winter Fantasy Selection Box | 2700
+Elementalist: Winter Fantasy | 2700
+Guan Yu: Winter Fantasy | 2700
+Santa Bathing Cap | 1350
+Santa Swimsuit | 1350
+Christmas Wreath | 5
+Christmas Ribbon | 10
+Christmas Marble | 10
+New Year's Rice Cake Soup | 2
+New Year's Rice Cake Dumpling Soup | 2
+New Year's Dumpling Soup | 2
+tab Item | 2
+need Christmas Token
+[Event]Christmas Tree | 100
+White Christmas Tree (Event) | 100
+[Event] Friendly Snowman | 100
+[Event] Cheerful Snowman | 100
+[Event] Naughty Snowman | 100
+Snow Sprinkling Rudolph | 100
+Fireworks Game My Home Decoration | 150
+tab Event | 3
+need Christmas Token
+Ice Hell Scorpion | 1350
+Ice Golem | 1350
+Pink Frozen Crystal (No Trade) | 1350
+Dark King Arthur's Outfit Box | 4500
+Sage King Arthur's Outfit Box | 4500
+Rudolph Outfit Set | 2700
+Snowman Outfit Set | 2700
+Snowboard Set | 2700
+Wonderland Costume Set | 2700
+Santa Outfit Set | 2700
+New Years Party Hat | 1800
+New Years Party Clothes | 1800
+Red Hockey Helmet | 1800
+Red Hockey Uniform | 1800

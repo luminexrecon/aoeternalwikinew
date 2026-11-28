@@ -141,6 +141,34 @@ async function loadBanned() {
   return rows.sort((a, b) => a.nick.localeCompare(b.nick, 'en', { sensitivity: 'base' }))
 }
 
+/* ---------------- npc exchange ---------------- */
+async function loadExchange() {
+  const rows = await fetchAll('exchange_npcs?select=id,name,is_event,exchange_items(*)'
+    + '&order=name,id&exchange_items.order=position,id')
+  return rows.filter((npc) => npc.exchange_items.length).map((npc) => {
+    // Tabs appear in the order of their first row.
+    const tabs = new Map()
+    for (const i of npc.exchange_items) {
+      if (!tabs.has(i.tab)) tabs.set(i.tab, [])
+      tabs.get(i.tab).push({
+        name: i.item,
+        material: i.material,
+        amount: i.amount,
+        limit: i.exchange_limit,
+        level: i.level_range.trim(),
+        reset: i.reset_time.trim(),
+        icon: i.icon.trim(),
+      })
+    }
+    return {
+      id: npc.id,
+      name: npc.name,
+      event: npc.is_event,
+      tabs: [...tabs].map(([name, items]) => ({ name, items })),
+    }
+  }).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+}
+
 /* ---------------- home page search ---------------- */
 const unique = (values) => [...new Set(values.filter(Boolean))]
 

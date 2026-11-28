@@ -1,0 +1,72 @@
+npc ANTARK OUTPOST CAPTAIN | Antark Outpost Captain
+tab General | 2
+Essence Of Sloth | Atlas Ore x1
+Essence Of Sloth | Atlas Ore [E] x1
+Abandoned Chest Of Sloth | Atlas Ore x2
+Abandoned Chest Of Sloth | Atlas Ore [E] x2
+Frozen Infernal Crystal | Frozen Cold Crystal x15
+Sloth's Weapon Selection Box | Abandoned Chest Of Sloth x10000
+need Frozen Infernal Crystal
+Merc. Lv. +1 Coupon [Lv. 160] | 2
+Merc. Lv. +1 Coupon [Lv. 165] | 3
+Mercenary Level Up Ticket (Lv 180) | 5
+Mercenary +1 Level Up Ticket [1~185 Lv](No Trade) | 20
+Mercenary Level Up Ticket (Lv 190) | 30
+
+npc ASPIRATION ETERNAL | Aspiration Eternal
+tab General | 3
+need Aspiration Ticket
++7 Sloth Selection Box | 7
++7 Sloth Mage Set | 30
++7 Sloth Mellee Set | 30
++7 Sloth Range Set | 30
+Auto Battle Max License (60 Time/30 Day) | 1
+Auto Battle Max License (70 Time/30 Day) | 2
+Begginer Aristocrat's Set | 2
+Amazing Atlas Jackpot Box | 2
+Dragon Tyrant, Exion Set | 8
+Dimensional Overlord Exia Set | 10
+Dimensional Dragon Angel Exia Set | 20
+Blackpink Limousine Set | 25
+Mecha Dino Costume Full Set | 30
+Netherworld Deity Selection Box | 5
+Fiamma's Costume Set Box | 35
+Arctic Fox's Winter Box | 35
+Jet-Black Dragon Knight Box | 40
+Cruel Blood Dream Brooch Box | 40
+
+npc BOOKWORM ARIANA | Bookworm Ariana
+tab Event | 15
+need Cursed Coin
+levels Magic Book: Unyielding | 3 8 15 23
+books Book: All Out | 3 8 15 23
+books Book: Beast Claw | 3 8 15 23
+books Book: Mantle Of Death | 3 8 15 23
+books Book: Demon's Sickle | 3 8 15 23
+books Book: Silence Of The Grave | 3 8 15 23
+books Book: Gift Of Prometheus | 3 8 15 23
+books Book: Chione's Fury | 3 8 15 23
+books Book: Tempest Spirit | 3 8 15 23
+levels Book: Queen's Command | 3 8 15 23
+levels Book: Arrow of Curse | 3 8 15 23
+levels Book: Will of the Queen | 3 8 15 23
+levels Book: Spell of Amazoness | 3 8 15 23
+books Book: Rally | 3 8 15 23
+books Book: Demoralize | 3 8 15 23
+books Book: Thunderbolt Slash | 3 8 15 23
+books Book: Absolute Resolve | 3 8 15 23
+books Book: Revenge | 3 8 15 23
+books Book: Soul Fortitude | 3 8 15 23
+books Book: Crushing Blow | 3 8 15 23
+levels Magic Book: Dark Fate | 5 12 23 35
+Book: Quick Draw I | 5
+Book: Quick Draw II | 12
+Book: Quick Draw III | 23
+Book: Quick Draw IV | 35
+tab Event | 4
+need Cursed Coin
+books Book: Chorus | 3 8 15 23
+books Book: Anthem of Peace | 3 8 15 23
+books Book: Encore! Encore! | 3 8 15 23
+books Book: Amp Up | 3 8 15 23
+levels Magic Book: Blessing of Music | 5 12 23 35

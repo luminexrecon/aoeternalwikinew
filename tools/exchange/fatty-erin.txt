@@ -1,0 +1,257 @@
+npc DRUNK FATTY | Drunk Fatty
+tab Event | 5
+need Proof of Love
+Rose Arch (10 Days) | 50
+[Event] Heart Of Love Candle Decoration | 50
+Wine And Fruit Basket | 50
+Secret Vial Of Potential [I] | 15
+Toy Factory Buff | 15
+Auto-Battle Upgrade License (No Trade) | 15
+Auto Battle Max Increase (10 Times/7 Days) | 200
+Auto Battle Max Increase (30 Times/7 Days) | 300
+Chocolate Spoon | 2500
+Cafe Latte | 2500
+Romantic Red Headdress | 2500
+Romantic Red Costume | 2500
+Heart Balloons of Affection | 2500
+Heart Wings of Affection | 2500
+Valentine's Affectionate Hat | 2500
+Valentine's Affectionate Outfit | 2500
+Michael: White Gothic | 1000
+Gigas: Guardians Of Love | 1000
+Delightful Festival Hat | 1500
+Delightful Festival Costume | 1500
+Circus Member Costume Set | 1500
+Green El Dorado Outfit Set | 2500
+Pure White Shogun Outfit Set | 2500
+Neat School Hat | 2500
+Neat School Uniform | 2500
+Pretty Bunny Costume Set | 2500
+Mini Beach | 2500
+Cute Shark Water Gun | 2500
+Hawaiian Vacation Hair | 2500
+Hawaiian Vacation Outfit | 2500
+tab Event | 6
+need Turkey
+Gold Turkey | 2000
+Water Of Life | 25
+Soccer Acong (No Trade) | 5000
+Powerful Starlight Outfit Set | 500
+Native American Costume Set | 5000
+Fringe Outfit Set | 5000
+Lifeguard Outfit Set | 5000
+Shogun Outfit Set | 5000
+Changshan Costume Set | 5000
+School Uniform Set | 5000
+Chariot Force Outfit Set | 5000
+Secret Spy A Outfit Set | 5000
+Secret Spy B Outfit Set | 5000
+Novice Spy Outfit Set | 5000
+Beach Bod Swimsuit Set | 5000
+Fancy Summer Swimsuit Set | 5000
+Beach-Bound Swimsuit Set | 5000
+White Storm Saint Set | 5000
+Superfan Pack | 5000
+Sailing Outfit Set | 5000
+Military Uniform Set | 5000
+Detective Costume Set | 5000
+Grace Costume Set | 5000
+Elegant Victorian Costume Set | 5000
+Maid Costume Set | 5000
+Autumn Rogue Costume Box | 5000
+Elegant Party Hair | 5000
+Elegant Party Dress | 5000
+Classic Party Costume Box | 5000
+Chariot Force Outfit Box | 5000
+Korean Outfit Bundle | 2500
+Beast Outfit Bundle | 2500
+tab Event | 5
+need Gold Turkey
+Apprentice Chef Hat - Fishing Acong | 10
+Apprentice Chef Apron - Fishing Acong | 10
+Apprentice Chef Hat - Cooking Acong | 10
+Apprentice Chef Apron - Cooking Acong | 10
+Apprentice Chef Hat - Yellow | 10
+Apprentice Chef Apron - Yellow | 10
+Apprentice Chef Hat - Dirty | 10
+Apprentice Chef Apron - Dirty | 10
+Apprentice Chef Hat - Checkered | 10
+Apprentice Chef Apron - Checkered | 10
+Apprentice Chef Hat - Flower | 10
+Apprentice Chef Apron - Flower | 10
+Wind Walker Cloak | 10
+Forest Scout Longbow | 10
+Forest Scout Hood | 10
+Forest Scout Suit | 10
+Animal Outfit Set | 10
+Swimsuit Set | 10
+Pirate Costume Set | 10
+Officer Uniform Box | 10
+Ancient Minotaur | 10
+Ancient Minotaur Wings | 10
+Ancient Minotaur Battle Cap | 10
+Ancient Minotaur Battle Suit | 10
+Outlaw Outfit Bundle | 10
+Football Uniform Bundle | 10
+Yukata Clothing Bundle | 10
+Red Raincoat | 10
+Sky Blue Raincoat | 10
+tab Event | 4
+need Eternal Chip
+Title: AO Eternal | 2000
+Scroll of Enchantment (Event) | 100
+Forgotten Scion's Artifact | 100
+Brilliant Goddess Of Life (No Trade) | 50
+Christmas Eldebranch Box | 500
+Gold Soccer Squad [Brazil Team] | 1200
+Soccer Squad (No Trade) | 1200
+Crystal Rudolph Sleigh | 1200
+Ram | 1200
+Soccer Acong (No Trade) | 1200
+Fancy Christmas Wreath Decoration | 1200
+Wings Of Love | 1200
+Korean Flag Decoration | 1200
+Ninja Mask | 1200
+Ninja Outfit | 1200
+Ninja Costume Box | 1200
+Sheriff Outfit Set | 1200
+Trainee Chef's Hat | 1200
+Trainee Chef's Uniform | 1200
+Lovely hat | 1200
+Lovely dress | 1200
+Atlantis Battle Visor | 1200
+Atlantis Battle Suit | 1200
+
+npc ERIN | Erin
+tab General | 8
+need Mercenary Skin Coupon
+Shen Hong: Red Shadow | 1
+Isabel: Fancy Ball | 1
+Hassen: Party Tuxedo | 1
+Master Lian Hua: Snowman | 1
+Mwindo: Party Girl | 1
+Empress Tianmo: Party Girl | 1
+Bai Xian: School Days | 1
+Khun Phaen: Dress Coat | 1
+Morgan Le Fay: Wonderland | 1
+Jessica: Cheerleader | 1
+Pocahontas: Beach Lover | 1
+Harlequin: Beach Babe | 1
+Guan Yu: Beach Bum | 1
+Kim Choon Sam: Cao Cao | 1
+Leonidas: Zhang Fei | 1
+Odysseus: Yi Sun-Sin | 1
+Rin: Crazy Cat Lady | 1
+Attila: Hunter | 1
+Anne Bonny: Awakened Atlantian | 1
+Odysseus: Awakened Atlantian | 1
+Dharma: Zhuge Liang | 1
+Sylvie: Guardian Of Phoenix | 1
+Kim Yoo Shin: Traditional Korean Garb | 1
+Shao Xian: Traditional Korean Garb | 1
+Ching Ya: Clover Outfit | 1
+Anck Su Namun: Sultry Mandarin Gown | 1
+Roro Kidul: Meticulous Maid | 1
+Jeon Woo-Chi: School Days | 1
+Himiko: School Days | 1
+Sadko: Winter Wear | 1
+Morrighan: Seasons Greetings | 1
+Dharma: Wise Steward | 1
+Carmilla: Halloween Nurse | 1
+Naruk: Halloween Prankster | 1
+Washington: Wedding Tuxedo | 1
+Christine: Ivory Wedding Gown | 1
+Riva Faust: Fringe | 1
+Brothers Grimm: Wonderland | 1
+Naruk: Let's Go To The Beach | 1
+Himiko: Lady Of The Beach | 1
+Nine Tails: Assassin Of The Red Night | 1
+Sylvie: Nun | 1
+Isabelle: Banquet Dress | 1
+Christine: Ebony Wedding Gown | 1
+Christine: Cutie Rudolph | 1
+tab General | 11
+need Mercenary Skin Coupon
+Christine: Red Lotus | 2
+Cassandra: Rose Archer | 2
+Ching Ya: Pure White Uniform | 2
+Naruk: Mild Winter | 2
+Paganini: Galactic | 2
+Merlin: The Dark Duke | 2
+Merlin: Emperor's Golden Robe | 2
+Merlin: The Emperor's Silver Uniform | 2
+Pocahontas: Magical Scholar | 3
+Gigas: Steam Golem | 2
+Shen Hong: Mafia | 3
+Khun Phaen: Mushin | 3
+Riva Faust: Dancing Doll | 2
+Isabelle: Shadow of the Moon | 2
+Jeon Woo-chi: Heavenly Taoist | 2
+Sadko: Mariachi | 2
+Anne Bonnie: Total Commander | 1
+Michael: White Gothic | 1
+Morgan Le Fay: Wonderland | 1
+Washington: Wild Hunters | 1
+Gigas: Nature's Friend | 1
+Morgan Le Fay: The Flower Witch | 1
+Grim Reaper: Toy Soldiers | 2
+Hippolyte: Queen Of Desire | 2
+Fox's Summer Sky Bikini | 2
+Nine Tails: Fox's Passionate Love | 2
+Guan Yu: Black Dragon Warrior | 2
+Himiko: Police | 2
+Morrighan: Dreamy Succubus | 2
+Khun Phaen: Phantom Thief | 2
+Rin: Kimono | 2
+Lich: Sir Chronos | 2
+Grim Reaper: Vampire | 2
+Sage King Arthur: Winter Fantasy | 2
+Sage King Arthur: Centurion Armor | 2
+Dark King Arthur: Winter Fantasy | 2
+Dark King Arthur: Centurion Armor | 2
+Dryad: Fairy King | 2
+Persepe: Queen Valentine | 2
+Mwindo: Anubis | 2
+Chironia: Military band(No Trade) | 2
+Persepe: Dark Witch | 2
+Arlekino: Cupid | 2
+Merlin: The Emperor's Silver Uniform | 2
+Jeon Woo-Chi: Casino Emperor | 2
+Tania: Winter Fantasy | 2
+Ringworm: Cheongsam | 2
+Shen Hong: Disciple | 2
+Jessica: Rockstar | 2
+Carmilla: Winterflower | 2
+Gigas: Guardian Of Love (No Trade) | 2
+Riva Faust: Stage Costume | 2
+Chironia: Winter Fantasy | 2
+Roro Kidul: Swan Lake | 2
+Odysseus: God Of The Sea | 2
+Sadko: The King Of Rock 'N' Roll | 2
+Brothers Grimm: The Pierrot Gentleman | 2
+Sylvie: Uniform | 2
+Washington: Mad Scientist | 2
+Guan Yu: Winter Fantasy | 2
+Elementalist: Winter Fantasy | 2
+Cheongah: Spirit Of Spring | 2
+tab General | 4
+need Mercenary Skin Coupon
+Jessica: Astral Vanguard | 4
+Mwindo: Blood Moon Shaman | 3
+Dryad: Hydrangea Tree Guardian | 3
+Gyebaek: Cyberpunk | 3
+Himiko: Holy Knight | 8
+Natasha: Pajama Dress | 4
+Carmilla: Vampire Princess | 3
+Anne Bonny: Navy Captain | 3
+Leonidas: Bloodthirsty Enforcer | 3
+Sae: Celebrity | 3
+Sae: Black Cat | 3
+Sae: Pink Cat | 3
+Spartacus: Goblin | 2
+Spartacus: Royal Guard Hanbok | 2
+Spartacus: Imperial Guard Hanbok | 2
+[Tania] Cute Tania-Nyan Costume | 2
+Tania: Air jumpers | 2
+Hippolyte: Goddess of Darkness | 2
+Hippolyte: Goddess of Light | 2

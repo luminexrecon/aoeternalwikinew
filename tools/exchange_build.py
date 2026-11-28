@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""NPC Exchange data: python tools/exchange_build.py
+
+Reads the lists typed in tools/exchange/*.txt, checks them against the screenshots in
+"NPC EXCHNAGE LIST" (page counts and filled rows per page), then writes
+supabase/exchange.sql, and cuts each item's icon into assets/exchange-icons/. Once the SQL has been run, Supabase holds the data: later
+edits are made there and this file is not run again against the same tables.
+Only reads the screenshots. Needs Pillow.
+
+Text format, one file may hold several NPCs:
+  npc FOLDER | Name in game [| event] [| points]
+  tab Name | pages
+  need Material                      material for the rows below that only give a number
+  Item | 30 [| limit 3] [| daily or weekly] [| level 180-200]
+  Item | Material x30                "x?" when the game window hides the amount
+  books Name | 3 8 15 23             Name [I] to [IV]
+  levels Name | 3 8 15 23            Name [Lv.1] to [Lv.4]
+  events Name | 5 10 15 20           Name [I] (Event) to [IV] (Event)
+  stones Name | 6                    Name [II] to [V], each from the one below
+"""
+import re
+from math import ceil
+from pathlib import Path
+
+from PIL import Image, ImageStat
+
+ROOT = Path(__file__).resolve().parent.parent
+LISTS = ROOT / 'tools' / 'exchange'
+SHOTS = ROOT / 'NPC EXCHNAGE LIST'
+ICONS = ROOT / 'assets' / 'exchange-icons'
+SQL = ROOT / 'supabase' / 'exchange.sql'
+
+# Where the icons sit in a 1600x900 screenshot: (left, top of the first row, row step, rows per page).
+ITEM_WINDOW = (14, 263, 83.4, 6)
+POINT_WINDOW = (140, 379, 49.25, 5)
+# Screenshots taken out of order: move the last file of the folder to this position.
+LATE_SHOT = {'POINTRY': 11}
+
+ROMAN = ('I', 'II', 'III', 'IV', 'V')
+RESETS = {'daily': 'daily at 04:00', 'weekly': 'every Monday at 04:00'}
+
+
+def expand(line, need):
+    """The rows one line of a list stands for."""
+    first, *rest = [part.strip() for part in line.split(' | ')]
+    kind, _, name = first.partition(' ')
+    if kind in ('books', 'levels', 'events'):
+        for i, amount in enumerate(rest[0].split()):
+            suffix = {'books': f'[{ROMAN[i]}]', 'levels': f'[Lv.{i + 1}]', 'events': f'[{ROMAN[i]}] (Event)'}[kind]
+            yield {'name': f'{name} {suffix}', 'costs': [[need, int(amount)]]}
+        return
+    if kind == 'stones':
+        for lower, higher in zip(ROMAN, ROMAN[1:]):
+            yield {'name': f'{name} [{higher}]', 'costs': [[f'{name} [{lower}]', int(rest[0])]]}
+        return
+    cost, *extras = rest
+    if cost.isdigit():
+        material, amount = need, int(cost)
+    else:
+        material, amount = re.fullmatch(r'(.+) x(\d+|\?)', cost).groups()
+        amount = None if amount == '?' else int(amount)
+    assert material, f'no material for: {line}'
+    row = {'name': first, 'costs': [[material, amount]]}
+    for extra in extras:
+        key, _, value = extra.partition(' ')
+        if key == 'limit':
+            row['limit'] = int(value)
+        elif key == 'level':
+            row['level'] = value
+        elif key in RESETS:
+            row['reset'] = RESETS[key]
+        else:
+            assert key == 'never', f'unknown "{extra}" in: {line}'
+    yield row
+
+
+def read_lists():
+    npcs = []
+    for path in sorted(LISTS.glob('*.txt')):
+        for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            line = line.strip()
+            try:
+                if not line or line.startswith('#'):
+                    continue
+                if line.startswith('npc '):
+                    folder, name, *flags = line[4:].split(' | ')
+                    npcs.append({'folder': folder, 'name': name, 'event': 'event' in flags,
+                                 'points': 'points' in flags, 'tabs': []})
+                elif line.startswith('tab '):
+                    name, pages = line[4:].split(' | ')
+                    npcs[-1]['tabs'].append({'name': name, 'pages': int(pages), 'items': []})
+                    need = None
+                elif line.startswith('need '):
+                    need = line[5:]
+                else:
+                    npcs[-1]['tabs'][-1]['items'] += expand(line, need)
+            except Exception as error:
+                raise SystemExit(f'{path.name}:{number}: {line}\n  {error!r}')
+    return sorted(npcs, key=lambda npc: npc['name'].casefold())
+
+
+def filled(page, left, y):
+    """Whether a row holds an item: an empty slot is one flat dark colour."""
+    return max(ImageStat.Stat(page.crop((left + 2, y + 2, left + 38, y + 38))).stddev) > 14
+
+
+def slug(text):
+    return re.sub(r'[^a-z0-9]+', '-', text.lower().replace('+', 'plus ')).strip('-')
+
+
+SQL_TABLES = """-- NPC Exchange: the item lists of the exchange NPCs, copied from game screenshots.
+-- Run once in Supabase: SQL Editor > New query > paste everything > Run.
+-- It is one transaction: if any statement fails, nothing is created.
+-- Generated by tools/exchange_build.py.
+
+begin;
+
+create table public.exchange_npcs (
+  id       text    primary key check (id ~ '^[a-z0-9-]+$'),  -- in the page address: exchange?npc=nikola
+  name     text    not null unique,
+  is_event boolean not null default false,  -- shows the "Event" label
+  hidden   boolean not null default false   -- true = not shown on the web
+);
+
+-- One row per exchange.
+create table public.exchange_items (
+  id             bigint  generated by default as identity primary key,
+  npc_id         text    not null references public.exchange_npcs (id) on update cascade on delete cascade,
+  position       integer not null default 100000,  -- order within the NPC; new rows go last
+  tab            text    not null default 'General',
+  item           text    not null check (item <> ''),
+  material       text    not null check (material <> ''),  -- an item, "Gold" or a kind of points
+  amount         bigint  check (amount > 0),              -- empty = not known yet, shown as "?"
+  exchange_limit integer check (exchange_limit > 0),      -- empty = no limit
+  level_range    text    not null default '',             -- e.g. 180-200
+  reset_time     text    not null default '',             -- e.g. daily at 04:00
+  icon           text    not null default ''              -- path of the picture on the web server
+);
+create index on public.exchange_items (npc_id, position);
+
+alter table public.exchange_npcs enable row level security;
+alter table public.exchange_items enable row level security;
+revoke all on public.exchange_npcs, public.exchange_items from anon, authenticated;
+grant select on public.exchange_npcs, public.exchange_items to anon, authenticated;
+grant all on public.exchange_npcs, public.exchange_items to service_role;
+
+-- Only "read" policies exist, so visitors cannot add, change or delete anything.
+create policy "public read" on public.exchange_npcs for select to anon, authenticated using (not hidden);
+create policy "public read" on public.exchange_items for select to anon, authenticated
+  using (exists (select 1 from public.exchange_npcs n where n.id = npc_id and not n.hidden));
+"""
+
+
+def quote(value):
+    if value is None:
+        return 'null'
+    if isinstance(value, bool):
+        return 'true' if value else 'false'
+    if isinstance(value, int):
+        return str(value)
+    return "'" + value.replace("'", "''") + "'"
+
+
+def insert(table, columns, rows):
+    values = ',\n'.join(f'  ({", ".join(map(quote, row))})' for row in rows)
+    return f'insert into public.{table} ({", ".join(columns)}) values\n{values};\n'
+
+
+def tab_labels(tabs):
+    """Tabs sharing a name in the game are numbered, as on the web page: Event 1, Event 2."""
+    names = [tab['name'] for tab in tabs]
+    return [f'{name} {names[:i + 1].count(name)}' if names.count(name) > 1 else name
+            for i, name in enumerate(names)]
+
+
+def write_sql(npcs):
+    parts = [SQL_TABLES, insert('exchange_npcs', ('id', 'name', 'is_event'),
+                                [(npc['id'], npc['name'], npc['event']) for npc in npcs])]
+    columns = ('npc_id', 'position', 'tab', 'item', 'material', 'amount', 'exchange_limit', 'level_range',
+               'reset_time', 'icon')
+    for npc in npcs:
+        rows = [(label, row) for label, tab in zip(tab_labels(npc['tabs']), npc['tabs']) for row in tab['items']]
+        # Steps of ten leave room to slot a new row in between.
+        parts.append(insert('exchange_items', columns, [
+            (npc['id'], number * 10, label, row['name'], *row['costs'][0], row.get('limit'), row.get('level', ''),
+             row.get('reset', ''), f'assets/exchange-icons/{row["icon"]}.png')
+            for number, (label, row) in enumerate(rows, 1)]))
+    parts.append("""commit;
+
+-- Shows what was stored.
+select (select count(*) from public.exchange_npcs)  as npcs,
+       (select count(*) from public.exchange_items) as items;
+""")
+    SQL.write_text('\n'.join(parts), encoding='utf-8', newline='\n')
+
+
+def main():
+    ICONS.mkdir(exist_ok=True)
+    npcs = read_lists()
+    folders = {folder.name for folder in SHOTS.iterdir() if any(folder.glob('*.jpg'))}
+    listed = [npc['folder'] for npc in npcs]
+    problems = [f'{f}: no list' for f in sorted(folders - set(listed))]
+    problems += [f'{f}: listed twice' for f in sorted({f for f in listed if listed.count(f) > 1})]
+    icons = {}
+    for npc in npcs:
+        folder, points = npc.pop('folder'), npc.pop('points')
+        left, top, step, per_page = POINT_WINDOW if points else ITEM_WINDOW
+        shots = sorted((SHOTS / folder).glob('*.jpg'))
+        if folder in LATE_SHOT:
+            shots.insert(LATE_SHOT[folder], shots.pop())
+        pages = sum(tab['pages'] for tab in npc['tabs'])
+        if pages != len(shots):
+            problems.append(f'{folder}: tabs add up to {pages} pages, {len(shots)} screenshots')
+            continue
+        shots = iter(shots)
+        for number, tab in enumerate(npc['tabs'], 1):
+            rows, count = tab['items'], tab.pop('pages')
+            if ceil(len(rows) / per_page) != count:
+                problems.append(f'{folder} tab {number}: {len(rows)} rows do not fill {count} pages')
+            for index in range(count):
+                shot = next(shots)
+                page = Image.open(shot).convert('RGB')
+                spots = [round(top + i * step) for i in range(per_page)]
+                seen = sum(filled(page, left, y) for y in spots)
+                part = rows[index * per_page:(index + 1) * per_page]
+                if seen != len(part):
+                    problems.append(f'{folder} tab {number} page {index + 1} ({shot.name[-13:]}): '
+                                    f'{len(part)} rows typed, {seen} on screen')
+                for row, y in zip(part, spots):
+                    key = slug(row['name'])
+                    while icons.setdefault(key, row['name']) != row['name']:
+                        key += '-2'
+                    row['icon'] = key
+                    target = ICONS / f'{key}.png'
+                    if target not in WRITTEN:
+                        page.crop((left, y, left + 40, y + 40)).save(target)
+                        WRITTEN.add(target)
+        npc['id'] = slug(npc['name'])
+    if problems:
+        raise SystemExit('\n'.join(problems))
+    for stale in set(ICONS.glob('*.png')) - WRITTEN:
+        stale.unlink()
+    write_sql(npcs)
+    rows = sum(len(tab['items']) for npc in npcs for tab in npc['tabs'])
+    print(f'{len(npcs)} of {len(folders)} NPCs, {rows} rows, {len(WRITTEN)} icons')
+
+
+WRITTEN = set()
+
+if __name__ == '__main__':
+    main()
