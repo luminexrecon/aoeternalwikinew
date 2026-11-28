@@ -105,8 +105,10 @@ function render(npcs) {
   }
 
   function results(query) {
-    const terms = query.toLowerCase().split(/\s+/).filter(Boolean)
-    const has = (text) => terms.every((t) => text.toLowerCase().includes(t))
+    // The words must follow each other as typed, so "Atlas Ore" is not "Atlas Restoration Ore".
+    const flat = (text) => text.toLowerCase().replace(/\s+/g, ' ')
+    const terms = [flat(query)]
+    const has = (text) => flat(text).includes(terms[0])
     const got = everyRow.filter((row) => has(row.name))
     const used = everyRow.filter((row) => has(row.material))
     const group = (title, rows) => (rows.length ? [el('section', { className: 'found' },
