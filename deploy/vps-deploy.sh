@@ -75,7 +75,7 @@ check() { # check <expected status> <address>
   echo "   $code $2"
   [ "$code" = "$1" ] || die "$2 answered $code, expected $1"
 }
-for page in / /quest /collection /collection-list /mobs '/mobs?mob=1' /banned /exchange /assets/style.css /assets/config.js \
+for page in / /quest /collection /collection-list /mobs '/mobs?mob=1' /banned /exchange /guide /assets/guide.css /assets/guide-data.js /assets/guide.js /assets/style.css /assets/config.js \
             /legal/homepage /legal/privacy /legal/terms \
             /legal/homepage.html /legal/privacy.html /legal/terms.html; do
   check 200 "$page"

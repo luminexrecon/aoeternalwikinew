@@ -99,6 +99,25 @@ function npcsOf(items) {
   })
 }
 
+// Local presentation corrections confirmed by player; database stays unchanged.
+// Royal icons use the corresponding Exchange artwork, not Cafe Maid artwork.
+function correctCollection(set) {
+  return { ...set, collection_items: set.collection_items.map((item) => {
+    if (set.id === 275) {
+      const royal = { 1405: ['Royal Crown', 'royal-crown'], 1406: ['Royal Outfit', 'royal-outfit'] }[item.id]
+      return { ...item, method: 'Manager Nimrod', ...(royal ? {
+        part: `All Grade ${royal[0]}`, icon: `assets/exchange-icons/${royal[1]}.png`,
+      } : {}) }
+    }
+    if (set.id === 263) {
+      if ([1351, 1352].includes(item.id)) return { ...item, method: 'Crying Anna' }
+      if ([1353, 1354].includes(item.id)) return { ...item, method: 'Little Match Girl',
+        part: item.id === 1354 ? 'Santa Outfit (Event)' : item.part }
+    }
+    return item
+  }) }
+}
+
 async function loadCollections() {
   const [effects, rows] = await Promise.all([
     loadEffectTotals(),
@@ -106,7 +125,7 @@ async function loadCollections() {
       + '&order=id&collection_set_effects.order=position,id&collection_items.order=position,id'),
   ])
   const effectIndex = new Map(effects.map(([name], i) => [name, i]))
-  const sets = rows.map((set) => {
+  const sets = rows.map(correctCollection).map((set) => {
     const bonuses = set.collection_set_effects
     const items = set.collection_items
     return {
