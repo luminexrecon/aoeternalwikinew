@@ -62,9 +62,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .brand { font: 500 1.25rem/1.2 var(--serif); text-decoration: none; }
 .brand span { color: var(--soft); }
-.saweria { flex: none; margin-right: auto; border-radius: 6px; }
+.saweria { position: relative; flex: none; margin-right: auto; border-radius: 11px; animation: saweria-glow 1.6s ease-in-out infinite alternate; }
 .saweria img { display: block; width: auto; height: 40px; border-radius: 6px; transition: transform .15s ease, filter .15s ease; }
 .saweria:hover img { transform: translateY(-1px); filter: brightness(1.06); }
+/* Blinking: a golden glow, and two little stars on opposite corners that take turns. */
+@keyframes saweria-glow { from { box-shadow: 0 0 0 0 rgba(255, 196, 61, 0); } to { box-shadow: 0 0 18px 3px rgba(255, 196, 61, .7); } }
+.saweria::before, .saweria::after { content: ''; position: absolute; pointer-events: none; background: #fff6d6; opacity: 0; translate: -50% -50%; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: twinkle 1.8s ease-in-out infinite; }
+.saweria::before { left: 3%; top: 8%; width: 18px; height: 18px; }
+.saweria::after { left: 97%; top: 90%; width: 15px; height: 15px; animation-delay: .9s; }
+@media (prefers-reduced-motion: reduce) {
+  .saweria, .saweria::before, .saweria::after { animation: none; }
+}
+/* The visitor counter, beside Saweria; the menu stays on the right. */
+.visits { display: flex; flex: none; height: 28px; margin-right: auto; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 6px; font-size: .75rem; font-weight: 500; line-height: 1.2; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.visits span { display: flex; align-items: center; padding-inline: 8px; }
+.visits span:first-child { background: var(--surface); color: var(--soft); }
+.visits span:last-child { background: var(--collection-tint); color: var(--collection); }
+.top:has(.visits) .saweria { margin-right: -8px; }
+.visits + nav { margin-left: -8px; }
+/* Just above the width where the menu moves to its own line, there is no room for it. */
+@media (min-width: 921px) and (max-width: 1095px) {
+  .top:has(.visits) .saweria { margin-right: auto; }
+  .visits { display: none; }
+}
 .top nav { display: flex; gap: 4px; }
 .top nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: var(--soft); }
 .top nav a:hover { background: var(--surface); color: var(--ink); }
