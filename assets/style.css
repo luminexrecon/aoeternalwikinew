@@ -415,7 +415,8 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 .banned-row { display: grid; grid-template-columns: minmax(0, 22fr) minmax(0, 18fr) minmax(0, 18fr) minmax(0, 28fr) 140px; align-items: center; }
 .banned-row > span { overflow: hidden; padding-inline: 20px; white-space: nowrap; text-overflow: ellipsis; }
 .banned-head { height: 40px; border-bottom: 1px solid var(--line-strong); color: var(--soft); font-size: .875rem; font-weight: 500; }
-.banned-track .banned-row { height: var(--ban-row); border-bottom: 1px solid var(--line); font-size: .9375rem; }
+.banned-track { position: relative; }
+.banned-track .banned-row { position: absolute; inset-inline: 0; height: var(--ban-row); border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .banned-track .banned-row:hover { background: #36302c; }
 .banned-nick { font-weight: 500; }
 .banned-row .none { color: var(--line-strong); }
@@ -430,17 +431,9 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 .banned-viewport.still, .banned-viewport.scrolls:focus-visible,
 .banned-table:has(.still, .scrolls:focus-visible) .banned-head { scrollbar-gutter: stable; }
 .banned-table:has(.still, .scrolls:focus-visible) .banned-head { overflow: hidden; }
-/* Keyboard users and "reduce motion" get a still list they can scroll. */
+/* Keyboard users get a still list they can scroll. With "reduce motion", banned.js makes it ".still". */
 .banned-viewport.scrolls:focus-visible { overflow: auto; outline-offset: -2px; -webkit-mask-image: none; mask-image: none; }
 .scrolls:focus-visible .banned-track { animation: none; }
-.scrolls:focus-visible [aria-hidden] { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .banned-viewport.scrolls { overflow: auto; -webkit-mask-image: none; mask-image: none; }
-  .scrolls .banned-track { animation: none; }
-  .scrolls .banned-row[aria-hidden] { display: none; }
-  .banned-viewport.scrolls, .banned-table:has(.scrolls) .banned-head { scrollbar-gutter: stable; }
-  .banned-table:has(.scrolls) .banned-head { overflow: hidden; }
-}
 .ban { display: inline-block; padding: 0 10px; border: 1px solid; border-radius: 999px; font-size: .8125rem; white-space: nowrap; }
 .ban-permanent { background: #48302b; color: #eaa99d; }
 .ban-temporary { background: var(--collection-tint); color: var(--collection); }
