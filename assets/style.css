@@ -403,6 +403,7 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 .ban { display: inline-block; padding: 0 10px; border: 1px solid; border-radius: 999px; font-size: .8125rem; white-space: nowrap; }
 .ban-permanent { background: #48302b; color: #eaa99d; }
 .ban-temporary { background: var(--collection-tint); color: var(--collection); }
+.ban-released { background: var(--mobs-tint); color: var(--mobs); }
 
 /* npc exchange */
 .page-exchange { --accent: var(--collection); --accent-tint: var(--collection-tint); }

@@ -21,7 +21,7 @@ function row(player, terms, copy) {
     const props = { className: `banned-${field}`, title: text }
     if (!text) return part('span', role, { className: 'none', textContent: '-' })
     if (field !== 'status') return part('span', role, props, ...highlight(text, terms))
-    const kind = text === 'Permanent' ? 'permanent' : 'temporary'
+    const kind = { Permanent: 'permanent', Released: 'released' }[text] || 'temporary'
     return part('span', role, props, el('span', { className: `ban ban-${kind}` }, ...highlight(text, terms)))
   }))
   if (copy) node.setAttribute('aria-hidden', 'true')
@@ -63,11 +63,12 @@ function render(players) {
       viewport.tabIndex = 0
     } else viewport.removeAttribute('tabindex')
     viewport.scrollTop = 0
-    const total = `${format(players.length)} banned ${players.length === 1 ? 'player' : 'players'}`
-    if (!players.length) status.textContent = 'No banned player recorded yet.'
+    // Released players stay on the list, so the count is of the list rather than of bans.
+    const total = `${format(players.length)} ${players.length === 1 ? 'player' : 'players'}`
+    if (!players.length) status.textContent = 'No player recorded yet.'
     else if (!query) status.textContent = `${total}, sorted by nick`
     else if (found.length) status.textContent = `${format(found.length)} of ${total} match`
-    else status.textContent = 'No banned player matches. Try a shorter word.'
+    else status.textContent = 'No player matches. Try a shorter word.'
     history.replaceState(null, '', query ? `banned?${new URLSearchParams({ q: query })}` : 'banned')
   }
 

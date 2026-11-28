@@ -28,7 +28,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Collection effect dan Collection list | Selesai, live |
 | Mobs info | Selesai, live |
 | NPC Exchange | Selesai, live |
-| Banned List | Selesai, data masih 100 nick contoh |
+| Banned List | Selesai, live dengan data asli |
 | Discussion (forum) | Rencana; contoh tampilan hanya di komputer lokal (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
 | Database Supabase | Terpasang, dipakai semua halaman |
@@ -46,7 +46,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
 | `/exchange` | Daftar tukar item per NPC dan tab: item, bahan, jumlah, batas tukar. Pencarian dua arah: didapat dari NPC mana, dan bisa ditukar jadi apa. Klik nama bahan untuk mencarinya |
-| `/banned` | Tabel pemain yang di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual |
+| `/banned` | Tabel pemain yang pernah di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
 Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halaman legal tetap menjawab juga di alamat `.html` karena alamat itu terdaftar di Google.
@@ -64,7 +64,7 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 | Mob | 654, dengan 5.866 drop |
 | NPC Exchange | 39 NPC, 1.501 penukaran |
 | Streamer | 10 |
-| Nick banned | 100 (contoh, berawalan `Dummy`) |
+| Nick di Banned List | 1.891: 1.884 Permanent, 7 Released |
 
 ## 4. Aturan tampilan
 
@@ -120,10 +120,13 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 
 **Banned List**
 - Satu baris satu pemain: `nick`, `guild`, `nation`, `case_detail` (kolom Case di web), `status`.
-- `status` dipilih dari daftar: `Permanent` atau `30 Days`; wajib diisi.
+- `status` dipilih dari daftar: `Permanent`, `30 Days`, atau `Released` (masa 30 hari sudah lewat dan tidak kena lagi); wajib diisi.
 - Nick yang sama tidak bisa dimasukkan dua kali.
 - Urutan di halaman otomatis menurut abjad.
-- Data contoh berawalan `Dummy`. Hapus lewat SQL Editor: `delete from public.banned_users where nick like 'Dummy%';`
+- Tanggal ban disimpan di kolom `banned_on`, belum ditampilkan di web.
+- Data awal berasal dari kumpulan pengumuman ban (`banned list/banned list`, hanya di komputer lokal), diolah `tools/banned_build.py` menjadi `supabase/banned_list.sql`.
+- Aturan pengolahan: ban 30 hari menjadi `Released` kalau nick tidak muncul lagi di baris sesudahnya, dan `Permanent` kalau muncul; ban lain, termasuk 3 bulan dan yang tanpa lama hukuman, `Permanent`. Nick yang muncul berulang digabung.
+- Menambah ban baru: lewat Table Editor, atau tambahkan ke file pengumuman lalu jalankan skrip dan SQL-nya lagi (menjalankan ulang menimpa kasus, status, dan tanggal nick yang ada di file).
 
 **Panel streamer**
 - Kolom `name`, `description`, `youtube_url`, `tiktok_url`, `position`.
@@ -156,6 +159,7 @@ supabase/
   collection_fixes.sql perbaikan harga dan salah ketik koleksi (sudah dijalankan)
   banned.sql           tabel Banned List beserta 100 nick contoh
   banned_columns.sql   kolom guild, nation, case, status (dijalankan setelah banned.sql)
+  banned_list.sql      data asli Banned List (sudah dijalankan); hanya di komputer lokal
 tools/
   serve.py             server pratinjau lokal (hanya menyajikan file web)
   write_config.py      membuat assets/config.js dari .env
