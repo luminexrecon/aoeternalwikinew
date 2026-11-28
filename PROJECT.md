@@ -42,7 +42,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | `/quest` | Daftar quest per kategori, urut level, dengan pencarian |
 | `/quest?chain=ID` | Halaman satu quest: level, NPC, lokasi, total hadiah, dan langkah berurutan |
 | `/collection` | Total collection effect (29 efek untuk All Classes, Melee, Range, Mage) dengan tombol ke daftar koleksi |
-| `/collection-list` | Tabel koleksi bergaya spreadsheet dengan ikon item, pencarian, dan filter Effects, Classes, NPCs |
+| `/collection-list` | Tabel koleksi bergaya spreadsheet dengan ikon item, pencarian, dan filter Effects, Classes, NPCs. Source yang menyebut NPC penukaran bisa disorot (muncul kotak detail dari NPC Exchange) dan diklik menuju barisnya |
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
 | `/exchange` | Daftar tukar item per NPC dan tab: item, bahan, jumlah, batas tukar. Pencarian dua arah: didapat dari NPC mana, dan bisa ditukar jadi apa. Klik nama bahan untuk mencarinya |
@@ -106,7 +106,8 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 - `class` hanya `All Classes`, `Melee`, `Range`, atau `Mage`. `effect` harus sama persis dengan nama di `collection_effects`. `value` berupa angka.
 - Sel gabungan: kosongkan sel untuk melanjutkan isi di atasnya.
 - Label "Event" atau "Aspi event" diisi di kolom `tag`.
-- Filter NPC dihitung dari kolom `method`; kolom `npcs` di `collection_sets` tidak dipakai.
+- Filter NPC dihitung dari kolom `method`; kolom `npcs` di `collection_sets` tidak dipakai. Daftar pilihannya hanya NPC di Gate Rome, diatur di `NPCS` pada `assets/db.js`; yang belum punya koleksi tetap ditampilkan.
+- Kotak detail source mencocokkan nama NPC di `method` (harus sama dengan nama di `exchange_npcs`, ejaan lain didaftarkan di `NPC_SPELLINGS`), lalu nama item; kalau namanya beda, harga yang sama (`Nama Bahan x2500` di `cost` atau `gc_cost`).
 
 **NPC Exchange**
 - NPC di `exchange_npcs`: `name`, `is_event` (label Event), `hidden` (centang untuk menyembunyikan). Kolom `id` dipakai di alamat halaman. NPC tanpa baris tidak tampil.
@@ -139,6 +140,7 @@ assets/
   db.js                membaca dan membentuk data dari Supabase
   common.js            fungsi bersama (pencarian, dropdown filter, status memuat)
   home.js, quest.js, collection.js, mobs.js, exchange.js, banned.js, streamers.js
+  source-card.js       kotak detail source di Collection list
   discussion.js, discussion.css, discussion-sample.js   contoh tampilan forum
   hero/                gambar karakter halaman utama
   streamers/           logo YouTube dan TikTok
@@ -151,6 +153,7 @@ supabase/
   schema.sql           tabel utama dan aturan akses
   streamers.sql        tabel panel streamer beserta daftar awalnya
   exchange.sql         tabel NPC Exchange beserta data awalnya
+  collection_fixes.sql perbaikan harga dan salah ketik koleksi (sudah dijalankan)
   banned.sql           tabel Banned List beserta 100 nick contoh
   banned_columns.sql   kolom guild, nation, case, status (dijalankan setelah banned.sql)
 tools/

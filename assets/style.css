@@ -443,6 +443,27 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 .found h2 { margin-bottom: 12px; font-size: 1.375rem; }
 .found h2 span { color: var(--soft); font: .875rem var(--sans); }
 
+/* a source that leads to NPC Exchange, and its floating card */
+.source-link { text-decoration: underline dotted var(--soft); text-underline-offset: 4px; }
+.source-link:hover { color: var(--collection); text-decoration-style: solid; text-decoration-color: currentColor; }
+.source-card { position: absolute; z-index: 20; width: min(380px, 100% - 16px); overflow: auto; overscroll-behavior: contain; padding: 4px 14px 12px; background: var(--surface); border: 1px solid var(--collection); border-radius: 10px; box-shadow: 0 12px 28px rgba(0, 0, 0, .45); font-size: .875rem; line-height: 1.45; text-align: left; }
+.source-card > p { padding-block: 10px 2px; color: var(--soft); }
+.source-card section { padding-top: 8px; }
+.source-card section + section { margin-top: 10px; border-top: 1px solid var(--line); }
+.source-card h3 { font: 500 1.125rem/1.35 var(--serif); }
+.source-card li a { display: flex; align-items: flex-start; gap: 10px; margin-inline: -6px; padding: 6px; border-radius: 6px; text-decoration: none; }
+.source-card li a:hover { background: #3a342f; }
+.source-card img, .source-card .no-icon { flex: none; width: 40px; height: 40px; border-radius: 4px; }
+.source-card .no-icon { border: 1px solid var(--line-strong); }
+.source-card li a > span:last-child { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.source-card strong { font-weight: 500; }
+.source-card li span span { color: var(--collection); }
+.source-card small, .source-card .nothing { color: var(--soft); }
+.source-card .same-price { margin-block: 6px 0; color: var(--soft); font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.source-card .open { display: inline-block; margin-top: 4px; color: var(--soft); }
+.source-card .open:hover { color: var(--collection); }
+.exchange-table tbody tr.target > * { background: var(--collection-tint); }
+
 /* multi-select dropdown */
 .filter { display: grid; gap: 2px; flex: 0 1 200px; min-width: 0; color: var(--soft); font-size: .8125rem; }
 .multi { position: relative; color: var(--ink); font-size: .9375rem; }

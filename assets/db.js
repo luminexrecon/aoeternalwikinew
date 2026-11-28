@@ -4,12 +4,22 @@ const CLASSES = ['All Classes', 'Melee', 'Range', 'Mage']
 const RATIOS = ['Very High', 'High', 'Medium', 'Low', 'Very Low']
 const LEVEL_BANDS = [[1, 50], [51, 100], [101, 150], [151, 200]]
 // Exchange NPCs offered by the NPC filter, spelled as the data spells them.
+// One without any collection stays listed, so it does not look forgotten.
 const NPCS = [
-  'Young Momotaro', 'Prince Vaclav of Opava', 'Little Luna Heart', 'Antark Outpost Captain',
+  'Young Momotaro', 'Prince Vaclav of Opava', 'Antark Outpost Captain',
   'Manager Nimrod', 'Calypso', 'Pandora Acong', 'Bookworm Ariana', 'Goddes Lea',
   'Mystery Train Guide', 'Manager Michael', 'Crying Anna', 'Tigerfield K.T',
   'Aspiration Eternal', 'Drunk Fatty', 'Halloween Ghost', 'Paddle Doll', 'Raina',
+  'Little Match Girl', 'Nikola',
 ]
+// Other spellings of an NPC in the collection's method column.
+const NPC_SPELLINGS = { Nikola: ['nicolas'] }
+// The NPCs a source text names, as whole words.
+function npcsNamed(text) {
+  const flat = text.toLowerCase().replace(/\s+/g, ' ')
+  return NPCS.filter((npc) => [npc.toLowerCase(), ...(NPC_SPELLINGS[npc] || [])]
+    .some((s) => new RegExp(`\\b${s.replaceAll('.', '\\.')}\\b`).test(flat)))
+}
 
 // Every row of a query. Supabase caps one response, so it is read page by page.
 async function fetchAll(path) {
@@ -83,7 +93,10 @@ function mergedCells(values) {
 function npcsOf(items) {
   const names = items.flatMap((i) => i.method.split(/[\n,]/))
     .map((t) => t.trim().toLowerCase()).filter(Boolean)
-  return NPCS.filter((npc) => names.some((n) => npc.toLowerCase().includes(n) || n.includes(npc.toLowerCase())))
+  return NPCS.filter((npc) => {
+    const spellings = [npc.toLowerCase(), ...(NPC_SPELLINGS[npc] || [])]
+    return names.some((n) => spellings.some((s) => s.includes(n) || n.includes(s)))
+  })
 }
 
 async function loadCollections() {
@@ -167,6 +180,12 @@ async function loadExchange() {
       tabs: [...tabs].map(([name, items]) => ({ name, items })),
     }
   }).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
+}
+
+// "3 times · Lv. 180-200 · resets daily at 04:00", or nothing.
+function exchangeLimits(row) {
+  const times = row.limit && `${row.limit} ${row.limit === 1 ? 'time' : 'times'}`
+  return [times, row.level && `Lv. ${row.level}`, row.reset && `resets ${row.reset}`].filter(Boolean).join(' · ')
 }
 
 /* ---------------- home page search ---------------- */

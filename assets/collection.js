@@ -40,6 +40,8 @@ function searchText(set) {
 const SOURCE_HEADINGS = ['Box / NPC / Event / Craft', 'IM Box', 'Cost', 'GC cost']
 // The Name column is fixed so four 40px pictures fit side by side.
 const COLUMN_WIDTHS = ['190px', '19%', '17%', '11%', '14%', '9%', '8%', '6%']
+// Positions in a set's data columns: note, method, IM box, cost, GC cost.
+const [METHOD, COST, GC_COST] = [1, 3, 4]
 
 function sheetHead() {
   const th = (textContent, props = {}) => el('th', { scope: 'col', textContent, ...props })
@@ -79,12 +81,26 @@ function setRows(set, terms, picked) {
       el('li', { className: picked.has(segmentKey(text)) ? 'picked' : '' },
         ...highlight(text, terms)))))
 
+  // A column's text for each row, merged cells repeated.
+  const perRow = (column) => set.columns[column].flatMap(([, span, text]) => Array(span).fill(text))
+  const costs = [perRow(COST), perRow(GC_COST)]
+
+  // A source naming an exchange NPC leads to what that NPC asks for.
+  function content(column, row, span, text) {
+    const shown = highlight(text, terms)
+    if (column !== METHOD) return shown
+    const pieces = set.parts.slice(row, row + span)
+      .map((part, i) => ({ part, costs: costs.map((c) => c[row + i]) }))
+    const link = sourceLink(text, pieces, shown)
+    return link ? [link] : shown
+  }
+
   // Cells grouped by the row they start on.
   const starting = set.parts.map(() => [])
   set.columns.forEach((cells, column) => {
     for (const [row, span, text] of cells) {
       starting[row].push(el('td', { rowSpan: span, className: column === 0 ? 'note-cell' : '' },
-        ...highlight(text, terms)))
+        ...content(column, row, span, text)))
     }
   })
 
@@ -122,6 +138,8 @@ function renderList() {
   const index = new Map(data.sets.map((s) => [s, searchText(s)]))
 
   function update() {
+    // The row a source card belongs to is about to be replaced.
+    hideSourceCard()
     const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean)
     // Several choices in one dropdown widen the result; separate dropdowns narrow it.
     const [effects, classes, npcs] = filters.map((f) => f.values())

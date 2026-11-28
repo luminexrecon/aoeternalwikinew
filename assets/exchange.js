@@ -2,11 +2,6 @@ const main = $('main')
 // Not items, so there is nothing to look up when they are clicked.
 const CURRENCIES = ['Gold', 'AoA Points', 'Guild Points', 'Battle Points', 'Fishing Points', 'AT Points']
 
-function conditions(row) {
-  const times = row.limit && `${row.limit} ${row.limit === 1 ? 'time' : 'times'}`
-  return join(times, row.level && `Lv. ${row.level}`, row.reset && `resets ${row.reset}`)
-}
-
 const eventTag = (npc) => (npc.event ? [el('em', { className: 'tag', textContent: 'Event' })] : [])
 
 function render(npcs) {
@@ -23,8 +18,12 @@ function render(npcs) {
   const body = el('div', {})
   const everyRow = npcs.flatMap((npc) =>
     npc.tabs.flatMap((t, tabIndex) => t.items.map((row) => ({ ...row, npc, tabIndex }))))
-  let current = npcs.find((n) => n.id === params.get('npc')) || npcs[0]
+  // "npc" is the id, or the name as other pages write it.
+  const asked = (params.get('npc') || '').toLowerCase()
+  let current = npcs.find((n) => n.id === asked || n.name.toLowerCase() === asked) || npcs[0]
   let tab = Math.min(Math.max(Math.trunc(Number(params.get('tab'))) || 0, 0), current.tabs.length - 1)
+  // Rows a link asks to be shown, until another NPC or tab is chosen.
+  let marked = new Set(params.getAll('item'))
 
   const address = (npc, index) =>
     `exchange?${new URLSearchParams({ npc: npc.id, ...(index && { tab: index }) })}`
@@ -40,6 +39,7 @@ function render(npcs) {
       current = npc
       tab = index
       input.value = ''
+      marked = new Set()
       update()
       body.querySelector(selector)?.focus({ preventScroll: true })
     })
@@ -65,13 +65,13 @@ function render(npcs) {
   }
 
   function table(rows, { terms = [], from = false } = {}) {
-    const conditional = rows.some(conditions)
+    const conditional = rows.some(exchangeLimits)
     const headings = ['Item', 'You need', ...(from ? ['NPC'] : []), ...(conditional ? ['Limits'] : [])]
     return el('table', { className: 'exchange-table' },
       el('thead', {}, el('tr', {}, ...headings.map((textContent) => el('th', { scope: 'col', textContent })))),
       el('tbody', {}, ...rows.map((row) => {
-        const limits = conditions(row)
-        return el('tr', {},
+        const limits = exchangeLimits(row)
+        return el('tr', { className: !from && marked.has(row.name) ? 'target' : '' },
           el('th', { scope: 'row' }, el('span', { className: 'reward' },
             picture(row), el('span', {}, ...highlight(row.name, terms)))),
           el('td', {}, ...material(row.material, row.amount, terms)),
@@ -136,7 +136,16 @@ function render(npcs) {
       el('div', { className: 'search' },
         el('label', { className: 'visually-hidden', htmlFor: 'search', textContent: 'Search items' }), input)),
     body)
+  const items = params.getAll('item')
   update()
+  const target = body.querySelector('tr.target')
+  if (target) {
+    target.scrollIntoView({ block: 'center' })
+    // update() rewrote the address; keep the link to these rows shareable.
+    const query = new URLSearchParams(address(current, tab).split('?')[1])
+    for (const item of items) query.append('item', item)
+    history.replaceState(null, '', `exchange?${query}`)
+  }
 }
 
 loadInto(main, loadExchange, render)
