@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 28 November 2026. Web sudah live; NPC Exchange sudah live; forum Discussion sedang direncanakan.
+> Diperbarui 28 November 2026. Web sudah live; NPC Exchange sudah live; perbaikan performa selesai; forum Discussion sedang direncanakan.
 
 | | |
 |---|---|
@@ -31,6 +31,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Banned List | Selesai, live dengan data asli |
 | Discussion (forum) | Rencana; contoh tampilan hanya di komputer lokal (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
+| Performa antar halaman | Selesai, live (lihat bagian 3) |
 | Database Supabase | Terpasang, dipakai semua halaman |
 | Deploy ke VPS | Selesai; wiki lama sudah diganti |
 
@@ -46,21 +47,32 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
 | `/exchange` | Daftar tukar item per NPC dan tab: item, bahan, jumlah, batas tukar. Pencarian dua arah: didapat dari NPC mana, dan bisa ditukar jadi apa. Klik nama bahan untuk mencarinya |
-| `/banned` | Tabel pemain yang pernah di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual |
+| `/banned` | Tabel pemain yang pernah di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual. Hanya baris di sekitar layar yang dibuat, jadi pencarian bawaan browser (Ctrl+F) tidak menjangkau semua nick |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
 Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halaman legal tetap menjawab juga di alamat `.html` karena alamat itu terdaftar di Google.
 
 Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 
-Saat dibuka, halaman utama hanya mengambil angka untuk kartunya; data lengkap untuk pencarian baru diambil ketika kotak pencarian dipakai. Semua halaman membaca langsung dari Supabase tanpa menyimpan salinan data di browser, supaya hasil edit langsung terlihat.
+### Performa
+
+Dikerjakan dan diukur 28 November 2026.
+
+| Perubahan | Hasil |
+|---|---|
+| Halaman utama hanya mengambil angka untuk kartunya; data lengkap untuk pencarian baru diambil ketika kotak pencarian dipakai | Dibuka lagi: unduhan 254 KB menjadi 8 KB |
+| Ikon di luar layar tidak diminta (`loading` harus dipasang sebelum `src`) | Collection list dibuka lagi: 5.779 KB menjadi 49 KB |
+| Gambar Saweria menjadi WebP 294x80 | 60 KB menjadi 7,6 KB |
+| Banned List hanya membuat baris di sekitar layar | Elemen halaman 26.530 menjadi 757; jeda mengetik 0,17-0,3 detik menjadi sekitar 0,01 detik |
+
+Menyimpan salinan data di browser (tampil dulu, diperbarui belakangan) **ditolak** karena dianggap tidak aman. Semua halaman membaca langsung dari Supabase, jadi hasil edit langsung terlihat.
 
 ### Jumlah data saat ini
 
 | Data | Jumlah |
 |---|---|
 | Quest yang tampil (rantai quest) | 285: Main 141, General 36, Recruit 28, Repeat 75, Legion 5 |
-| Langkah quest | 2.324 |
+| Langkah quest | 2.324 (satu tanpa judul, jadi halaman utama menulis 2.323) |
 | Set koleksi | 281 (1.423 item) |
 | Item koleksi bergambar | 1.408 dari 1.423 (11 nama item belum bergambar, 4 baris tanpa nama) |
 | Mob | 654, dengan 5.866 drop |
@@ -151,6 +163,7 @@ assets/
   logo/                lapisan logo bergerak di halaman utama
   promo/               gambar di samping pencarian halaman utama
   streamers/           logo YouTube dan TikTok
+  saweria.webp         tombol Saweria di semua halaman
   item-icons/          ikon 40x40 hasil ekstraksi dari client
   exchange-icons/      ikon NPC Exchange, dipotong dari screenshot
   collection-icons/    gambar buatan sendiri (menggantikan ikon bawaan)
@@ -174,6 +187,7 @@ tools/
   exchange_build.py    membuat exchange.sql dan ikon dari daftar di tools/exchange
   exchange/            daftar NPC Exchange yang disalin dari screenshot
   logo_text.py         membuat teks melingkar logo dari mylogo/Asset 5.png (hanya lokal)
+  banned_build.py      menyusun banned_list.sql dari file pengumuman ban (hanya lokal)
   client_items.py      membaca nama item dari client terkini dan dump lama
   import_supabase.py   impor data awal dari wiki lama
   quests.py, collection_sets.py, mobs.py, item_icons.py   pengolahan data
@@ -220,6 +234,8 @@ bash /root/aoeternalwikinew/deploy/vps-deploy.sh
 
 Setelah itu purge cache di Cloudflare. Skrip memeriksa halaman setelah memasang; kalau gagal, keadaan sebelumnya dikembalikan.
 
+Kalau mengubah file CSS atau JavaScript, naikkan angka `?v=` di semua halaman yang memakainya (file yang belum punya diberi `?v=2`), supaya browser tidak memakai salinan lama.
+
 Pemasangan di server baru:
 
 ```
@@ -247,9 +263,12 @@ Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 | Data quest Repeat tidak lengkap | Sebagian hanya punya judul dan NPC |
 | Sel gabungan koleksi | Perlu dibandingkan dengan spreadsheet asli pada set yang isinya tidak merata, misalnya Baphomet Set Collection |
 | Gambar item belum lengkap | Lihat `missing-icons.csv` |
-| Nama dan jumlah NPC Exchange yang terpotong | Nama berakhiran `...` di Pointry, dan 4 baris tanpa jumlah (3 di Nikola, 1 di Halloween Ghost); lengkapi di `exchange_items` |
+| Nama dan jumlah NPC Exchange yang belum lengkap | Satu nama terpotong di Pointry (`Exp Concentration License (No Trade...)`) dan 4 baris tanpa jumlah (3 di Nikola, 1 di Halloween Ghost); lengkapi di `exchange_items` |
+| Source koleksi kosong | 59 set belum punya source sama sekali, misalnya set 246, 247, 271, 272, dan 275; set 45 sebagian masih `?`. Isi di `collection_items` |
+| Harga Blessed Paladin berbeda | Collection set 140 menulis `Rice Box Coupon x5000`, NPC Exchange (Calypso) 2.500; perlu dicek di game |
+| Nama koleksi rusak | Set 159 bernama `7256-TextMgr:None`; set 265 punya 4 baris tanpa nama |
 | Tombol Buy GCash | Tautan `wa.me/richlucky` dibawa dari landing page lama; perlu dicoba |
-| Ukuran unduhan | Per kunjungan sekitar 50-120 KB per bagian, halaman utama sekitar 260 KB; pantau kuota di dashboard Supabase |
+| Kuota unduhan data | Per kunjungan sekitar 3-100 KB per bagian; halaman utama sekitar 7 KB, ditambah sekitar 250 KB kalau pencariannya dipakai. Pantau kuota di dashboard Supabase |
 
 ## 10. Rencana forum Discussion
 
@@ -341,7 +360,7 @@ Ditunda: upload gambar, format teks, pesan pribadi, like, notifikasi, dan tombol
 
 1. Nilai contoh tampilan forum dan jawab pertanyaan di bagian 10.
 2. Atur Browser Cache TTL di Cloudflare.
-3. Perbaiki data yang janggal langsung di Supabase.
+3. Perbaiki data yang janggal langsung di Supabase (daftarnya di bagian 9).
 4. Lengkapi gambar item yang masih kosong.
 5. Putuskan apakah price list GCash perlu dibawa ke web baru.
 6. Pertimbangkan cadangan data Supabase secara berkala.
