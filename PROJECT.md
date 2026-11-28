@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 28 November 2026. Web sudah live; NPC Exchange selesai dan menunggu deploy; forum Discussion sedang direncanakan.
+> Diperbarui 28 November 2026. Web sudah live; NPC Exchange sudah live; forum Discussion sedang direncanakan.
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Quest | Selesai, live (template sudah disetujui) |
 | Collection effect dan Collection list | Selesai, live |
 | Mobs info | Selesai, live |
-| NPC Exchange | Selesai, data di Supabase; menunggu deploy |
+| NPC Exchange | Selesai, live |
 | Banned List | Selesai, data masih 100 nick contoh |
 | Discussion (forum) | Rencana; contoh tampilan hanya di komputer lokal (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
