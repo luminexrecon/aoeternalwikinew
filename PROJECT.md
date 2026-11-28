@@ -38,7 +38,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 
 | Alamat | Isi |
 |---|---|
-| `/` | Gambar karakter, tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan, dan tiga kartu menuju tiap bagian |
+| `/` | Logo bergerak bertulisan [CC]AfterMath (diklik menuju YouTube @aftermathaoe), tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan, dan tiga kartu menuju tiap bagian |
 | `/quest` | Daftar quest per kategori, urut level, dengan pencarian |
 | `/quest?chain=ID` | Halaman satu quest: level, NPC, lokasi, total hadiah, dan langkah berurutan |
 | `/collection` | Total collection effect (29 efek untuk All Classes, Melee, Range, Mage) dengan tombol ke daftar koleksi |
@@ -145,7 +145,8 @@ assets/
   home.js, quest.js, collection.js, mobs.js, exchange.js, banned.js, streamers.js
   source-card.js       kotak detail source di Collection list
   discussion.js, discussion.css, discussion-sample.js   contoh tampilan forum
-  hero/                gambar karakter halaman utama
+  hero/                gambar karakter lama halaman utama (tidak dipakai lagi)
+  logo/                lapisan logo bergerak di halaman utama
   streamers/           logo YouTube dan TikTok
   item-icons/          ikon 40x40 hasil ekstraksi dari client
   exchange-icons/      ikon NPC Exchange, dipotong dari screenshot
@@ -169,6 +170,7 @@ tools/
   icon_aliases.json    nama koleksi yang ditulis berbeda dengan nama item di client
   exchange_build.py    membuat exchange.sql dan ikon dari daftar di tools/exchange
   exchange/            daftar NPC Exchange yang disalin dari screenshot
+  logo_text.py         membuat teks melingkar logo dari mylogo/Asset 5.png (hanya lokal)
   client_items.py      membaca nama item dari client terkini dan dump lama
   import_supabase.py   impor data awal dari wiki lama
   quests.py, collection_sets.py, mobs.py, item_icons.py   pengolahan data
