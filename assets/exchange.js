@@ -60,7 +60,7 @@ function render(npcs) {
   }
 
   function picture(row) {
-    if (row.icon) return el('img', { src: row.icon, alt: '', width: 40, height: 40, loading: 'lazy' })
+    if (row.icon) return el('img', { loading: 'lazy', src: row.icon, alt: '', width: 40, height: 40 })
     return el('span', { className: 'no-icon' })
   }
 

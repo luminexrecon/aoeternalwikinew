@@ -188,6 +188,33 @@ function exchangeLimits(row) {
   return [times, row.level && `Lv. ${row.level}`, row.reset && `resets ${row.reset}`].filter(Boolean).join(' · ')
 }
 
+/* ---------------- home page ---------------- */
+// Only what the cards show: a few KB, so the full data can wait for a search.
+async function loadOverview() {
+  const [quests, sets, mobs] = await Promise.all([
+    // One row per quest, with the number of its steps that have a title.
+    fetchAll('quests?select=category,quest_steps(count)&quest_steps.title=neq.&order=id'),
+    fetchAll('collection_sets?select=id&order=id'),
+    fetchAll('mobs?select=level&order=id'),
+  ])
+  const categories = new Map()
+  for (const quest of quests) {
+    const steps = quest.quest_steps[0]?.count
+    if (steps) categories.set(quest.category, (categories.get(quest.category) || 0) + steps)
+  }
+  const questCategories = [...categories].sort((a, b) => b[1] - a[1])
+  return {
+    counts: {
+      quests: questCategories.reduce((total, [, count]) => total + count, 0),
+      sets: sets.length,
+      mobs: mobs.length,
+    },
+    questCategories,
+    mobBands: LEVEL_BANDS.map(([low, high]) =>
+      [low, high, mobs.filter((m) => m.level >= low && m.level <= high).length]),
+  }
+}
+
 /* ---------------- home page search ---------------- */
 const unique = (values) => [...new Set(values.filter(Boolean))]
 
@@ -195,15 +222,9 @@ async function loadIndex() {
   const [quests, collections, mobData] = await Promise.all([loadQuests(), loadCollections(), loadMobs()])
   const steps = quests.flatMap((q) => q.steps.filter((s) => s.title).map((s) =>
     [s.title, q.title, s.npc, s.level, s.location, q.category, q.id]))
-  const categories = new Map()
-  for (const step of steps) categories.set(step[5], (categories.get(step[5]) || 0) + 1)
-  const { mobs, bands } = mobData
   return {
-    counts: { quests: steps.length, sets: collections.sets.length, mobs: mobs.length },
-    questCategories: [...categories].sort((a, b) => b[1] - a[1]),
-    mobBands: bands.map(([low, high]) => [low, high, mobs.filter((m) => m.level >= low && m.level <= high).length]),
     quests: steps,
     sets: collections.sets.map((s) => [s.name, s.effects, unique(s.parts), s.id]),
-    mobs: mobs.map((m) => [m.name, m.level, m.type, unique(m.drops.map((d) => d[0])), m.id]),
+    mobs: mobData.mobs.map((m) => [m.name, m.level, m.type, unique(m.drops.map((d) => d[0])), m.id]),
   }
 }

@@ -53,6 +53,8 @@ Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halam
 
 Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 
+Saat dibuka, halaman utama hanya mengambil angka untuk kartunya; data lengkap untuk pencarian baru diambil ketika kotak pencarian dipakai. Semua halaman membaca langsung dari Supabase tanpa menyimpan salinan data di browser, supaya hasil edit langsung terlihat.
+
 ### Jumlah data saat ini
 
 | Data | Jumlah |

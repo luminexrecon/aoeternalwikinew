@@ -1,14 +1,14 @@
 const LIMIT = 6
 let data
-function renderOverview() {
+function renderOverview(overview) {
   document.querySelectorAll('[data-count]').forEach((node) => {
-    node.textContent = format(data.counts[node.dataset.count])
+    node.textContent = format(overview.counts[node.dataset.count])
   })
-  $('quest-categories').append(...data.questCategories.map(([name, count]) =>
+  $('quest-categories').append(...overview.questCategories.map(([name, count]) =>
     el('li', {}, el('a', { href: `quest?category=${encodeURIComponent(name)}` },
       el('span', { textContent: name }),
       el('span', { textContent: format(count) })))))
-  $('mob-bands').append(...data.mobBands.map(([low, high, count]) =>
+  $('mob-bands').append(...overview.mobBands.map(([low, high, count]) =>
     el('li', {}, el('a', { href: `mobs?min=${low}&max=${high}` },
       el('strong', { textContent: `Lv. ${low}-${high}` }),
       el('span', { textContent: `${format(count)} mobs` })))))
@@ -67,8 +67,20 @@ const GROUPS = [
 const input = $('search')
 const results = $('results')
 
+// Searching needs every record, so they are fetched the first time the box is used.
+let requested = false
+function loadSearch() {
+  if (requested) return
+  requested = true
+  loadInto($('load-state'), loadIndex, (loaded) => {
+    data = loaded
+    search()
+  })
+}
+
 function search() {
   const query = input.value.trim().toLowerCase()
+  if (query) loadSearch()
   // Before the data has arrived there is nothing to search yet.
   const active = Boolean(data) && query.length >= 2
   results.hidden = !active
@@ -107,6 +119,7 @@ function search() {
   $('search-status').textContent = `${total} results`
 }
 
+input.addEventListener('focus', loadSearch)
 input.addEventListener('input', search)
 $('search-form').addEventListener('submit', (event) => event.preventDefault())
 
@@ -120,8 +133,7 @@ document.querySelectorAll('[data-query]').forEach((button) => {
 
 bindSearchKeys(input, search)
 
-loadInto($('load-state'), loadIndex, (loaded) => {
-  data = loaded
-  renderOverview()
-  search()
-})
+loadInto($('load-state'), loadOverview, renderOverview)
+// The box may have been used before this script ran.
+if (document.activeElement === input) loadSearch()
+search()

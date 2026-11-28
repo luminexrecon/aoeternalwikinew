@@ -62,9 +62,10 @@ function setRows(set, terms, picked) {
 
   const rows = []
   // One square per piece, in the same order as the Part column.
+  // `loading` stays ahead of `src`: set after it, off-screen icons are fetched too.
   const pictures = el('ul', { className: 'icons' }, ...set.parts.map((part, i) => {
     const picture = set.icons[i]
-      ? el('img', { src: set.icons[i], alt: part, width: 40, height: 40, loading: 'lazy' })
+      ? el('img', { loading: 'lazy', src: set.icons[i], alt: part, width: 40, height: 40 })
       : el('span', { className: 'no-icon' })
     const item = el('li', { title: part }, picture)
     item.addEventListener('pointerenter', () => rows[i].classList.add('hovered'))
