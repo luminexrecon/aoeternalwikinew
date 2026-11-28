@@ -38,7 +38,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 
 | Alamat | Isi |
 |---|---|
-| `/` | Logo bergerak bertulisan [CC]AfterMath (diklik menuju YouTube @aftermathaoe), tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan, dan tiga kartu menuju tiap bagian |
+| `/` | Logo bergerak bertulisan [CC]AfterMath (diklik menuju YouTube @aftermathaoe), tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan dengan gambar Auto Click (berkelap-kelip; Auto Click diizinkan di server; diklik membuka WhatsApp penjualnya) di sampingnya, dan tiga kartu menuju tiap bagian |
 | `/quest` | Daftar quest per kategori, urut level, dengan pencarian |
 | `/quest?chain=ID` | Halaman satu quest: level, NPC, lokasi, total hadiah, dan langkah berurutan |
 | `/collection` | Total collection effect (29 efek untuk All Classes, Melee, Range, Mage) dengan tombol ke daftar koleksi |
@@ -147,6 +147,7 @@ assets/
   discussion.js, discussion.css, discussion-sample.js   contoh tampilan forum
   hero/                gambar karakter lama halaman utama (tidak dipakai lagi)
   logo/                lapisan logo bergerak di halaman utama
+  promo/               gambar di samping pencarian halaman utama
   streamers/           logo YouTube dan TikTok
   item-icons/          ikon 40x40 hasil ekstraksi dari client
   exchange-icons/      ikon NPC Exchange, dipotong dari screenshot

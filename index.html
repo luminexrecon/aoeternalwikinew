@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=10">
+  <link rel="stylesheet" href="assets/style.css?v=11">
   <script src="assets/config.js" defer></script>
   <script src="assets/db.js?v=5" defer></script>
   <script src="assets/common.js" defer></script>
@@ -78,21 +78,29 @@
       </div>
     </div>
 
-    <section class="intro">
-      <h1>Find a quest, a collection or a mob.</h1>
-      <form class="search" id="search-form" role="search">
-        <label class="visually-hidden" for="search">Search the wiki</label>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Quest, NPC, item set, mob or drop">
-        <kbd aria-hidden="true">/</kbd>
-      </form>
-      <p class="examples">
-        Try
-        <button type="button" data-query="ruby">ruby</button>
-        <button type="button" data-query="pegasus">pegasus</button>
-        <button type="button" data-query="goblin">goblin</button>
-      </p>
-    </section>
+    <div class="intro-row">
+      <section class="intro">
+        <h1>Find a quest, a collection or a mob.</h1>
+        <form class="search" id="search-form" role="search">
+          <label class="visually-hidden" for="search">Search the wiki</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+          <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Quest, NPC, item set, mob or drop">
+          <kbd aria-hidden="true">/</kbd>
+        </form>
+        <p class="examples">
+          Try
+          <button type="button" data-query="ruby">ruby</button>
+          <button type="button" data-query="pegasus">pegasus</button>
+          <button type="button" data-query="goblin">goblin</button>
+        </p>
+      </section>
+      <a class="home-slot" href="https://wa.me/628215994016?text=Bang%20mau%20beli%20autoclick%20nya"
+         target="_blank" rel="noopener" aria-label="Buy Auto Click by [CC]AfterMath on WhatsApp">
+        <img src="assets/promo/auto-click.png" width="630" height="500"
+             alt="Auto Click by [CC]AfterMath: modern, simple, runs in the background. For Windows 10 and 11 only.">
+        <span class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+    </div>
 
     <p class="visually-hidden" id="search-status" role="status"></p>
     <div id="load-state"></div>
