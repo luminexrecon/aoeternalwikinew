@@ -23,6 +23,13 @@ test('rows of one merged cell are numbered together; a new price starts a new ce
   assert.deepEqual(row.parts.map((p) => p.cell), [1, 1, 2, 2, 3])
   assert.equal(row.parts[3].method, '?')
 })
+test('a pack named in brackets is found at the named NPC only, for every row of its cell', () => {
+  const other = { id: 'other', name: 'Other', tabs: [{ name: 'General', items: [{ name: 'Gift Box', material: 'Coin', amount: 1 }] }] }
+  const shop = { ...npc, tabs: [...npc.tabs, { name: 'Event 2', items: [{ name: 'Gift Box', material: 'Coin', amount: 2 }] }] }
+  const [row] = build([set([{ part: 'A', method: 'Calypso', cost: 'Coin x2\n(Gift Box)' }, { part: 'B' },
+    { part: 'C', method: 'Calypso', cost: 'Coin x2' }])], [shop, other])
+  assert.deepEqual(row.parts.map((p) => p.packOffers.map((o) => [o.npc.id, o.tabIndex])), [[['calypso', 1]], [['calypso', 1]], []])
+})
 test('unmatched item remains uncertain; unrelated effects excluded', () => {
   assert.equal(build([set([{ part: 'Unknown', method: 'Calypso' }])], [npc])[0].matched, 0)
   assert.equal(build([set([{ part: 'Hat' }], [{ effect: 'Attack (%)' }])], [npc]).length, 0)

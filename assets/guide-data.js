@@ -69,7 +69,11 @@ const GuideData = (() => {
           const sources = sourceNames(method, npcs)
           const exact = item.part.trim() ? offers.filter((offer) => key(offer.name) === key(item.part)
             && (!sources.length || sources.some((npc) => npc.id === offer.npc.id))) : []
-          return { ...item, method, sourceCost, cell, sources, offers: exact }
+          // A line of the price in brackets names the pack to exchange: "(Succubus Dress Box)".
+          const packs = sourceCost.split('\n').flatMap((line) => line.trim().match(/^\((.+)\)$/)?.[1].toLowerCase() ?? [])
+          const packOffers = offers.filter((offer) => packs.includes(offer.name.toLowerCase())
+            && sources.some((npc) => npc.id === offer.npc.id))
+          return { ...item, method, sourceCost, cell, sources, offers: exact, packOffers }
         })
       // Include partial and indirect routes when Collection names an Exchange NPC
       // or an item has a direct offer. Missing evidence stays visible, not invented.

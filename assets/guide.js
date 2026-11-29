@@ -58,7 +58,12 @@ function renderGuide(sets) {
         }
       } else {
         source.append(el('p', { textContent: known(part.method) || 'Source not recorded' }),
-          ...part.sources.map((npc) => el('p', {}, el('a', { href: `exchange?${new URLSearchParams({ npc: npc.id })}`, textContent: `See ${npc.name}` }))))
+          ...part.sources.map((npc) => {
+            // Straight to the named pack, on its tab with its row marked; otherwise to the NPC.
+            const pack = part.packOffers.find((offer) => offer.npc.id === npc.id)
+            const href = pack ? exchangeLink(pack) : `exchange?${new URLSearchParams({ npc: npc.id })}`
+            return el('p', {}, el('a', { href, textContent: `See ${npc.name}` }))
+          }))
         cost.append(el('p', { textContent: known(part.sourceCost) || 'Cost not recorded' }))
         if (span > 1 && (known(part.method) || known(part.sourceCost))) {
           // A pack name in brackets means one exchange gives all of them.
