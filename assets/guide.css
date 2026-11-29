@@ -1,9 +1,6 @@
-.page-guide { user-select: text; }
-.page-guide header.top.wrap { width: min(1440px, 100% - 40px); }
-.page-guide main.wrap, .page-guide footer.wrap { width: min(1480px, calc(100% - 64px)); margin-inline: auto; }
 .page-guide main { min-width: 0; }
 .guide-hero { padding: 56px 0 36px; max-width: 850px; }
-.guide-eyebrow { color: var(--collection); font-size: .72rem; font-weight: 600; letter-spacing: .14em; }
+.guide-eyebrow { color: var(--collection); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .guide-hero h1 { margin: 14px 0 20px; font-size: clamp(2.2rem, 4.5vw, 3.8rem); line-height: 1.12; }
 .guide-hero > p:not(.guide-eyebrow) { color: var(--soft); max-width: 680px; }
 .guide-action, .guide-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 24px; padding: 10px 18px; border-radius: 8px; text-decoration: none; }
@@ -16,7 +13,7 @@
 .guide-steps p, .guide-note, .guide-help p { font-size: .9rem; color: var(--soft); }
 .guide-note { padding: 18px 22px; margin: 20px 0 40px; border-left: 3px solid var(--collection); border-radius: 0 10px 10px 0; background: var(--collection-tint); }
 .guide-note strong { color: var(--ink); }
-#pilihan { scroll-margin-top: 24px; }
+#picks { scroll-margin-top: 24px; }
 .guide-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
 .guide-heading h2, .guide-help h2 { font: 500 clamp(1.6rem, 3vw, 2rem) var(--serif); margin-top: 8px; }
 .guide-heading > a { color: var(--soft); font-size: .85rem; }
@@ -52,7 +49,6 @@
 .guide-help { border-top: 1px solid var(--line); padding: 28px 0; margin-top: 36px; }
 .guide-help p { margin-top: 16px; max-width: 850px; }
 @media (max-width: 1100px) {
-  .page-guide main.wrap, .page-guide footer.wrap { width: calc(100% - 40px); }
   .guide-steps article { padding: 18px; }
   .guide-filters { grid-template-columns: 1fr 1fr; }
   .guide-filters > div:last-child { grid-column: 1 / -1; }
@@ -80,7 +76,6 @@
   .guide-sheet .guide-cell-source::before, .guide-sheet .guide-cell-cost::before { content: attr(data-label); display: block; margin-bottom: 6px; font-size: .7rem; color: var(--collection); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 }
 @media (max-width: 640px) {
-  .page-guide main.wrap, .page-guide footer.wrap { width: calc(100% - 28px); }
   .guide-hero { padding: 30px 0 28px; }
   .guide-hero h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
   .guide-action, .guide-secondary { display: flex; width: 100%; margin: 12px 0 0; }
@@ -97,5 +92,4 @@
   .guide-total-grid { grid-template-columns: 1fr; }
   .guide-sheet tr { grid-template-columns: minmax(0, 1fr); }
   .guide-sheet .guide-cell-source { padding-bottom: 6px; }
-  .page-guide footer { flex-wrap: wrap; gap: 12px; }
 }

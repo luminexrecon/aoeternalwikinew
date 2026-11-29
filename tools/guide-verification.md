@@ -22,8 +22,8 @@ ikut. Sumber dan biaya Collection tetap tampil meski tidak ada nama offer persis
 
 Player mengonfirmasi Wedding Hairstyle/Dress pada Crying Anna, Santa Hat/Outfit
 (Event) pada Little Match Girl, dan The Returned Maid pada Manager Michael.
-Royal Crown/Outfit memakai ikon offer Exchange yang sesuai, bukan ikon Cafe Maid.
-Koreksi berlaku di guide dan Collection list lokal melalui `correctCollection()`.
+Sumber Royal Chess (#275), ikon dan nama Royal Outfit, serta ejaan Santa Outfit
+diperbaiki di database lewat `supabase/royal_chess_fixes.sql`.
 Spring Cherry Blossoms tetap masuk sesuai konfirmasi player, tetapi empat nama
 item kosong di sumber; nama tersebut tidak ditebak dari daftar NPC.
 

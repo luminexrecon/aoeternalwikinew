@@ -10,17 +10,13 @@
 | Data | Supabase |
 | Pembuat | **[CC]AfterMath** |
 
-## Guide player baru (tambahan lokal)
+## Guide player baru
 
-- `/guide`: rangkuman 24 collection pilihan player, bersumber dari Collection list, untuk **Magic Damage (%)** dan **Earned Exp (%)**. Tiga Eternal Costumized Set memakai ID #255 (senjata quest), #262 dan #263 (kostum); bukan semua set bernama sama. Jupiter #4, Red Heart #198, Green Heart #236 ikut ditampilkan meski bukan kecocokan Exchange. Koreksi tampilan lokal berada di `correctCollection()` pada `assets/db.js` (tanpa menulis database).
-- Membaca Collection dan Exchange dari Supabase, tanpa menulis database atau menyimpan progres di browser.
-- Filter target bonus, kelas, serta pencarian set/item/NPC/material. Tautan langsung ke set dan penukaran.
-- Tampilan tabel mengikuti Collection list: nama collection dan efek digabung per set; tiap item memiliki kolom catatan, sumber, dan biaya. Semua detail langsung terlihat. Desktop memakai tabel dengan header tetap saat menggulir. Pada lebar <=1100px, set disusun menjadi panel dengan sumber/biaya dua kolom; <=640px menjadi satu kolom tanpa geser horizontal. Ringkasan total bonus tetap di atas. Layout diuji lewat viewport iframe 360/390/768/1024/1440px.
-- Pencocokan nama memakai koreksi ejaan eksplisit yang ditelusuri pada data penukaran. Enhancement dan varian Event/No Trade tetap berbeda. Set dengan rute langsung maupun box/enhancement/sumber parsial ditampilkan; kekurangan bukti dijelaskan per item tanpa menebak biaya. Tidak ada label status pencocokan.
-- Rute box/enhancement atau identitas yang belum terbukti tetap terlihat dengan batas informasi, bukan instruksi pasti. Total bonus mencakup seluruh set dalam hasil filter, termasuk rute parsial. Batas verifikasi: `tools/guide-verification.md`.
-- Urutan bukan urutan termurah. Efek ditampilkan per set dan kelas; tidak menjanjikan bonus dari satu item.
-- Preview: `python -B tools/serve.py 5199`, lalu buka `http://127.0.0.1:5199/guide`.
-- Test pemetaan: `node --test tools/guide-data.test.cjs`.
+Halaman `/guide` (kontribusi `rosyiid1440`): 24 set koleksi pilihan untuk **Magic Damage** dan **Earned Exp**, dengan sumber, bahan, dan total bonus.
+
+- Data dibaca langsung dari Supabase (Collection list dan NPC Exchange). Perbaiki data di Supabase, bukan di JavaScript.
+- Daftar set ditulis berdasarkan ID di `assets/guide.js`; ejaan nama yang berbeda antara kedua tabel dicocokkan di `assets/guide-data.js`.
+- Tes: `node --test tools/guide-data.test.cjs tools/guide-data-extra.test.cjs tools/guide-totals.test.cjs`. Batas pemeriksaan data: `tools/guide-verification.md`.
 
 ## 1. Ringkasan
 
