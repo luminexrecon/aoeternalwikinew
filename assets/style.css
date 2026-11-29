@@ -86,7 +86,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .visits { display: none; }
 }
 /* Daily events under the menu. The height is held before the script fills it. */
-.events { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: stretch; gap: 8px; min-height: 76px; margin-block: 12px 0; }
+.events { display: grid; grid-template-columns: repeat(var(--tiles, 7), minmax(0, 1fr)); align-items: stretch; gap: 8px; min-height: 76px; margin-block: 12px 0; }
 .events li { padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; line-height: 1.35; font-variant-numeric: tabular-nums; }
 .events .event-name { display: block; overflow: hidden; color: var(--soft); font-size: .75rem; white-space: nowrap; text-overflow: ellipsis; }
 .events strong { display: block; font-size: 1.0625rem; font-weight: 600; }
