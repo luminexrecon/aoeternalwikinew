@@ -85,6 +85,20 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .top:has(.visits) .saweria { margin-right: auto; }
   .visits { display: none; }
 }
+/* Daily events under the menu. The height is held before the script fills it. */
+.events { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: stretch; gap: 8px; min-height: 76px; margin-block: 12px 0; }
+.events li { padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.events .event-name { display: block; overflow: hidden; color: var(--soft); font-size: .75rem; white-space: nowrap; text-overflow: ellipsis; }
+.events strong { display: block; font-size: 1.0625rem; font-weight: 600; }
+.events small { display: flex; flex-wrap: wrap; column-gap: 8px; color: var(--soft); font-size: .6875rem; }
+.events .next { border-color: var(--collection); }
+.events .next strong { color: var(--collection); }
+.events .live { background: var(--mobs-tint); border-color: var(--mobs); }
+.events .live strong { color: var(--mobs); }
+@media (max-width: 999px) {
+  .events li { padding-inline: 7px; }
+  .events .event-name { font-size: .6875rem; }
+}
 .top nav { display: flex; gap: 2px; }
 .top nav a { padding: 6px 9px; font-size: .9375rem; border-radius: 6px; text-decoration: none; color: var(--soft); }
 .top nav a:hover { background: var(--surface); color: var(--ink); }
@@ -431,7 +445,7 @@ body[data-view='list'] .wrap { width: min(1440px, 100% - 40px); }
 
 /* banned list */
 .page-banned h1 { margin: 0; }
-.banned-table { --ban-row: clamp(26px, calc((100vh - 300px) / 25), 34px); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.banned-table { --ban-row: clamp(26px, calc((100vh - 390px) / 25), 34px); overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .banned-row { display: grid; grid-template-columns: minmax(0, 22fr) minmax(0, 18fr) minmax(0, 18fr) minmax(0, 28fr) 140px; align-items: center; }
 .banned-row > span { overflow: hidden; padding-inline: 20px; white-space: nowrap; text-overflow: ellipsis; }
 .banned-head { height: 40px; border-bottom: 1px solid var(--line-strong); color: var(--soft); font-size: .875rem; font-weight: 500; }
@@ -570,6 +584,7 @@ footer strong { color: var(--ink); font-weight: 500; }
 @media (max-width: 920px) {
   .top { flex-wrap: wrap; row-gap: 8px; }
   .top nav { flex-wrap: wrap; width: 100%; margin-left: -9px; }
+  .events { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
 
 @media (max-width: 820px) {
