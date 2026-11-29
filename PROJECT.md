@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 28 November 2026. Web sudah live; NPC Exchange sudah live; perbaikan performa selesai; forum Discussion sedang direncanakan.
+> Diperbarui 29 November 2026. Web sudah live, termasuk guide pemain baru, jadwal event, dan badge pengunjung; forum Discussion masih direncanakan.
 
 | | |
 |---|---|
@@ -8,16 +8,17 @@
 | Repository | https://github.com/luminexrecon/aoeternalwikinew (publik, cabang `main`) |
 | Data | Supabase |
 | Pembuat | **[CC]AfterMath** |
+| Kontributor | **[CC]OneJugo** (New Player Guide; GitHub `rosyiid1440`, pull request #1) |
 
 ## 1. Ringkasan
 
 Wiki komunitas untuk server **Atlantica Eternal INA**, dibangun ulang dari wiki lama dengan tampilan yang lebih sederhana dan nyaman di mata. Web berupa halaman statis yang membaca data langsung dari Supabase.
 
-Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info**, dan **NPC Exchange**.
+Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info**, **NPC Exchange**, **Guide** pemain baru, dan jadwal event harian.
 
 **Sasaran pengguna:** pemain game ini. Karena gamenya di PC, wiki dirancang untuk dibuka di PC; tampilan HP bukan prioritas.
 
-**Tidak dibawa dari wiki dan landing page lama:** ledger Class, Mercenary, Craft Calculator, Event, dan lainnya; price list GCash dan tombol Contact GM; panduan Giveaway Overlay.
+**Tidak dibawa dari wiki dan landing page lama:** ledger Class, Mercenary, Craft Calculator, daftar Event (hanya jadwal hariannya yang dibawa), dan lainnya; price list GCash dan tombol Contact GM; panduan Giveaway Overlay.
 
 ## 2. Status
 
@@ -29,6 +30,10 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Mobs info | Selesai, live |
 | NPC Exchange | Selesai, live |
 | Banned List | Selesai, live dengan data asli |
+| Guide pemain baru | Selesai, live |
+| Jadwal event harian | Selesai, live, dibaca dari Supabase |
+| Badge pengunjung | Selesai, live (GoatCounter) |
+| Source koleksi per paket | 24 set guide selesai; set lain belum diperiksa |
 | Discussion (forum) | Rencana; contoh tampilan hanya di komputer lokal (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
 | Performa antar halaman | Selesai, live (lihat bagian 3) |
@@ -48,11 +53,31 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
 | `/exchange` | Daftar tukar item per NPC dan tab: item, bahan, jumlah, batas tukar. Pencarian dua arah: didapat dari NPC mana, dan bisa ditukar jadi apa. Klik nama bahan untuk mencarinya |
 | `/banned` | Tabel pemain yang pernah di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual. Hanya baris di sekitar layar yang dibuat, jadi pencarian bawaan browser (Ctrl+F) tidak menjangkau semua nick |
+| `/guide` | New Player Guide: 24 set koleksi pilihan untuk Magic Damage dan Earned Exp, dengan source, harga, total bonus, filter bonus dan kelas, serta pencarian |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
 Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halaman legal tetap menjawab juga di alamat `.html` karena alamat itu terdaftar di Google.
 
 Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
+
+### Bagian yang tampil di semua halaman
+
+| Bagian | Keterangan |
+|---|---|
+| Menu | Quest, Collection, Mobs, NPC Exchange, Guide, Banned List. Satu baris pada lebar di atas 920 px |
+| Tombol Saweria | Berkelap-kelip (cahaya emas dan dua bintang); diam kalau animasi dimatikan di perangkat |
+| Badge pengunjung | "Pengunjung" dan angkanya, di sebelah Saweria; disembunyikan pada lebar 921-1095 px karena tidak muat |
+| Jadwal event | Di bawah menu: hitung mundur, tanda "Now" untuk yang sedang berlangsung, bingkai emas untuk yang paling dekat. Jam WIB; pengunjung di zona lain juga melihat jam setempat |
+| Footer | Pembuat dan kontributor |
+
+Halaman legal hanya memakai menu dan tombol Saweria: tanpa badge, jadwal, dan penghitung pengunjung.
+
+### Badge pengunjung
+
+- Dihitung [GoatCounter](https://www.goatcounter.com/) (kode `luminexrecon`); dashboard: `luminexrecon.goatcounter.com`. Opsi **Allow adding visitor counts on your website** harus tetap aktif.
+- Yang dihitung adalah kunjungan, bukan jumlah orang. Angkanya bisa tertunda sampai 4 jam.
+- Pemblokir iklan bisa menyembunyikan badge dan membuat kunjungan tidak terhitung. Pratinjau lokal tidak dihitung.
+- Cloudflare Web Analytics juga aktif otomatis; angkanya hanya terlihat di dashboard Cloudflare.
 
 ### Performa
 
@@ -74,10 +99,11 @@ Menyimpan salinan data di browser (tampil dulu, diperbarui belakangan) **ditolak
 | Quest yang tampil (rantai quest) | 285: Main 141, General 36, Recruit 28, Repeat 75, Legion 5 |
 | Langkah quest | 2.324 (satu tanpa judul, jadi halaman utama menulis 2.323) |
 | Set koleksi | 281 (1.423 item) |
-| Item koleksi bergambar | 1.408 dari 1.423 (11 nama item belum bergambar, 4 baris tanpa nama) |
+| Item koleksi bergambar | 1.412 dari 1.423 |
 | Mob | 654, dengan 5.866 drop |
 | NPC Exchange | 39 NPC, 1.501 penukaran |
-| Streamer | 10 |
+| Streamer | 11 |
+| Jadwal event | 7 |
 | Nick di Banned List | 1.891: 1.884 Permanent, 7 Released |
 
 ## 4. Aturan tampilan
@@ -85,7 +111,8 @@ Menyimpan salinan data di browser (tampil dulu, diperbarui belakangan) **ditolak
 - Hanya tema gelap. Warna dari `color palette.png`: latar `#241f1c`, permukaan (kartu, tabel) `#2f2a27`.
 - Warna aksen per bagian: Quest biru, Collection emas, Mobs hijau.
 - Font: Newsreader untuk judul, Geist untuk teks (diambil dari Google Fonts).
-- Teks antarmuka berbahasa Inggris. Peringatan RMT/BOT dua bahasa: berjalan di halaman utama, di footer pada halaman lain.
+- Teks antarmuka berbahasa Inggris (kecuali label badge "Pengunjung"). Peringatan RMT/BOT dua bahasa: berjalan di halaman utama, di footer pada halaman lain.
+- Teks halaman tidak bisa diblok; kolom isian tetap bisa.
 - Filter berbentuk dropdown pilihan ganda dengan tombol **Clear**. Pilihan dalam satu dropdown berarti salah satu; antar dropdown harus terpenuhi semua.
 
 ## 5. Mengedit data
@@ -100,6 +127,7 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 | NPC Exchange | `exchange_npcs`, `exchange_items` |
 | Panel streamer | `streamers` |
 | Banned List | `banned_users` |
+| Jadwal event | `daily_events` |
 
 **Aturan umum**
 
@@ -118,10 +146,30 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 - Total Collection effect dihitung otomatis dari `collection_set_effects` (view `collection_effect_totals`). Kolom `total_*` di `collection_effects` tidak dipakai.
 - Menambah koleksi: isi `collection_sets`, lalu `collection_items`, lalu `collection_set_effects`. Set tanpa item tidak tampil di daftar.
 - `class` hanya `All Classes`, `Melee`, `Range`, atau `Mage`. `effect` harus sama persis dengan nama di `collection_effects`. `value` berupa angka.
-- Sel gabungan: kosongkan sel untuk melanjutkan isi di atasnya.
+- Sel gabungan: kosongkan sel untuk melanjutkan isi di atasnya. Sumber yang belum diketahui ditulis `?`, jangan dikosongkan, supaya tidak ikut sel di atasnya.
 - Label "Event" atau "Aspi event" diisi di kolom `tag`.
 - Filter NPC dihitung dari kolom `method`; kolom `npcs` di `collection_sets` tidak dipakai. Daftar pilihannya hanya NPC di Gate Rome, diatur di `NPCS` pada `assets/db.js`; yang belum punya koleksi tetap ditampilkan.
 - Kotak detail source mencocokkan nama NPC di `method` (harus sama dengan nama di `exchange_npcs`, ejaan lain didaftarkan di `NPC_SPELLINGS`), lalu nama item; kalau namanya beda, harga yang sama (`Nama Bahan x2500` di `cost` atau `gc_cost`).
+
+**Source per paket** (disepakati 29 November 2026, sudah diterapkan pada 24 set guide)
+
+| Keadaan | Cara menulis |
+|---|---|
+| Satu penukaran memberi beberapa item | Satu sel gabungan berisi tepat item tersebut; nama paket dalam kurung di baris kedua `cost`, misalnya `Rose x6000` lalu `(Succubus Dress Box)` |
+| Item dijual satuan | Sel sendiri |
+| Dijual satuan dan juga paket | Harga satuan, ditambah keterangan paketnya |
+| Box acak atau box pilihan | Diberi keterangan sendiri; jangan ditulis seolah mendapat semua isi |
+
+Nama dalam kurung harus sama dengan `item` di `exchange_items`, supaya tautan di guide membuka barisnya.
+
+**Guide pemain baru**
+- Data dibaca dari tabel Collection dan NPC Exchange, jadi koreksi dilakukan di Supabase, bukan di JavaScript.
+- Daftar 24 set ditulis menurut ID di `assets/guide.js`; ejaan nama yang berbeda antara kedua tabel dicocokkan di `assets/guide-data.js`.
+- Item dalam satu sel gabungan tanpa penukaran senama menampilkan source satu kali. Kalau harganya menyebut paket, tautan "See ..." membuka tab dan menandai baris paket tersebut.
+
+**Jadwal event**
+- Satu baris di `daily_events` satu event: `name`, `start_times_wib` (jam WIB 24 jam dipisah koma, misalnya `07:00, 10:00`), `duration_minutes` (kosong kalau tidak diketahui; event hanya dihitung mundur), `position`.
+- Jam yang salah format ditolak saat disimpan. Sampai 7 event tampil satu baris.
 
 **NPC Exchange**
 - NPC di `exchange_npcs`: `name`, `is_event` (label Event), `hidden` (centang untuk menyembunyikan). Kolom `id` dipakai di alamat halaman. NPC tanpa baris tidak tampil.
@@ -149,7 +197,8 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 ## 6. Struktur folder
 
 ```
-index.html, quest.html, collection.html, collection-list.html, mobs.html, exchange.html, banned.html
+index.html, quest.html, collection.html, collection-list.html, mobs.html, exchange.html, banned.html, guide.html
+README.md              salinan catatan ini yang disunting di GitHub; tidak diperbarui otomatis
 discussion.html        contoh tampilan forum (belum dipublikasikan)
 assets/
   style.css            gaya semua halaman
@@ -158,6 +207,9 @@ assets/
   common.js            fungsi bersama (pencarian, dropdown filter, status memuat)
   home.js, quest.js, collection.js, mobs.js, exchange.js, banned.js, streamers.js
   source-card.js       kotak detail source di Collection list
+  guide.js, guide-data.js, guide.css   halaman guide
+  events.js            jadwal event di bawah menu
+  visitors.js          badge pengunjung
   discussion.js, discussion.css, discussion-sample.js   contoh tampilan forum
   hero/                gambar karakter lama halaman utama (tidak dipakai lagi)
   logo/                lapisan logo bergerak di halaman utama
@@ -177,6 +229,9 @@ supabase/
   banned.sql           tabel Banned List beserta 100 nick contoh
   banned_columns.sql   kolom guild, nation, case, status (dijalankan setelah banned.sql)
   banned_list.sql      data asli Banned List (sudah dijalankan); hanya di komputer lokal
+  daily_events.sql     tabel jadwal event beserta isinya (sudah dijalankan)
+  royal_chess_fixes.sql, spring_cherry_blossoms.sql,
+  guide_packs.sql, succubus_spy_sources.sql   perbaikan data koleksi (sudah dijalankan)
 tools/
   serve.py             server pratinjau lokal (hanya menyajikan file web)
   write_config.py      membuat assets/config.js dari .env
@@ -189,6 +244,8 @@ tools/
   logo_text.py         membuat teks melingkar logo dari mylogo/Asset 5.png (hanya lokal)
   banned_build.py      menyusun banned_list.sql dari file pengumuman ban (hanya lokal)
   client_items.py      membaca nama item dari client terkini dan dump lama
+  guide-*.test.cjs     tes guide
+  guide-verification.md   catatan pemeriksaan data guide dari kontributor
   import_supabase.py   impor data awal dari wiki lama
   quests.py, collection_sets.py, mobs.py, item_icons.py   pengolahan data
 .env                   kunci Supabase; tidak ikut ke repository
@@ -203,11 +260,12 @@ NPC EXCHNAGE LIST/     screenshot NPC Exchange (memuat chat dan nick pemain); ti
 
 ## 7. Cara kerja sehari-hari
 
-Kebutuhan di PC: Python 3. `extract_icons.py` juga membutuhkan Pillow.
+Kebutuhan di PC: Python 3. `extract_icons.py` juga membutuhkan Pillow; tes guide membutuhkan Node.js.
 
 | Perintah | Kegunaan |
 |---|---|
 | `python tools/serve.py` | Pratinjau di http://127.0.0.1:5199/ |
+| `node --test tools/guide-data.test.cjs tools/guide-data-extra.test.cjs tools/guide-totals.test.cjs` | Setelah mengubah kode guide |
 | `python tools/write_config.py` | Setelah URL atau kunci publik di `.env` berubah |
 | `python tools/sync_icons.py` | Setelah menambah gambar atau item (`--check` untuk melihat saja) |
 | `python tools/extract_icons.py` | Mengambil ulang ikon dari client, lalu jalankan `sync_icons.py` |
@@ -245,12 +303,18 @@ bash /root/aoeternalwikinew/deploy/vps-deploy.sh
 
 Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 
+### Perubahan dari GitHub
+
+- Ambil dulu perubahan di GitHub sebelum push; `README.md` pernah diedit langsung di sana.
+- Pull request dari orang lain dibaca dulu seluruhnya sebelum digabung, terutama perubahan di `deploy/` karena skripnya berjalan sebagai root.
+
 ## 8. Keamanan
 
 - Secret key Supabase hanya ada di `.env` lokal. Tidak boleh masuk ke file web, repository, hasil deploy, atau chat.
 - `assets/config.js` hanya berisi URL dan kunci publik; yang boleh dilakukan pengunjung ditentukan aturan akses di database.
 - `python tools/import_supabase.py --replace` **menghapus semua baris** lalu mengimpor ulang dari wiki lama, sehingga editan di dashboard hilang. Jangan dipakai lagi tanpa alasan.
 - Detail akses server tidak dicatat di repository ini.
+- Skrip pihak luar yang berjalan di web: GoatCounter (`gc.zgo.at`, halaman wiki) dan analytics Cloudflare yang disisipkan otomatis.
 
 ## 9. Masalah yang diketahui
 
@@ -264,9 +328,14 @@ Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 | Sel gabungan koleksi | Perlu dibandingkan dengan spreadsheet asli pada set yang isinya tidak merata, misalnya Baphomet Set Collection |
 | Gambar item belum lengkap | Lihat `missing-icons.csv` |
 | Nama dan jumlah NPC Exchange yang belum lengkap | Satu nama terpotong di Pointry (`Exp Concentration License (No Trade...)`) dan 4 baris tanpa jumlah (3 di Nikola, 1 di Halloween Ghost); lengkapi di `exchange_items` |
-| Source koleksi kosong | 59 set belum punya source sama sekali, misalnya set 246, 247, 271, 272, dan 275; set 45 sebagian masih `?`. Isi di `collection_items` |
+| Source koleksi kosong | 58 set belum punya source sama sekali, misalnya set 198 (Red Heart), 236 (Green Heart), 246, 247, dan 271; set 45 sebagian masih `?`. Isi di `collection_items` |
+| Paket di set lain | Aturan source per paket belum diterapkan di luar 24 set guide |
+| Nama berbeda dengan NPC Exchange | Set 143 (Calypso) dan 151 (Halloween Ghost) memakai nama item yang tidak ada di penukaran NPC-nya; set 263 menulis `Repairing Toy` sedangkan Paddle Doll meminta `Regular Toy Repair Hammer`; perlu dicek di game |
+| Salah ketik nama item koleksi | Misalnya `Cimson Kronos Warhorse`, `Frankestein Mask`, `Shining Wayangg Decoration`, `Halloween Sharp Sryinge Mount` |
 | Harga Blessed Paladin berbeda | Collection set 140 menulis `Rice Box Coupon x5000`, NPC Exchange (Calypso) 2.500; perlu dicek di game |
-| Nama koleksi rusak | Set 159 bernama `7256-TextMgr:None`; set 265 punya 4 baris tanpa nama |
+| Nama koleksi rusak | Set 159 bernama `7256-TextMgr:None` |
+| Durasi event belum diketahui | Infinity Challenge, Fishing, dan Daruma! hanya dihitung mundur; isi `duration_minutes` kalau sudah tahu |
+| Banned List di layar pendek | Dengan jadwal event di atasnya, layar setinggi 900 px atau kurang perlu menggulir untuk melihat bagian bawah daftar |
 | Tombol Buy GCash | Tautan `wa.me/richlucky` dibawa dari landing page lama; perlu dicoba |
 | Kuota unduhan data | Per kunjungan sekitar 3-100 KB per bagian; halaman utama sekitar 7 KB, ditambah sekitar 250 KB kalau pencariannya dipakai. Pantau kuota di dashboard Supabase |
 
@@ -360,7 +429,9 @@ Ditunda: upload gambar, format teks, pesan pribadi, like, notifikasi, dan tombol
 
 1. Nilai contoh tampilan forum dan jawab pertanyaan di bagian 10.
 2. Atur Browser Cache TTL di Cloudflare.
-3. Perbaiki data yang janggal langsung di Supabase (daftarnya di bagian 9).
-4. Lengkapi gambar item yang masih kosong.
-5. Putuskan apakah price list GCash perlu dibawa ke web baru.
-6. Pertimbangkan cadangan data Supabase secara berkala.
+3. Terapkan aturan source per paket pada set di luar guide.
+4. Cek di game hal yang belum pasti: set 140, 143, 151, material set 263, dan durasi tiga event.
+5. Perbaiki data yang janggal langsung di Supabase (daftarnya di bagian 9).
+6. Lengkapi gambar item yang masih kosong.
+7. Putuskan apakah price list GCash perlu dibawa ke web baru.
+8. Pertimbangkan cadangan data Supabase secara berkala.
