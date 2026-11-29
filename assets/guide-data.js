@@ -55,6 +55,7 @@ const GuideData = (() => {
       if (!effects.length) return []
       let method = ''
       let sourceCost = ''
+      let cell = 0
       const parts = [...set.collection_items].sort((a, b) => a.position - b.position || a.id - b.id)
         .map((item) => {
           // Blank source cells continue the previous merged source, as on Collection list.
@@ -63,10 +64,12 @@ const GuideData = (() => {
             method = item.method.trim()
           }
           if ((item.cost || '').trim()) sourceCost = item.cost.trim()
+          // A row with its own source or price starts a new cell, as on Collection list.
+          if (item.method.trim() || (item.cost || '').trim()) cell++
           const sources = sourceNames(method, npcs)
           const exact = item.part.trim() ? offers.filter((offer) => key(offer.name) === key(item.part)
             && (!sources.length || sources.some((npc) => npc.id === offer.npc.id))) : []
-          return { ...item, method, sourceCost, sources, offers: exact }
+          return { ...item, method, sourceCost, cell, sources, offers: exact }
         })
       // Include partial and indirect routes when Collection names an Exchange NPC
       // or an item has a direct offer. Missing evidence stays visible, not invented.

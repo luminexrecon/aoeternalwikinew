@@ -17,6 +17,12 @@ test('merged NPC source carried forward; exact item cost retained', () => {
   assert.equal(complete[0].parts[0].offers[0].amount, 50)
   assert.equal(complete[0].parts[1].sources[0].name, 'Calypso')
 })
+test('rows of one merged cell are numbered together; a new price starts a new cell', () => {
+  const [row] = build([set([{ part: 'A', method: 'Calypso', cost: 'Coin x1' }, { part: 'B' }, { part: 'C', method: '?', cost: '?' },
+    { part: 'D' }, { part: 'E', cost: 'Coin x2' }])], [npc])
+  assert.deepEqual(row.parts.map((p) => p.cell), [1, 1, 2, 2, 3])
+  assert.equal(row.parts[3].method, '?')
+})
 test('unmatched item remains uncertain; unrelated effects excluded', () => {
   assert.equal(build([set([{ part: 'Unknown', method: 'Calypso' }])], [npc])[0].matched, 0)
   assert.equal(build([set([{ part: 'Hat' }], [{ effect: 'Attack (%)' }])], [npc]).length, 0)

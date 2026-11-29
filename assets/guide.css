@@ -43,6 +43,7 @@
 .guide-sheet th, .guide-sheet td { padding: 12px; }
 .guide-table-part { display: flex; align-items: center; gap: 10px; }
 .guide-table-part img, .guide-table-part .guide-no-icon { flex: none; object-fit: contain; }
+.guide-sheet .guide-covered { display: none; }
 .guide-no-icon { display: grid; place-items: center; width: 40px; height: 40px; background: var(--surface); color: var(--soft); }
 .guide-sheet td p + p { margin-top: 12px; }
 .guide-sheet .guide-cell-source, .guide-sheet .guide-cell-cost { text-align: left; }
@@ -72,6 +73,7 @@
   .guide-sheet .part { border-top: 1px solid var(--line-strong); padding-top: 18px; font-weight: 500; }
   .guide-sheet .note-cell { padding-top: 0; padding-bottom: 4px; font-size: .8rem; }
   .guide-sheet .guide-cell-empty { display: none; }
+  .guide-sheet .guide-covered { display: block; }
   .guide-sheet .guide-cell-source, .guide-sheet .guide-cell-cost { padding-bottom: 18px; }
   .guide-sheet .guide-cell-source::before, .guide-sheet .guide-cell-cost::before { content: attr(data-label); display: block; margin-bottom: 6px; font-size: .7rem; color: var(--collection); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 }

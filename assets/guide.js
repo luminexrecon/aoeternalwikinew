@@ -33,14 +33,22 @@ function renderGuide(sets) {
   // The Collection list writes a price as "Material x250"; a note is only needed when it differs.
   const plain = (text) => text.toLowerCase().replace(/\[event\]|\(event\)/g, '').replace(/[^a-z0-9]/g, '')
   // A cell may hold several prices, one per line, when the item has several NPCs.
-  const samePrice = (part) => part.sourceCost.split('\n').every((price) =>
+  // A line in brackets names the pack and is not a price.
+  const samePrice = (part) => part.sourceCost.split('\n').filter((line) => !line.startsWith('(')).every((price) =>
     part.offers.some((o) => plain(price) === plain(`${o.material} x${o.amount}`)))
   const applies = (bonus) => cls.value === 'All Classes' || bonus.class === 'All Classes' || bonus.class === cls.value
+  // "?" is how the Collection list writes something nobody has recorded yet.
+  const known = (text) => (text && text !== '?' ? text : '')
+  // Items of one merged cell without an offer of their own: their source is shown once.
+  const shares = (a, b) => Boolean(b) && a.cell === b.cell && !a.offers.length && !b.offers.length
   function setRows(set) {
     const bonuses = set.effects.filter((b) => applies(b) && (!effect.value || b.effect === effect.value))
-    const rows = set.parts.map((part) => {
-      const source = el('td', { className: 'guide-cell-source' })
-      const cost = el('td', { className: 'guide-cell-cost' })
+    const rows = set.parts.map((part, i) => {
+      const covered = shares(part, set.parts[i - 1])
+      let span = 1
+      while (!covered && shares(part, set.parts[i + span])) span++
+      const source = el('td', { className: 'guide-cell-source', rowSpan: span })
+      const cost = el('td', { className: 'guide-cell-cost', rowSpan: span })
       if (part.offers.length) {
         for (const offer of part.offers) {
           source.append(el('p', {}, el('a', { href: exchangeLink(offer), textContent: offer.npc.name }),
@@ -49,20 +57,27 @@ function renderGuide(sets) {
             el('small', { textContent: exchangeLimits(offer) || 'No limit recorded' })))
         }
       } else {
-        source.append(el('p', { textContent: part.method || 'Source not recorded' }),
+        source.append(el('p', { textContent: known(part.method) || 'Source not recorded' }),
           ...part.sources.map((npc) => el('p', {}, el('a', { href: `exchange?${new URLSearchParams({ npc: npc.id })}`, textContent: `See ${npc.name}` }))))
-        cost.append(el('p', { textContent: part.sourceCost || 'Cost not recorded' }))
-        if (part.sourceCost) cost.append(el('small', { textContent: 'From the Collection list; it may cover more than one item.' }))
+        cost.append(el('p', { textContent: known(part.sourceCost) || 'Cost not recorded' }))
+        if (span > 1 && (known(part.method) || known(part.sourceCost))) {
+          // A pack name in brackets means one exchange gives all of them.
+          const pack = /\(.+\)\s*$/.test(part.sourceCost)
+          cost.append(el('small', { textContent: pack ? `One exchange for these ${span} items` : `Listed once for these ${span} items` }))
+        } else if (known(part.sourceCost)) cost.append(el('small', { textContent: 'From the Collection list' }))
       }
       const notes = el('td', { className: 'note-cell' },
         ...[...new Set(part.offers.map((o) => o.name))].filter((name) => name.toLowerCase() !== (part.part || '').toLowerCase().replace(/^\[?all grade\]?\s*/, '').trim())
           .map((name) => el('p', { textContent: `NPC name: ${name}` })),
-        ...(part.offers.length && part.sourceCost && !samePrice(part) ? [el('p', { textContent: `Collection list price: ${part.sourceCost}` })] : []),
+        ...(part.offers.length && known(part.sourceCost) && !samePrice(part) ? [el('p', { textContent: `Collection list price: ${part.sourceCost}` })] : []),
         ...(part.note ? [el('p', { textContent: part.note })] : []),
         ...(!part.part ? [el('p', { textContent: 'The Collection list has no name for this item.' })] : []))
       const image = part.icon ? el('img', { loading: 'lazy', src: part.icon, alt: '', width: 40, height: 40 }) : el('span', { className: 'guide-no-icon', textContent: '?' })
-      return el('tr', {}, el('td', { className: 'part' }, el('div', { className: 'guide-table-part' }, image,
-        el('span', { textContent: part.part || 'Name not recorded' }))), notes, source, cost)
+      // On a narrow window each item is its own block, so a covered one says where to look.
+      const name = el('span', {}, part.part || 'Name not recorded',
+        ...(covered ? [el('small', { className: 'guide-covered', textContent: 'Same source as the item above' })] : []))
+      return el('tr', {}, el('td', { className: 'part' }, el('div', { className: 'guide-table-part' }, image, name)),
+        notes, ...(covered ? [] : [source, cost]))
     })
     if (rows.length) {
       rows[0].prepend(
@@ -100,7 +115,7 @@ function renderGuide(sets) {
   function update() {
     const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean)
     const shown = sets.filter((set) => set.effects.some((b) => applies(b) && (!effect.value || b.effect === effect.value))
-      && words.every((word) => `${set.name} ${set.npcNames.join(' ')} ${set.parts.map((p) => `${p.part} ${p.method} ${p.offers.map((o) => o.material).join(' ')}`).join(' ')}`.toLowerCase().includes(word)))
+      && words.every((word) => `${set.name} ${set.npcNames.join(' ')} ${set.parts.map((p) => `${p.part} ${p.method} ${p.sourceCost} ${p.offers.map((o) => o.material).join(' ')}`).join(' ')}`.toLowerCase().includes(word)))
       .sort((a, b) => Number(b.matched === b.parts.length) - Number(a.matched === a.parts.length) || b.matched / b.parts.length - a.matched / a.parts.length || a.id - b.id)
     count.textContent = `${shown.length} ${shown.length === 1 ? 'collection' : 'collections'}`
     summary.replaceChildren(
