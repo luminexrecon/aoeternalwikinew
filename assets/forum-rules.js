@@ -24,6 +24,7 @@ const RULE_PAGE = [
     'Password disimpan dalam bentuk teracak (hash). Tidak ada yang bisa membacanya, termasuk admin.',
     'Member lain dan moderator tidak pernah melihat email Anda. Admin dapat melihatnya di database.',
     'Layanan yang dipakai: Supabase (akun, database, dan gambar), Resend (pengirim email), Cloudflare (jaringan dan pemeriksaan bahwa Anda manusia), dan GoatCounter (penghitung pengunjung, tanpa cookie). Layanan tersebut dapat mencatat alamat IP dan jenis browser Anda.',
+    'Kalau Anda masuk dengan Discord, Supabase menerima nama, foto profil, dan alamat email akun Discord Anda.',
     'Setelah masuk, sesi login disimpan di browser Anda sampai Anda menekan Sign out.',
     'Gambar digambar ulang sebelum disimpan, sehingga data tersembunyi seperti lokasi foto ikut hilang. Siapa pun yang tahu alamat gambarnya dapat membukanya, juga setelah tulisannya disembunyikan atau dihapus, sampai admin menghapus filenya.',
     'Gambar pratinjau video diambil dari YouTube. Pemutar YouTube atau TikTok baru dimuat setelah Anda menekan play.',

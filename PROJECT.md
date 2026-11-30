@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 30 November 2026. Web sudah live. Forum Discussion siap ditayangkan; pendaftaran masih ditutup.
+> Diperbarui 30 November 2026. Web sudah live, termasuk forum Discussion. Pendaftaran akun sudah dibuka; login Discord sudah ditulis dan menunggu aplikasi Discord.
 
 | | |
 |---|---|
@@ -34,7 +34,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Jadwal event harian | Selesai, live, dibaca dari Supabase |
 | Badge pengunjung | Selesai, live (GoatCounter) |
 | Source koleksi per paket | 24 set guide selesai; set lain belum diperiksa |
-| Discussion (forum) | Siap ditayangkan; semua orang bisa membaca, pendaftaran masih ditutup (lihat bagian 10) |
+| Discussion (forum) | Live; semua orang bisa membaca, pendaftaran terbuka (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
 | Performa antar halaman | Selesai, live (lihat bagian 3) |
 | Database Supabase | Terpasang, dipakai semua halaman |
@@ -413,28 +413,28 @@ Moderator bekerja lewat web, tanpa akses ke Supabase, dan tidak bisa memblokir a
 
 | Hal | Keadaan |
 |---|---|
-| Pendaftaran umum | Ditutup sampai pengujian selesai |
+| Pendaftaran umum | Dibuka 30 November 2026 |
 | Confirm email, CAPTCHA Turnstile | Aktif; Site Key publik ada di `forum-api.js`, Secret Key hanya di Supabase |
 | Email (SMTP) | Resend, pengirim `noreply@aoeternalwiki.my.id`; paket gratis 3.000 email per bulan, 100 per hari |
-| Alamat tautan email | Site URL web live; `127.0.0.1` hanya untuk pengujian |
+| Alamat tautan email | Web live saja; `127.0.0.1` sudah dihapus dari Turnstile, jadi masuk dari komputer lokal tidak bisa |
 | Akun admin | [CC]AfterMath, sudah dibuat |
-| Login Discord | Belum dibuat |
+| Login Discord | Tombol muncul di halaman akun kalau provider Discord diaktifkan. Alur memakai PKCE; tidak melewati CAPTCHA Turnstile. Redirect di aplikasi Discord: `https://fuupzoqgkspnxofnspce.supabase.co/auth/v1/callback`; Client Secret hanya di Supabase |
 
-Sebelum pendaftaran dibuka: hapus `127.0.0.1` dari Turnstile, Redirect URLs, dan daftar asal di fungsi `forum-upload`. Skrip GoatCounter disimpan sendiri di `assets/count.js`, karena skrip pihak ketiga di halaman wiki dapat membaca sesi login yang tersimpan di browser; perbarui salinannya hanya setelah dibaca.
+Skrip GoatCounter disimpan sendiri di `assets/count.js`, karena skrip pihak ketiga di halaman wiki dapat membaca sesi login yang tersimpan di browser; perbarui salinannya hanya setelah dibaca. Alamat `127.0.0.1` masih ada di daftar asal fungsi `forum-upload`; upload tetap mewajibkan login.
 
 ### Urutan pengerjaan
 
 1. ~~Contoh tampilan.~~
 2. ~~Database dan aturan aksesnya.~~
-3. Login: email selesai; Discord belum.
+3. Login: email selesai; Discord sudah ditulis, menunggu aplikasi Discord dan penayangan.
 4. ~~Halaman forum, dashboard, dan upload gambar.~~
 5. ~~Halaman aturan dan privasi.~~ Naskah disetujui; cara meminta penghapusan akun belum menyebut kontak.
 6. ~~Menu Discussion di semua halaman, pengalihan alamat `.html`, pengecekan di skrip deploy.~~
-7. Push, deploy, uji di web live, lalu pendaftaran dibuka.
+7. ~~Push, deploy, uji di web live, pendaftaran dibuka.~~ Daftar akun baru sampai posting belum dikonfirmasi.
 
 ## 11. Langkah berikutnya
 
-1. Forum: deploy, uji di web live, lalu buka pendaftaran; login Discord menyusul (bagian 10).
+1. Forum: selesaikan uji akun kedua, tayangkan login Discord (bagian 10).
 2. Atur Browser Cache TTL di Cloudflare.
 3. Terapkan aturan source per paket pada set di luar guide.
 4. Cek di game hal yang belum pasti: set 140, 143, 151, material set 263, dan durasi tiga event.

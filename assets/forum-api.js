@@ -2,6 +2,7 @@
 // Both keys are public. What an account may do is decided by the database.
 const TURNSTILE_SITE_KEY = '0x4AAAAAAGZpfW2Tu1H7khUs'
 const SESSION_KEY = 'wiki-session'
+const STARTED_KEY = 'wiki-sign-in'
 
 // Messages for the answers of Supabase Auth; anything else is shown as it comes.
 const AUTH_MESSAGES = {
@@ -14,6 +15,10 @@ const AUTH_MESSAGES = {
   user_banned: 'This account is blocked.',
   over_email_send_rate_limit: 'Too many emails were sent. Try again later.',
   over_request_rate_limit: 'Too many tries. Wait a few minutes.',
+  otp_expired: 'That link has expired or was already used. Ask for a new one.',
+  provider_email_needs_verification: 'Verify the email of your Discord account first.',
+  access_denied: 'Discord sign in was cancelled.',
+  flow_state_not_found: 'That sign in took too long. Try again.',
 }
 
 class ForumError extends Error {
@@ -100,16 +105,55 @@ async function accessToken() {
   return navigator.locks ? navigator.locks.request(SESSION_KEY, renew) : renew()
 }
 
+// The words for an error that came back in the address.
+const refusal = (values, otherwise) => AUTH_MESSAGES[values.get('error_code')] || AUTH_MESSAGES[values.get('error')]
+  || values.get('error_description') || otherwise
+
+const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+
+// Off to Discord. A secret kept in this tab is needed to finish, so a copied address is of no use.
+async function startDiscord(next) {
+  const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)))
+  const challenge = base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))))
+  sessionStorage.setItem(STARTED_KEY, JSON.stringify({ verifier, next }))
+  const query = new URLSearchParams({
+    provider: 'discord', redirect_to: `${location.origin}${location.pathname}`,
+    code_challenge: challenge, code_challenge_method: 's256',
+  })
+  location.assign(`${window.WIKI_CONFIG.url}/auth/v1/authorize?${query}`)
+}
+
+// Discord comes back with "?code=" or an error. It is read once and removed from the address.
+async function takeDiscordReturn() {
+  const query = new URLSearchParams(location.search)
+  if (!query.has('code') && !query.has('error')) return null
+  history.replaceState(null, '', location.pathname)
+  let started = null
+  try {
+    started = JSON.parse(sessionStorage.getItem(STARTED_KEY))
+  } catch {
+    // Nothing usable was kept; handled below.
+  }
+  sessionStorage.removeItem(STARTED_KEY)
+  const next = String(started?.next || '')
+  if (query.has('error')) return { next, error: refusal(query, 'The sign in did not work.') }
+  if (!started?.verifier) return { next, error: 'That sign in was started somewhere else. Try again.' }
+  try {
+    saveSession(await request('/auth/v1/token?grant_type=pkce', {
+      body: { auth_code: query.get('code'), code_verifier: started.verifier },
+    }))
+    return { next }
+  } catch (error) {
+    return { next, error: error.message }
+  }
+}
+
 // An email link comes back with the session, or an error, behind "#". It is read once and removed.
 function takeEmailLink() {
   const values = new URLSearchParams(location.hash.slice(1))
   if (!values.has('access_token') && !values.has('error')) return null
   history.replaceState(null, '', location.pathname + location.search)
-  if (values.has('error')) {
-    return { error: values.get('error_code') === 'otp_expired'
-      ? 'That link has expired or was already used. Ask for a new one.'
-      : values.get('error_description') || 'That link did not work.' }
-  }
+  if (values.has('error')) return { error: refusal(values, 'That link did not work.') }
   saveSession(Object.fromEntries(values))
   return { type: values.get('type') || '' }
 }

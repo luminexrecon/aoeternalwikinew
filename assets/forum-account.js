@@ -8,7 +8,8 @@ const params = new URLSearchParams(location.search)
 const looksLikeEmail = (text) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim())
 
 // The forum page to go back to. Only addresses of the forum itself are accepted.
-const next = /^discussion(\?[A-Za-z0-9=&_%+.-]*)?$/.test(params.get('next') || '') ? params.get('next') : ''
+const forumPage = (text) => (/^discussion(\?[A-Za-z0-9=&_%+.-]*)?$/.test(text || '') ? text : '')
+let next = forumPage(params.get('next'))
 // "account?page=forgot"
 function address(page) {
   const query = new URLSearchParams({ ...(page && { page }), ...(next && { next }) })
@@ -133,6 +134,23 @@ function accountForm({ fields, submit, missing, send, captcha }) {
 
 // ---------------------------------------------------------------- pages
 
+// What the account server offers; null when it cannot be asked.
+let offered
+const settings = () => (offered ||= auth.settings().catch(() => null))
+
+// The Discord button, shown only when Discord sign in is switched on.
+function discordBlock() {
+  const box = el('div', { className: 'or-discord', hidden: true })
+  settings().then((found) => {
+    if (!found?.external?.discord) return
+    box.append(el('span', { textContent: 'or' }),
+      button('Continue with Discord', () => startDiscord(next).catch(broken), 'discord'),
+      note('The first time, you choose a forum nick and agree to the rules.'))
+    box.hidden = false
+  })
+  return box
+}
+
 function signInPage(message) {
   const email = emailInput()
   const password = passwordInput('current-password')
@@ -150,6 +168,7 @@ function signInPage(message) {
   const again = el('p', { className: 'account-switch', hidden: true }, 'No email? ', textLink('Send the confirmation again', 'resend'))
   form.addEventListener('refused', (event) => { again.hidden = event.detail.code !== 'email_not_confirmed' })
   showPage('Sign in', ...(message ? [el('p', { className: 'log-note', textContent: message })] : []), form, again,
+    discordBlock(),
     el('p', { className: 'account-switch' }, 'No account yet? ', textLink('Register', 'register')))
 }
 
@@ -185,6 +204,7 @@ function registerPage() {
           el('p', {}, textLink('No email? Send it again', 'resend'))))
       },
     }),
+    discordBlock(),
     el('p', { className: 'account-switch' }, 'Already registered? ', textLink('Sign in', 'signin')))
 }
 
@@ -246,10 +266,18 @@ const signOutButton = () => button('Sign out', async () => {
   location.assign(address('signin'))
 })
 
+// A first idea for the nick: the one typed at registration, or the name on Discord.
+function suggestedNick({ user_metadata: data = {} }) {
+  const found = [data.nick, data.custom_claims?.global_name, data.full_name, data.name]
+    .map((name) => String(name || '').replace(/#0$/, '').replace(/[^\][A-Za-z0-9_.-]/g, '').slice(0, NICK_MAX))
+    .find((name) => name.length >= NICK_MIN)
+  return found || ''
+}
+
 // Signed in but without a forum nick yet.
 function joinPage(user) {
   const nick = el('input', { type: 'text', maxLength: NICK_MAX, autocomplete: 'nickname', spellcheck: false,
-    value: String(user.user_metadata?.nick || '').slice(0, NICK_MAX) })
+    value: suggestedNick(user) })
   const agree = el('input', { type: 'checkbox' })
   showPage('Choose your forum nick',
     accountForm({
@@ -296,7 +324,9 @@ function broken(error) {
 }
 
 async function start() {
-  const link = takeEmailLink()
+  const discord = await takeDiscordReturn()
+  if (discord) next = forumPage(discord.next)
+  const link = discord ? { error: discord.error } : takeEmailLink()
   // A password link and an invitation both continue with choosing a password.
   const choosing = link?.type === 'recovery' || link?.type === 'invite'
   if (choosing) history.replaceState(null, '', address('reset'))
@@ -304,8 +334,7 @@ async function start() {
   if (page === 'rules') return rulesPage()
   if (page === 'register') {
     // When the setting cannot be read, the form is shown and the server answers.
-    const settings = await auth.settings().catch(() => null)
-    return settings?.disable_signup ? closedPage() : registerPage()
+    return (await settings())?.disable_signup ? closedPage() : registerPage()
   }
   if (page === 'forgot') return forgotPage()
   if (page === 'resend') return resendPage()
