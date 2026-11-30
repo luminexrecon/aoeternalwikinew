@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 29 November 2026. Web sudah live, termasuk guide pemain baru, jadwal event, dan badge pengunjung; forum Discussion masih direncanakan.
+> Diperbarui 30 November 2026. Web sudah live. Forum Discussion siap ditayangkan; pendaftaran masih ditutup.
 
 | | |
 |---|---|
@@ -34,7 +34,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Jadwal event harian | Selesai, live, dibaca dari Supabase |
 | Badge pengunjung | Selesai, live (GoatCounter) |
 | Source koleksi per paket | 24 set guide selesai; set lain belum diperiksa |
-| Discussion (forum) | Rencana; contoh tampilan hanya di komputer lokal (lihat bagian 10) |
+| Discussion (forum) | Siap ditayangkan; semua orang bisa membaca, pendaftaran masih ditutup (lihat bagian 10) |
 | Halaman legal GinsengCounter | Selesai, live |
 | Performa antar halaman | Selesai, live (lihat bagian 3) |
 | Database Supabase | Terpasang, dipakai semua halaman |
@@ -64,9 +64,9 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 
 | Bagian | Keterangan |
 |---|---|
-| Menu | Quest, Collection, Mobs, NPC Exchange, Guide, Banned List. Satu baris pada lebar di atas 920 px |
+| Menu | NPC Exchange, Guide, Banned List, Discussion. Quest, Collection, dan Mobs dibuka lewat tiga kartu di halaman utama (klik judul wiki untuk kembali). Satu baris pada lebar di atas 920 px |
 | Tombol Saweria | Berkelap-kelip (cahaya emas dan dua bintang); diam kalau animasi dimatikan di perangkat |
-| Badge pengunjung | "Pengunjung" dan angkanya, di sebelah Saweria; disembunyikan pada lebar 921-1095 px karena tidak muat |
+| Badge pengunjung | "Pengunjung" dan angkanya, di sebelah Saweria |
 | Jadwal event | Di bawah menu: hitung mundur, tanda "Now" untuk yang sedang berlangsung, bingkai emas untuk yang paling dekat. Jam WIB; pengunjung di zona lain juga melihat jam setempat |
 | Footer | Pembuat dan kontributor |
 
@@ -199,7 +199,7 @@ Nama dalam kurung harus sama dengan `item` di `exchange_items`, supaya tautan di
 ```
 index.html, quest.html, collection.html, collection-list.html, mobs.html, exchange.html, banned.html, guide.html
 README.md              salinan catatan ini yang disunting di GitHub; tidak diperbarui otomatis
-discussion.html        contoh tampilan forum (belum dipublikasikan)
+discussion.html, account.html   forum dan akun
 assets/
   style.css            gaya semua halaman
   config.js            URL dan kunci publik Supabase (dibuat write_config.py)
@@ -210,7 +210,9 @@ assets/
   guide.js, guide-data.js, guide.css   halaman guide
   events.js            jadwal event di bawah menu
   visitors.js          badge pengunjung
-  discussion.js, discussion.css, discussion-sample.js   contoh tampilan forum
+  count.js             skrip GoatCounter, disimpan sendiri (lisensi ISC)
+  discussion.js, discussion-dashboard.js, discussion-media.js, discussion.css   halaman forum
+  forum-api.js, forum-account.js, forum-rules.js   login, halaman akun, dan aturan forum
   hero/                gambar karakter lama halaman utama (tidak dipakai lagi)
   logo/                lapisan logo bergerak di halaman utama
   promo/               gambar di samping pencarian halaman utama
@@ -230,6 +232,9 @@ supabase/
   banned_columns.sql   kolom guild, nation, case, status (dijalankan setelah banned.sql)
   banned_list.sql      data asli Banned List (sudah dijalankan); hanya di komputer lokal
   daily_events.sql     tabel jadwal event beserta isinya (sudah dijalankan)
+  forum.sql            tabel, aturan, dan fungsi forum (sudah dijalankan)
+  forum_check.sql      pemeriksaan hak akses database, hanya membaca
+  functions/forum-upload/index.ts   fungsi server pemeriksa gambar forum (Edge Function)
   royal_chess_fixes.sql, spring_cherry_blossoms.sql,
   guide_packs.sql, succubus_spy_sources.sql   perbaikan data koleksi (sudah dijalankan)
 tools/
@@ -343,47 +348,43 @@ Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 
 Halaman diskusi dengan akun pengguna. Semua orang bisa membaca; hanya yang sudah login bisa menulis.
 
-### Sudah diputuskan (27 November 2026)
+### Sudah diputuskan (27-30 November 2026)
 
 | Hal | Keputusan |
 |---|---|
 | Bentuk | Forum sendiri, bukan sekadar tautan ke Discord |
-| Login | Email atau Discord (tanpa Google) |
-| Moderator | Untuk saat ini hanya [CC]AfterMath |
+| Login | Email dengan password, atau Discord (tanpa Google) |
+| Tampilan contoh | Disetujui |
+| Dashboard | Untuk moderator dan admin: tab Kategori, Laporan, Member, dan Log |
+| Kategori | Diatur di dashboard. Awalnya General, Quest, Collection, Mobs, dan Announcement (khusus staf); tanpa Trade |
+| Kategori berisi topik | Disembunyikan, atau topiknya dipindahkan dulu sebelum dihapus |
+| Sematan | Moderator bisa menyematkan topik dan satu komentar per topik |
+| Gambar | JPG, PNG, WebP; file maksimal 5 MB, disimpan sebagai WebP maksimal 1600 piksel dan 400 KB; topik 3, komentar 1, 10 per member per hari |
+| Video | Hanya tautan YouTube dan TikTok; pemutar dimuat setelah tombol play ditekan |
+| Aturan dan privasi | Satu halaman baru berbahasa Indonesia untuk semua, termasuk moderator; halaman legal GinsengCounter tidak diubah |
+| Akun dihapus | Tulisannya tetap ada atas nama "Deleted user" |
+| Log moderasi | Ditulis otomatis; ditolak database kalau diubah atau dihapus. Pemilik proyek Supabase secara teknis masih bisa membongkar kuncinya |
 
-### Belum diputuskan
+### Halaman
 
-| Pertanyaan | Saran |
-|---|---|
-| Login email pakai kode atau password? | Kode lewat email: tidak ada password yang bisa lupa atau bocor |
-| Kategori | General, Quest, Collection, Mobs; tanpa Trade supaya tidak jadi tempat RMT |
-| Halaman privasi dan aturan forum | Buat halaman khusus wiki; halaman legal GinsengCounter tidak diubah |
-| Tampilan contoh | Menunggu penilaian |
-
-### Contoh tampilan
-
-Sudah dibuat dengan data karangan. Tidak ada yang disimpan, dan menu **Discussion** baru ada di halaman ini. Jalankan `python tools/serve.py`, lalu buka:
+Alamat live memakai nama yang sama (`/discussion`, `/account`). Di komputer lokal jalankan `python tools/serve.py`, lalu buka:
 
 | Alamat lokal | Isi |
 |---|---|
-| http://127.0.0.1:5199/discussion | Daftar topik dengan filter kategori dan pencarian |
-| http://127.0.0.1:5199/discussion?topic=2 | Satu diskusi dengan komentar |
-| http://127.0.0.1:5199/discussion?as=member&new=1 | Form membuat topik |
+| http://127.0.0.1:5199/discussion | Daftar topik, pencarian, kategori; `?topic=` satu diskusi, `?new=1` topik baru |
+| http://127.0.0.1:5199/discussion?page=dashboard | Dashboard moderator dan admin |
+| http://127.0.0.1:5199/account | Masuk, akun, nick; `?page=register`, `forgot`, `resend`, `reset`, `rules` |
 
-Pilihan **Guest**, **Member**, dan **Moderator** di bagian atas hanya ada di contoh.
+Pratinjau lokal membaca dan menulis ke Supabase asli, jadi tulisan percobaan ikut tersimpan. Halaman akun sengaja tidak memuat skrip penghitung pengunjung.
 
-### Isi versi pertama
+### Database (`supabase/forum.sql`)
 
-| Bagian | Rencana |
-|---|---|
-| Topik | Kategori, judul 5-100 karakter, isi teks maksimal 5.000 karakter |
-| Komentar | Teks maksimal 2.000 karakter, bisa mengutip |
-| Nick forum | Dipilih saat pertama masuk, tidak boleh sama; email tidak ditampilkan |
-| Laporan | Member bisa melaporkan tulisan |
-| Pembatasan | Jeda antar kiriman |
-| Aturan forum (usulan) | Sopan; tanpa RMT dan iklan BOT; tidak menuduh pemain lain dengan menyebut nama; satu pertanyaan per topik |
-
-Ditunda: upload gambar, format teks, pesan pribadi, like, notifikasi, dan tombol angkat moderator di web.
+- Tabel forum (`forum_...`) tertutup untuk web. Halaman membaca dan menulis hanya lewat fungsi database, dan semua aturan diperiksa di dalamnya. Supabase mungkin memberi catatan bahwa tabel-tabel ini tidak punya policy; itu memang disengaja.
+- Batas untuk member: topik jeda 1 menit dan 10 per hari; komentar jeda 15 detik dan 100 per hari; laporan 10 per hari. Moderator dan admin tidak dibatasi.
+- Tulisan yang dihapus pemiliknya tidak tampil lagi, tetapi masih terlihat oleh moderator dan admin. Topik yang sudah dibalas orang lain tidak bisa dihapus pemiliknya.
+- Menjalankan file ini tidak membuka pendaftaran.
+- Admin pertama ditetapkan lewat satu baris SQL di akhir file, setelah akunnya terdaftar dan sebelum pendaftaran dibuka untuk umum.
+- Sudah dijalankan dan diperiksa dari web pada 30 November 2026. Aturan untuk pengguna yang login baru diuji pada database sementara yang meniru Supabase.
 
 ### Peran
 
@@ -391,43 +392,49 @@ Ditunda: upload gambar, format teks, pesan pribadi, like, notifikasi, dan tombol
 |---|:-:|:-:|:-:|
 | Buat topik dan komentar | ya | ya | ya |
 | Ubah atau hapus tulisan sendiri | ya | ya | ya |
-| Sembunyikan tulisan orang lain, kunci atau sematkan topik | | ya | ya |
+| Sembunyikan tulisan orang lain, kunci atau sematkan | | ya | ya |
+| Atur kategori, tangani laporan, lihat log | | ya | ya |
 | Blokir akun member | | ya | ya |
-| Angkat atau cabut moderator, atur kategori | | | ya |
+| Blokir moderator, angkat atau cabut moderator | | | ya |
 
-- Peran disimpan di tabel `profiles` (`member`, `moderator`, `admin`) dan tidak bisa diubah oleh pengguna sendiri.
-- Menambah moderator: orangnya mendaftar di web, lalu admin mengubah perannya di Table Editor Supabase. Mencabutnya dengan mengembalikan ke `member`.
-- Moderator bekerja lewat web, tanpa akses ke Supabase. Moderator tidak bisa memblokir admin atau sesama moderator.
-- Tulisan yang disembunyikan bisa dikembalikan, dan tindakan moderasi dicatat.
+Moderator bekerja lewat web, tanpa akses ke Supabase, dan tidak bisa memblokir admin atau sesama moderator.
 
-### Keamanan
+### Gambar
 
-- Semua aturan (siapa boleh menulis dan mengubah apa, batas panjang, jeda kirim) dipasang di database, bukan hanya di tampilan.
-- Tulisan pengguna selalu ditampilkan sebagai teks biasa.
-- Aturan akses semua tabel diperiksa sebelum pendaftaran dibuka.
-- Kunci rahasia layanan email, Discord, dan Turnstile ditempel langsung di dashboard Supabase, tidak masuk repository atau chat.
+- Browser menolak file yang bukan JPG, PNG, atau WebP, atau lebih dari 5 MB, lalu menggambarnya ulang sebelum dikirim.
+- Langkah itu bisa dilewati, jadi fungsi `forum-upload` di server memeriksa lagi: hanya WebP maksimal 400 KB dan 1600 piksel, digambar ulang dari pikselnya saja, dan gambar kecilnya dibuat di server. Web tidak bisa menyimpan langsung ke penyimpanan.
+- Fungsi dipasang lewat dashboard (**Edge Functions → Deploy a new function → Via Editor**, nama `forum-upload`), dengan **Verify JWT** dimatikan karena login diperiksa di dalam fungsi. Isinya ditempel ulang setiap kali file berubah.
+- Pengolah gambarnya dimuat dari jsDelivr dan hanya diterima kalau sidik jari filenya cocok.
+- Gambar yang diupload tetapi tidak jadi diposting dihapus setelah sehari, saat pemiliknya mengupload lagi.
+- Menyembunyikan atau menghapus tulisan **tidak** menghapus file gambarnya. Gambar terlarang dihapus di **Storage → forum-pictures**.
+- Diuji dengan server tiruan dan di Supabase asli (screenshot 1600 piksel berhasil). Paket gratis memberi sekitar 1 GB penyimpanan.
 
-### Yang perlu disiapkan
+### Pengaturan akun di Supabase (30 November 2026)
 
-| Kebutuhan | Keterangan |
+| Hal | Keadaan |
 |---|---|
-| Layanan email (SMTP) | Email bawaan Supabase hanya mengirim ke anggota tim proyek. Saran: Resend, paket gratis 3.000 email per bulan dan maksimal 100 per hari (dicek 27 November 2026); domain diverifikasi lewat DNS di Cloudflare |
-| Aplikasi Discord | Dibuat di Discord Developer Portal |
-| Cloudflare Turnstile | Gratis, untuk menahan bot |
+| Pendaftaran umum | Ditutup sampai pengujian selesai |
+| Confirm email, CAPTCHA Turnstile | Aktif; Site Key publik ada di `forum-api.js`, Secret Key hanya di Supabase |
+| Email (SMTP) | Resend, pengirim `noreply@aoeternalwiki.my.id`; paket gratis 3.000 email per bulan, 100 per hari |
+| Alamat tautan email | Site URL web live; `127.0.0.1` hanya untuk pengujian |
+| Akun admin | [CC]AfterMath, sudah dibuat |
+| Login Discord | Belum dibuat |
+
+Sebelum pendaftaran dibuka: hapus `127.0.0.1` dari Turnstile, Redirect URLs, dan daftar asal di fungsi `forum-upload`. Skrip GoatCounter disimpan sendiri di `assets/count.js`, karena skrip pihak ketiga di halaman wiki dapat membaca sesi login yang tersimpan di browser; perbarui salinannya hanya setelah dibaca.
 
 ### Urutan pengerjaan
 
-1. Contoh tampilan disetujui.
-2. Database dan aturan aksesnya (SQL).
-3. Login email dan Discord.
-4. Halaman forum membaca dan menulis ke database; fitur moderasi.
-5. Halaman privasi dan aturan forum.
-6. Menu Discussion di semua halaman, pengalihan alamat `.html`, pengecekan di skrip deploy.
-7. Pengujian, lalu pendaftaran dibuka.
+1. ~~Contoh tampilan.~~
+2. ~~Database dan aturan aksesnya.~~
+3. Login: email selesai; Discord belum.
+4. ~~Halaman forum, dashboard, dan upload gambar.~~
+5. ~~Halaman aturan dan privasi.~~ Naskah disetujui; cara meminta penghapusan akun belum menyebut kontak.
+6. ~~Menu Discussion di semua halaman, pengalihan alamat `.html`, pengecekan di skrip deploy.~~
+7. Push, deploy, uji di web live, lalu pendaftaran dibuka.
 
 ## 11. Langkah berikutnya
 
-1. Nilai contoh tampilan forum dan jawab pertanyaan di bagian 10.
+1. Forum: deploy, uji di web live, lalu buka pendaftaran; login Discord menyusul (bagian 10).
 2. Atur Browser Cache TTL di Cloudflare.
 3. Terapkan aturan source per paket pada set di luar guide.
 4. Cek di game hal yang belum pasti: set 140, 143, 151, material set 263, dan durasi tiga event.

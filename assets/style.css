@@ -80,11 +80,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .visits span:last-child { background: var(--collection-tint); color: var(--collection); }
 .top:has(.visits) .saweria { margin-right: -4px; }
 .visits + nav { margin-left: -4px; }
-/* Just above the width where the menu moves to its own line, there is no room for it. */
-@media (min-width: 921px) and (max-width: 1095px) {
-  .top:has(.visits) .saweria { margin-right: auto; }
-  .visits { display: none; }
-}
 /* Daily events under the menu. The height is held before the script fills it. */
 .events { display: grid; grid-template-columns: repeat(var(--tiles, 7), minmax(0, 1fr)); align-items: stretch; gap: 8px; min-height: 76px; margin-block: 12px 0; }
 .events li { padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; line-height: 1.35; font-variant-numeric: tabular-nums; }
