@@ -24,6 +24,9 @@ function renderEffects() {
   main.append(
     head('Collection effect', `Collection list (${format(data.setCount)})`, 'collection-list'),
     el('p', { className: 'lead', textContent: 'Total bonus from all collections. Some sets cannot be registered at the same time. Select an effect to see which collections give it.' }),
+    el('p', { className: 'tracker' }, 'Offline tracker app: ',
+      el('a', { href: 'https://github.com/luminexrecon/aoewikitracker/releases/tag/version-1-64bit', rel: 'noopener', textContent: 'Windows 64-bit' }), ' ',
+      el('a', { href: 'https://github.com/luminexrecon/aoewikitracker/releases/tag/version-1-32bit', rel: 'noopener', textContent: 'Windows 32-bit' })),
     el('table', { className: 'effect-table' },
       el('thead', {}, el('tr', {},
         ...['Effect', ...data.classes].map((text) => el('th', { scope: 'col', textContent: text })))),
