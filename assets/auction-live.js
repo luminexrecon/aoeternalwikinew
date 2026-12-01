@@ -3,6 +3,8 @@ window.AuctionLive = (() => {
   const local = ['127.0.0.1', 'localhost'].includes(location.hostname)
   // Only a local preview can be pointed elsewhere, so a link can never redirect a visitor's sign in.
   const base = local ? localStorage.getItem('auction-server') || 'http://127.0.0.1:3000' : 'https://obsoverlay.my.id'
+  const BEAT_MS = 45000 // a quiet connection is cut after about two minutes
+  const GRACE_MS = 4000 // a drop that mends sooner than this is not reported
   let offset = 0 // server clock minus this computer's clock
 
   const now = () => Date.now() + offset
@@ -46,11 +48,13 @@ window.AuctionLive = (() => {
     }
   }
 
-  // Calls onState({ auction, auctionHistory }) on every change and onDown() while the
-  // server cannot be reached. Only listens; closed while the tab is hidden.
+  // Calls onState({ auction, auctionHistory }) on every change, and onDown() when the
+  // server stays out of reach. Never bids over this connection; closed while the tab is hidden.
   function watch(onState, onDown = () => {}) {
     let socket = null
     let timer = 0
+    let beat = 0
+    let lost = 0
     let delay = 1000
 
     function open() {
@@ -58,17 +62,25 @@ window.AuctionLive = (() => {
       if (socket || document.hidden) return
       const mine = new WebSocket(`${base.replace(/^http/, 'ws')}/live-auction/ws`)
       socket = mine
+      // The server ignores this message; it only shows the connection is in use.
+      mine.addEventListener('open', () => {
+        clearInterval(beat)
+        beat = setInterval(() => { if (mine.readyState === WebSocket.OPEN) mine.send('{"type":"ping"}') }, BEAT_MS)
+      })
       mine.addEventListener('message', (event) => {
         let message
         try { message = JSON.parse(event.data) } catch { return }
         if (message.type !== 'state') return
         delay = 1000
+        clearTimeout(lost)
+        lost = 0
         onState({ auction: message.auction || null, auctionHistory: message.auctionHistory || [] })
       })
       mine.addEventListener('close', () => {
         if (socket !== mine) return
         socket = null
-        onDown()
+        clearInterval(beat)
+        lost ||= setTimeout(() => { lost = 0; onDown() }, GRACE_MS)
         timer = setTimeout(open, delay)
         delay = Math.min(delay * 2, 30000)
       })
@@ -76,6 +88,9 @@ window.AuctionLive = (() => {
 
     function stop() {
       clearTimeout(timer)
+      clearTimeout(lost)
+      clearInterval(beat)
+      lost = 0
       const old = socket
       socket = null
       old?.close()

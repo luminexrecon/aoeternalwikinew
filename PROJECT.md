@@ -1,6 +1,6 @@
 # Atlantica Eternal Wiki
 
-> Diperbarui 30 November 2026. Web sudah live, termasuk forum Discussion. Pendaftaran akun sudah dibuka; login Discord sudah ditulis dan menunggu aplikasi Discord.
+> Diperbarui 1 Desember 2026. Web sudah live, termasuk forum Discussion (login email dan Discord) dan halaman Auction untuk bid lelang live stream dengan Ginseng.
 
 | | |
 |---|---|
@@ -35,6 +35,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Badge pengunjung | Selesai, live (GoatCounter) |
 | Source koleksi per paket | 24 set guide selesai; set lain belum diperiksa |
 | Discussion (forum) | Live; semua orang bisa membaca, pendaftaran terbuka (lihat bagian 10) |
+| Auction (bid lelang live stream) | Live; satu lelang sudah dijalankan di web asli (lihat bagian 11) |
 | Halaman legal GinsengCounter | Selesai, live |
 | Performa antar halaman | Selesai, live (lihat bagian 3) |
 | Database Supabase | Terpasang, dipakai semua halaman |
@@ -44,7 +45,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 
 | Alamat | Isi |
 |---|---|
-| `/` | Logo bergerak bertulisan [CC]AfterMath (diklik menuju YouTube @aftermathaoe), tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan dengan gambar Auto Click (berkelap-kelip; Auto Click diizinkan di server; diklik membuka WhatsApp penjualnya) di sampingnya, dan tiga kartu menuju tiap bagian |
+| `/` | Logo bergerak bertulisan [CC]AfterMath (diklik menuju YouTube @aftermathaoe), tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan dengan gambar Auto Click (berkelap-kelip; Auto Click diizinkan di server; diklik membuka WhatsApp penjualnya) di sampingnya, dan tiga kartu menuju tiap bagian. Selama lelang berjalan, banner **Live auction** muncul di bawah jadwal event |
 | `/quest` | Daftar quest per kategori, urut level, dengan pencarian |
 | `/quest?chain=ID` | Halaman satu quest: level, NPC, lokasi, total hadiah, dan langkah berurutan |
 | `/collection` | Total collection effect (29 efek untuk All Classes, Melee, Range, Mage) dengan tombol ke daftar koleksi |
@@ -54,6 +55,8 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | `/exchange` | Daftar tukar item per NPC dan tab: item, bahan, jumlah, batas tukar. Pencarian dua arah: didapat dari NPC mana, dan bisa ditukar jadi apa. Klik nama bahan untuk mencarinya |
 | `/banned` | Tabel pemain yang pernah di-banned: Nick, Guild, Nation, Case, Status, dengan pencarian. Menampilkan 25 baris; kalau lebih, daftar berjalan sendiri dan berhenti saat disorot kursor. Saat mencari, hasilnya diam dan bisa digulir manual. Hanya baris di sekitar layar yang dibuat, jadi pencarian bawaan browser (Ctrl+F) tidak menjangkau semua nick |
 | `/guide` | New Player Guide: 24 set koleksi pilihan untuk Magic Damage dan Earned Exp, dengan source, harga, total bonus, filter bonus dan kelas, serta pencarian |
+| `/auction` | Lelang live stream: item, bid tertinggi, hitung mundur, login YouTube, ikut lelang, bid, dan hasil lelang terakhir |
+| `/auction-privacy` | Kebijakan privasi lelang web (bahasa Indonesia) |
 | `/legal/homepage`, `/legal/privacy`, `/legal/terms` | Beranda, Kebijakan Privasi, dan Ketentuan Layanan aplikasi GinsengCounter; ditautkan di footer |
 
 Alamat tampil tanpa `.html`; alamat berakhiran `.html` dialihkan otomatis. Halaman legal tetap menjawab juga di alamat `.html` karena alamat itu terdaftar di Google.
@@ -64,7 +67,7 @@ Alamat lama `/wiki/` dan `/howtouseoverlay/` diarahkan ke halaman utama.
 
 | Bagian | Keterangan |
 |---|---|
-| Menu | NPC Exchange, Guide, Banned List, Discussion. Quest, Collection, dan Mobs dibuka lewat tiga kartu di halaman utama (klik judul wiki untuk kembali). Satu baris pada lebar di atas 920 px |
+| Menu | NPC Exchange, Guide, Banned List, Discussion, Auction. Quest, Collection, dan Mobs dibuka lewat tiga kartu di halaman utama (klik judul wiki untuk kembali). Satu baris pada lebar di atas 1010 px |
 | Tombol Saweria | Berkelap-kelip (cahaya emas dan dua bintang); diam kalau animasi dimatikan di perangkat |
 | Badge pengunjung | "Pengunjung" dan angkanya, di sebelah Saweria |
 | Jadwal event | Di bawah menu: hitung mundur, tanda "Now" untuk yang sedang berlangsung, bingkai emas untuk yang paling dekat. Jam WIB; pengunjung di zona lain juga melihat jam setempat |
@@ -200,6 +203,7 @@ Nama dalam kurung harus sama dengan `item` di `exchange_items`, supaya tautan di
 index.html, quest.html, collection.html, collection-list.html, mobs.html, exchange.html, banned.html, guide.html
 README.md              salinan catatan ini yang disunting di GitHub; tidak diperbarui otomatis
 discussion.html, account.html   forum dan akun
+auction.html, auction-privacy.html   lelang web dan privasinya
 assets/
   style.css            gaya semua halaman
   config.js            URL dan kunci publik Supabase (dibuat write_config.py)
@@ -213,6 +217,9 @@ assets/
   count.js             skrip GoatCounter, disimpan sendiri (lisensi ISC)
   discussion.js, discussion-dashboard.js, discussion-media.js, discussion.css   halaman forum
   forum-api.js, forum-account.js, forum-rules.js   login, halaman akun, dan aturan forum
+  auction.js, auction.css          halaman Auction
+  auction-live.js                  sambungan ke server lelang (dipakai halaman Auction dan banner)
+  auction-banner.js                banner lelang di halaman utama
   hero/                gambar karakter lama halaman utama (tidak dipakai lagi)
   logo/                lapisan logo bergerak di halaman utama
   promo/               gambar di samping pencarian halaman utama
@@ -319,7 +326,7 @@ Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 - `assets/config.js` hanya berisi URL dan kunci publik; yang boleh dilakukan pengunjung ditentukan aturan akses di database.
 - `python tools/import_supabase.py --replace` **menghapus semua baris** lalu mengimpor ulang dari wiki lama, sehingga editan di dashboard hilang. Jangan dipakai lagi tanpa alasan.
 - Detail akses server tidak dicatat di repository ini.
-- Skrip pihak luar yang berjalan di web: GoatCounter (`gc.zgo.at`, halaman wiki) dan analytics Cloudflare yang disisipkan otomatis.
+- Skrip pihak luar yang berjalan di web: Turnstile (halaman akun) dan analytics Cloudflare yang disisipkan otomatis. Skrip GoatCounter disimpan sendiri di `assets/count.js`.
 
 ## 9. Masalah yang diketahui
 
@@ -426,19 +433,53 @@ Skrip GoatCounter disimpan sendiri di `assets/count.js`, karena skrip pihak keti
 
 1. ~~Contoh tampilan.~~
 2. ~~Database dan aturan aksesnya.~~
-3. Login: email selesai; Discord sudah ditulis, menunggu aplikasi Discord dan penayangan.
+3. ~~Login email dan Discord.~~ Discord sudah tayang dan dicoba; akun Discord dengan email yang sama digabung ke akun yang sudah ada.
 4. ~~Halaman forum, dashboard, dan upload gambar.~~
 5. ~~Halaman aturan dan privasi.~~ Naskah disetujui; cara meminta penghapusan akun belum menyebut kontak.
 6. ~~Menu Discussion di semua halaman, pengalihan alamat `.html`, pengecekan di skrip deploy.~~
 7. ~~Push, deploy, uji di web live, pendaftaran dibuka.~~ Daftar akun baru sampai posting belum dikonfirmasi.
 
-## 11. Langkah berikutnya
+## 11. Lelang web (Auction)
 
-1. Forum: selesaikan uji akun kedua, tayangkan login Discord (bagian 10).
-2. Atur Browser Cache TTL di Cloudflare.
-3. Terapkan aturan source per paket pada set di luar guide.
-4. Cek di game hal yang belum pasti: set 140, 143, 151, material set 263, dan durasi tiga event.
-5. Perbaiki data yang janggal langsung di Supabase (daftarnya di bagian 9).
-6. Lengkapi gambar item yang masih kosong.
-7. Putuskan apakah price list GCash perlu dibawa ke web baru.
-8. Pertimbangkan cadangan data Supabase secara berkala.
+Penonton live stream bisa bid lelang Ginseng dari web. Lelangnya **sama** dengan `!joinbid` dan `!bid` di live chat YouTube.
+
+### Cara kerja
+
+| Hal | Keterangan |
+|---|---|
+| Pembagian | Server proyek stream (repository privat terpisah, `obsoverlay.my.id`) memutuskan setiap ikut lelang dan bid; wiki hanya menampilkan dan meminta |
+| Status lelang | Dibaca langsung dari sambungan yang sama dengan overlay OBS. Halaman mengirim sinyal tiap 45 detik, karena sambungan yang diam terputus setelah sekitar 2 menit; putus kurang dari 4 detik tidak ditampilkan |
+| Login | YouTube (`youtube.readonly`): hanya ID dan nama channel. Terpisah dari akun forum. Sesi di browser berlaku 30 hari |
+| Siapa yang bisa bid | Channel yang sudah punya catatan Ginseng (pernah mengobrol di live chat) |
+| Membuat dan menutup lelang | Tetap lewat panel kontrol lelang di proyek stream |
+| Konfigurasi Google | Project Google Cloud khusus lelang web, terpisah dari GinsengCounter. Client Secret hanya di server stream, diisi dengan `scripts/setup-web-auction.sh` di repository proyek itu |
+
+Aturan di halaman (ikut sekali dengan biaya yang hangus, bid minimal +5%, uang kembali saat tersalip, tiap bid menambah 30 detik) mengikuti server. Kalau aturan di server diubah, `auction.html` dan `assets/auction-live.js` ikut diubah.
+
+- Tombol cepat mati saat penawar sedang tertinggi; menaikkan bid sendiri lewat nominal, dan butuh saldo sebesar bid baru penuh.
+- Tombol mengirim angka yang tertulis; kalau sudah ada bid lebih tinggi, ditolak, bukan dinaikkan diam-diam.
+
+### Batas dari Google
+
+Aplikasi **belum diverifikasi**: penonton melihat layar peringatan, dan batasnya **100 pengguna baru** selama umur project (tidak bisa direset). Sebelum mendekati angka itu, ajukan verifikasi.
+
+### Mencoba di komputer lokal
+
+Halaman lokal mencari server stream di `http://127.0.0.1:3000` (bisa diganti lewat `localStorage` `auction-server`, hanya berlaku di lokal). Server stream lokal memakai database asli.
+
+### Belum dikonfirmasi
+
+- Saling salip antara bid dari web dan dari chat dengan dua peserta di web asli (sudah diuji dengan server dan database tiruan).
+- Overlay OBS ikut berubah saat bid dikirim dari web.
+
+## 12. Langkah berikutnya
+
+1. Forum: uji akun baru (email lain) dari daftar sampai posting (bagian 10).
+2. Lelang web: uji saling salip dengan penonton kedua sebelum tautannya disebarkan (bagian 11).
+3. Atur Browser Cache TTL di Cloudflare.
+4. Terapkan aturan source per paket pada set di luar guide.
+5. Cek di game hal yang belum pasti: set 140, 143, 151, material set 263, dan durasi tiga event.
+6. Perbaiki data yang janggal langsung di Supabase (daftarnya di bagian 9).
+7. Lengkapi gambar item yang masih kosong.
+8. Putuskan apakah price list GCash perlu dibawa ke web baru.
+9. Pertimbangkan cadangan data Supabase secara berkala.
