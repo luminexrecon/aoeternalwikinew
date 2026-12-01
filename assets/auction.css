@@ -1,0 +1,95 @@
+.page-auction { --accent: var(--collection); --accent-tint: var(--collection-tint); }
+.page-auction h1 { margin: 0; }
+.page-auction h2 { font: 500 1.375rem/1.3 var(--serif); }
+
+.who { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: .9375rem; }
+.who strong { color: var(--ink); font-weight: 500; }
+.text-button { padding: 2px 0; background: none; border: 0; color: var(--soft); font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; }
+.text-button:hover { color: var(--ink); }
+
+.auction { display: grid; grid-template-columns: minmax(0, 1fr) 360px; align-items: start; gap: 24px; }
+.lot, .bid-panel, .idle { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.bid-panel { grid-column: 2; }
+
+/* the item */
+.lot { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 24px; border-color: var(--accent); }
+.lot img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.lot-text { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.lot h2 { font-size: 1.75rem; overflow-wrap: anywhere; }
+.live-mark { display: flex; align-items: center; gap: 8px; color: #eaa99d; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.live-mark::before, .banner-live::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #e8604f; animation: live-dot 1.2s ease-in-out infinite alternate; }
+@keyframes live-dot { to { opacity: .35; } }
+.lot dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.lot dl div { padding: 10px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.lot dl div:first-child { grid-column: 1 / -1; }
+.lot dt { color: var(--soft); font-size: .8125rem; }
+.lot dd { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lot dl div:first-child dd { color: var(--accent); font-size: 2rem; line-height: 1.3; }
+.lot-note { color: var(--soft); font-size: .875rem; }
+
+.lot.no-picture { grid-template-columns: minmax(0, 1fr); }
+.offline { color: #eaa99d; font-size: .875rem; }
+
+/* bidding */
+.bid-panel { display: grid; gap: 14px; padding: 24px; }
+.bid-panel p { color: var(--soft); }
+.bid-panel strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+#wallet span { display: block; font-size: .875rem; }
+#wallet span:empty { display: none; }
+.bid-panel > div { display: grid; gap: 14px; }
+.big { width: 100%; padding: 12px 18px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.big:hover:enabled { background: var(--ink); border-color: var(--ink); }
+.big:disabled { background: none; border-color: var(--line); color: var(--soft); cursor: default; }
+.youtube { width: 100%; padding: 12px 18px; border: 1px solid #b3261e; border-radius: 8px; background: #b3261e; color: #fff; font-weight: 600; }
+.youtube:hover { background: #cc2f26; }
+.second { padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--bg); font-weight: 500; font-variant-numeric: tabular-nums; }
+.second:hover:enabled { border-color: var(--accent); }
+.second:disabled { color: var(--soft); cursor: default; }
+#join-confirm { display: grid; gap: 10px; }
+.confirm-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+#custom { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+#custom label { color: var(--soft); font-size: .875rem; }
+#custom div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#custom input { min-width: 0; padding: 10px 14px; background: var(--bg); border: 1px solid var(--line-strong); border-radius: 8px; color: inherit; font: inherit; font-variant-numeric: tabular-nums; }
+#custom input:focus { outline: 0; border-color: var(--quest); box-shadow: 0 0 0 3px var(--quest-tint); }
+#custom input::placeholder { color: var(--soft); }
+.bid-panel .standing { padding: 8px 14px; background: var(--mobs-tint); border: 1px solid var(--mobs); border-radius: 8px; color: var(--mobs); font-weight: 500; }
+.bid-panel #message { color: var(--mobs); font-size: .9375rem; }
+.bid-panel #message.is-problem { color: #eaa99d; }
+.bid-panel #message:empty { display: none; }
+
+.idle { display: grid; gap: 8px; padding: 40px 24px; text-align: center; }
+.idle p { color: var(--soft); }
+.bid-panel a { color: var(--ink); }
+.youtube:disabled { opacity: .5; cursor: default; }
+
+.rules, .past { margin-top: 32px; }
+.rules h2, .past h2 { margin-bottom: 12px; }
+.rules ul { display: grid; gap: 4px; padding-left: 22px; list-style: disc; color: var(--soft); }
+.past .data-table th + th { width: auto; }
+.past .data-table th:first-child { width: 40%; }
+.past .amount { color: var(--accent); font-variant-numeric: tabular-nums; }
+.past-scroll { overflow-x: auto; }
+.past-scroll table { min-width: 560px; }
+.past td + td { white-space: nowrap; }
+
+/* home page strip */
+.auction-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 12px; padding: 12px 18px; background: var(--collection-tint); border: 1px solid var(--collection); border-radius: 10px; text-decoration: none; font-variant-numeric: tabular-nums; }
+.banner-live { display: flex; align-items: center; gap: 8px; color: #eaa99d; font-size: .8125rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.banner-item { font-weight: 600; overflow-wrap: anywhere; }
+.banner-time { color: var(--collection); font-weight: 600; }
+.banner-go { margin-left: auto; padding: 6px 16px; background: var(--collection); border-radius: 8px; color: var(--bg); font-weight: 600; }
+.auction-banner:hover .banner-go { background: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-mark::before, .banner-live::before { animation: none; }
+}
+@media (max-width: 920px) {
+  .auction { grid-template-columns: minmax(0, 1fr); }
+  .bid-panel { grid-column: 1; }
+}
+@media (max-width: 560px) {
+  .lot { grid-template-columns: minmax(0, 1fr); padding: 18px; }
+  .lot img { max-width: 220px; justify-self: center; }
+  .banner-go { margin-left: 0; }
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#241f1c">
+  <meta name="description" content="Bid with Ginseng on the live stream auction.">
+  <link rel="icon" href="data:,">
+  <title>Auction - Atlantica Eternal Wiki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+  <link rel="stylesheet" href="assets/style.css?v=18">
+  <link rel="stylesheet" href="assets/auction.css?v=1">
+  <script src="assets/config.js" defer></script>
+  <script src="assets/db.js?v=6" defer></script>
+  <script src="assets/common.js" defer></script>
+  <script src="assets/auction-live.js?v=1" defer></script>
+  <script src="assets/auction.js?v=1" defer></script>
+  <script src="assets/visitors.js?v=1" defer></script>
+  <script src="assets/events.js?v=2" defer></script>
+</head>
+<body class="page-auction">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top wrap">
+    <a class="brand" href="./">Atlantica Eternal <span>Wiki</span></a>
+    <a class="saweria" href="https://saweria.co/CCAFTERMATH" target="_blank" rel="noopener">
+      <img src="assets/saweria.webp" alt="Traktir CC Kecil ini - saweria.co/CCAFTERMATH" width="147" height="40">
+    </a>
+    <nav aria-label="Main">
+      <a href="exchange">NPC Exchange</a>
+      <a href="guide">Guide</a>
+      <a href="banned">Banned List</a>
+      <a href="discussion">Discussion</a>
+      <a href="auction" aria-current="page">Auction</a>
+    </nav>
+  </header>
+
+  <ul class="events wrap" id="events" aria-label="Daily events, times in WIB"></ul>
+
+  <main id="main" class="wrap">
+    <noscript><p>The auction page needs JavaScript.</p></noscript>
+
+    <div class="page-head">
+      <h1>Auction</h1>
+      <p class="who" id="who" hidden>Signed in as <strong id="who-name"></strong>
+        <button type="button" class="text-button" id="sign-out">Sign out</button></p>
+    </div>
+
+    <div class="auction">
+      <article class="lot" id="lot" aria-labelledby="lot-name" hidden>
+        <img id="lot-picture" alt="" width="320" height="320">
+        <div class="lot-text">
+          <p class="live-mark">Live now</p>
+          <h2 id="lot-name"></h2>
+          <dl>
+            <div><dt id="lot-bid-label">Highest bid</dt><dd id="lot-bid"></dd></div>
+            <div><dt>Bidder</dt><dd id="lot-bidder"></dd></div>
+            <div><dt>Time left</dt><dd id="lot-time"></dd></div>
+          </dl>
+          <p class="lot-note" id="lot-fee"></p>
+          <p class="offline" id="offline" role="status" hidden>Connection lost. Reconnecting...</p>
+        </div>
+      </article>
+
+      <section id="idle" class="idle" aria-labelledby="idle-title">
+        <h2 id="idle-title">Connecting...</h2>
+        <p id="idle-text"></p>
+      </section>
+
+      <section class="bid-panel" aria-labelledby="h-bid">
+        <h2 id="h-bid">Your bid</h2>
+        <div id="signed-out">
+          <p>Sign in with the YouTube channel you chat with. Your Ginseng balance follows that channel.</p>
+          <p id="not-open" hidden>Web bidding is not open yet. Use <strong>!bid</strong> in the live chat.</p>
+          <button type="button" class="youtube" id="sign-in" disabled>Sign in with YouTube</button>
+          <p>The wiki only reads your channel name and ID. <a href="auction-privacy">Privacy</a></p>
+        </div>
+        <p id="checking" hidden>Checking your channel...</p>
+        <p id="no-ginseng" hidden>This channel has no Ginseng yet. Chat during a live stream to earn some, or sign out and choose another channel.</p>
+        <p id="wallet" hidden>Your Ginseng: <strong id="balance"></strong><span id="held"></span></p>
+        <p id="waiting" hidden>You are ready. The bid buttons appear when an auction starts.</p>
+        <div id="join-step" hidden>
+          <button type="button" class="big" id="join"></button>
+          <div id="join-confirm" hidden>
+            <p id="join-question"></p>
+            <div class="confirm-row">
+              <button type="button" class="big" id="join-yes">Pay and join</button>
+              <button type="button" class="second" id="join-no">Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div id="bid-step" hidden>
+          <p class="standing" id="standing">You are the highest bidder.</p>
+          <button type="button" class="big" id="quick"></button>
+          <form id="custom" novalidate>
+            <label for="amount">Or enter your own amount</label>
+            <div>
+              <input id="amount" type="text" inputmode="numeric" autocomplete="off" maxlength="15">
+              <button type="submit" class="second" id="place">Place bid</button>
+            </div>
+          </form>
+        </div>
+        <p id="message" role="status"></p>
+      </section>
+    </div>
+
+    <section class="rules" aria-labelledby="h-rules">
+      <h2 id="h-rules">Rules</h2>
+      <ul>
+        <li>This is the same auction as <strong>!bid</strong> in the YouTube live chat.</li>
+        <li>Join each auction once before bidding. The entry fee is not returned.</li>
+        <li>A new bid is at least 5% above the highest bid.</li>
+        <li>Your bid is held while you lead. When someone outbids you, it is returned in full.</li>
+        <li>Every bid adds 30 seconds to the time left.</li>
+      </ul>
+    </section>
+
+    <section class="past" id="past" aria-labelledby="h-past" hidden>
+      <h2 id="h-past">Recent results</h2>
+      <div class="past-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Item</th><th scope="col">Winner</th><th scope="col">Final bid</th><th scope="col">Date</th></tr></thead>
+          <tbody id="past-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Community wiki by <strong>[CC]AfterMath</strong>.</p>
+    <p>Contributor: <strong>[CC]OneJugo</strong> (New Player Guide).</p>
+    <p class="legal-links">GinsengCounter:
+      <a href="legal/homepage">Beranda</a>
+      <a href="legal/privacy">Kebijakan Privasi</a>
+      <a href="legal/terms">Ketentuan Layanan</a>
+    </p>
+  </footer>
+</body>
+</html>

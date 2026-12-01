@@ -576,9 +576,12 @@ footer strong { color: var(--ink); font-weight: 500; }
 .legal .legal-note { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); font-size: .875rem; }
 
 /* Five menu entries no longer fit beside the title on a narrow window. */
-@media (max-width: 920px) {
+@media (max-width: 1010px) {
   .top { flex-wrap: wrap; row-gap: 8px; }
   .top nav { flex-wrap: wrap; width: 100%; margin-left: -9px; }
+}
+
+@media (max-width: 920px) {
   .events { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
 

@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC_FOLDERS = {'assets', 'legal'}
 # Same rules as deploy/nginx-aoeternalwiki.conf.
-OLD_ADDRESS = re.compile(r'^/(?:index\.html|(quest|collection|collection-list|mobs|banned|exchange|guide|discussion|account)(?:\.html|/))(\?.*)?$')
+OLD_ADDRESS = re.compile(r'^/(?:index\.html|(quest|collection|collection-list|mobs|banned|exchange|guide|discussion|account|auction|auction-privacy)(?:\.html|/))(\?.*)?$')
 
 
 class Handler(SimpleHTTPRequestHandler):
