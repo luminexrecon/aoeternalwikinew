@@ -36,6 +36,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | Source koleksi per paket | 24 set guide selesai; set lain belum diperiksa |
 | Discussion (forum) | Live; semua orang bisa membaca, pendaftaran terbuka (lihat bagian 10) |
 | Auction (bid lelang live stream) | Live; satu lelang sudah dijalankan di web asli (lihat bagian 11) |
+| Wiki Tracker (aplikasi offline untuk melacak collection) | Dua ZIP (Windows 64 dan 32-bit) di GitHub Releases; tautan live di kartu Collection dan `/collection`. Kodenya proyek terpisah: github.com/luminexrecon/aoewikitracker |
 | Halaman legal GinsengCounter | Selesai, live |
 | Performa antar halaman | Selesai, live (lihat bagian 3) |
 | Database Supabase | Terpasang, dipakai semua halaman |
@@ -48,7 +49,7 @@ Isi utamanya **Quest**, **Collection** (beserta Collection effect), **Mobs info*
 | `/` | Logo bergerak bertulisan [CC]AfterMath (diklik menuju YouTube @aftermathaoe), tombol Download Game dan Buy GCash, panel streamer, running text RMT/BOT, pencarian gabungan dengan gambar Auto Click (berkelap-kelip; Auto Click diizinkan di server; diklik membuka WhatsApp penjualnya) di sampingnya, dan tiga kartu menuju tiap bagian. Selama lelang berjalan, banner **Live auction** muncul di bawah jadwal event |
 | `/quest` | Daftar quest per kategori, urut level, dengan pencarian |
 | `/quest?chain=ID` | Halaman satu quest: level, NPC, lokasi, total hadiah, dan langkah berurutan |
-| `/collection` | Total collection effect (29 efek untuk All Classes, Melee, Range, Mage) dengan tombol ke daftar koleksi |
+| `/collection` | Total collection effect (29 efek untuk All Classes, Melee, Range, Mage) dengan tombol ke daftar koleksi dan baris "Offline tracker app" (dua tautan ke halaman rilis `version-1-64bit` dan `version-1-32bit` di repository aoewikitracker). Baris yang sama ada di kartu Collection halaman utama. Tautan ke halaman rilis, jadi mengganti ZIP di rilis yang sama tidak perlu mengubah wiki; hanya nama tag baru yang perlu. Alamatnya ada di `index.html` dan `assets/collection.js` |
 | `/collection-list` | Tabel koleksi bergaya spreadsheet dengan ikon item, pencarian, dan filter Effects, Classes, NPCs. Source yang menyebut NPC penukaran bisa disorot (muncul kotak detail dari NPC Exchange) dan diklik menuju barisnya |
 | `/mobs` | Daftar mob dengan rentang level, filter Type, dan pencarian nama, drop, atau lokasi |
 | `/mobs?mob=ID` | Halaman satu mob: level, attack, experience, type, item drop, dan lokasi |
