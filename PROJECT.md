@@ -102,10 +102,10 @@ Menyimpan salinan data di browser (tampil dulu, diperbarui belakangan) **ditolak
 |---|---|
 | Quest yang tampil (rantai quest) | 285: Main 141, General 36, Recruit 28, Repeat 75, Legion 5 |
 | Langkah quest | 2.324 (satu tanpa judul, jadi halaman utama menulis 2.323) |
-| Set koleksi | 281 (1.423 item) |
-| Item koleksi bergambar | 1.412 dari 1.423 |
+| Set koleksi | 285 (1.436 item) |
+| Item koleksi bergambar | 1.425 dari 1.436 |
 | Mob | 654, dengan 5.866 drop |
-| NPC Exchange | 39 NPC, 1.501 penukaran |
+| NPC Exchange | 39 NPC, 1.521 penukaran |
 | Streamer | 11 |
 | Jadwal event | 7 |
 | Nick di Banned List | 1.891: 1.884 Permanent, 7 Released |
@@ -165,6 +165,14 @@ Edit lewat **Table Editor** di dashboard Supabase; perubahan terlihat setelah ha
 | Box acak atau box pilihan | Diberi keterangan sendiri; jangan ditulis seolah mendapat semua isi |
 
 Nama dalam kurung harus sama dengan `item` di `exchange_items`, supaya tautan di guide membuka barisnya.
+
+**Update game 3 Desember 2026** (live dan sudah dicek 4 Desember 2026)
+- Empat set koleksi baru, ID 281-284 (`supabase/new_sets_2026_12.sql`): Collection: Vanguard, Collecting Chroma Fan Scarves, Sylvia's Bow Collection, Collecting Sylvia's Armor.
+- Source Vanguard: Avangard Costume Box (headgear dan suit), Decoration Box (jet), Mount Box (kendaraan), masing-masing 500GC, tanpa pity. Sylvia's Armor: Sylvia Premium Package 80,000GC (mercenary dan armor). Chroma Fan Scarves dan Sylvia's Bow masih `?`.
+- Item dan efek diambil dari tabel koleksi client game, `Item/ItemCollectSetInfo.ndt` (hanya dibaca). ID barisnya di bagian akhir tidak sama dengan ID wiki, jadi cocokkan lewat nama item. Set "Golden Acorn Scout" ada di tabel itu tetapi belum dimasukkan.
+- Bookworm Ariana (`supabase/bookworm_ariana_2026_12.sql`): tab `Event 1` berisi 23 buku (20 baru, ikon dipotong dari client), `Event 2` 105. Game menampilkan tiga tab "Event"; web dua.
+- Urutan kalau update menambah gambar: push, deploy sampai `== done`, purge Cloudflare, baru jalankan SQL. Gambar yang diminta sebelum ada di server tersimpan sebagai 404 di cache sampai di-purge.
+- Setelah data koleksi berubah, buat ulang `data.pack` dan ZIP Wiki Tracker, lalu unggah ke GitHub Releases.
 
 **Guide pemain baru**
 - Data dibaca dari tabel Collection dan NPC Exchange, jadi koreksi dilakukan di Supabase, bukan di JavaScript.
@@ -245,6 +253,7 @@ supabase/
   functions/forum-upload/index.ts   fungsi server pemeriksa gambar forum (Edge Function)
   royal_chess_fixes.sql, spring_cherry_blossoms.sql,
   guide_packs.sql, succubus_spy_sources.sql   perbaikan data koleksi (sudah dijalankan)
+  new_sets_2026_12.sql, bookworm_ariana_2026_12.sql   update game Desember 2026 (sudah dijalankan)
 tools/
   serve.py             server pratinjau lokal (hanya menyajikan file web)
   write_config.py      membuat assets/config.js dari .env
@@ -341,7 +350,7 @@ Server menyajikan file `.html` serta folder `assets/` dan `legal/` saja.
 | Sel gabungan koleksi | Perlu dibandingkan dengan spreadsheet asli pada set yang isinya tidak merata, misalnya Baphomet Set Collection |
 | Gambar item belum lengkap | Lihat `missing-icons.csv` |
 | Nama dan jumlah NPC Exchange yang belum lengkap | Satu nama terpotong di Pointry (`Exp Concentration License (No Trade...)`) dan 4 baris tanpa jumlah (3 di Nikola, 1 di Halloween Ghost); lengkapi di `exchange_items` |
-| Source koleksi kosong | 58 set belum punya source sama sekali, misalnya set 198 (Red Heart), 236 (Green Heart), 246, 247, dan 271; set 45 sebagian masih `?`. Isi di `collection_items` |
+| Source koleksi kosong | 60 set belum punya source sama sekali, misalnya set 198 (Red Heart), 236 (Green Heart), 246, 247, 271, 282, dan 283; set 45 sebagian masih `?`. Isi di `collection_items` |
 | Paket di set lain | Aturan source per paket belum diterapkan di luar 24 set guide |
 | Nama berbeda dengan NPC Exchange | Set 143 (Calypso) dan 151 (Halloween Ghost) memakai nama item yang tidak ada di penukaran NPC-nya; set 263 menulis `Repairing Toy` sedangkan Paddle Doll meminta `Regular Toy Repair Hammer`; perlu dicek di game |
 | Salah ketik nama item koleksi | Misalnya `Cimson Kronos Warhorse`, `Frankestein Mask`, `Shining Wayangg Decoration`, `Halloween Sharp Sryinge Mount` |
